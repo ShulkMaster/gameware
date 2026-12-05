@@ -3,8 +3,19 @@
 
 #include "gameware/version.h"
 
+typedef struct RWbamemoryUnk01 {
+    struct RWbamemoryUnk01 *unk00;
+    struct RWbamemoryUnk01 *unk04;
+} RWbamemoryUnk01;
+
 typedef struct RWbamemoryUnk00 {
-    unsigned char unk00[0x24];
+    unsigned int unk00;
+    unsigned int unk04;
+    unsigned int unk08;
+    int unk0C;
+    RWbamemoryUnk01 unk10;
+    unsigned int unk18;
+    RWbamemoryUnk01 unk1C;
 } RWbamemoryUnk00;
 
 typedef void (*RWCBFree)(void *);
@@ -24,17 +35,29 @@ typedef void *(*RWCBRealloc)(void *, unsigned int);
 typedef void *(*RWCBFreeListAlloc)(RWbamemoryUnk00 *);
 #endif
 
-RWbamemoryUnk00 *RwFreeListCreateAndPreallocateSpace(unsigned int arg0, unsigned int arg1, unsigned int arg2,
-                                                     unsigned int arg3, RWbamemoryUnk00 *arg4, unsigned int arg5);
-int RwFreeListDestroy(RWbamemoryUnk00 *arg0);
-RWbamemoryUnk00 *RwFreeListForAllUsed(RWbamemoryUnk00 *arg0, RWCBUsedBlock arg1, void *arg2);
+typedef struct RWbamemoryUnk02 {
+    RWCBMalloc unk00;
+    RWCBFree unk04;
+    RWCBRealloc unk08;
+    RWCBCalloc unk0C;
+} RWbamemoryUnk02;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
+void _rwFreeListEnable(int arg0);
 void *_rwFreeListAllocReal(RWbamemoryUnk00 *arg0, unsigned int arg1);
+RWbamemoryUnk00 *_rwFreeListFreeReal(RWbamemoryUnk00 *arg0, void *arg1);
+int RwFreeListPurge(RWbamemoryUnk00 *arg0);
 #endif
 
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
 RWbamemoryUnk00 *RwFreeListCreate(unsigned int arg0, unsigned int arg1, unsigned int arg2);
 #endif
+
+RWbamemoryUnk00 *RwFreeListCreateAndPreallocateSpace(unsigned int arg0, unsigned int arg1, unsigned int arg2,
+                                                     unsigned int arg3, RWbamemoryUnk00 *arg4, unsigned int arg5);
+int RwFreeListDestroy(RWbamemoryUnk00 *arg0);
+RWbamemoryUnk00 *RwFreeListForAllUsed(RWbamemoryUnk00 *arg0, RWCBUsedBlock arg1, void *arg2);
+int RwFreeListPurgeAllFreeLists(void);
+void _rwMemoryClose(void);
 
 #endif

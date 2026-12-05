@@ -28,6 +28,7 @@ PS2_BUILDS = {"GQNE5D": "SLUS_208.81"}
 PS2_COMPILER = "mwcps2-3.0b52-030722"
 PS2_ELF_SHA1 = {"SLUS_208.81": "7657eff03bbfd816c541693812ab6bea076f0cf9"}
 PS2_DROP = {"-proc", "-align", "-fp", "-fp_contract", "-common", "-sym", "-maxerrors", "-opt"}
+PS2_DROP_PAIRS = {("-inline", "noauto")}
 PS2_DROP_BARE = {"-multibyte"}
 PS2_PINS = {
     "SLUS_208.81": {
@@ -42,6 +43,22 @@ PS2_PINS = {
         "rwfexist": 0x1A7EE0,
         "_rwFileSystemOpen": 0x1A7F30,
         "_rwFileSystemClose": 0x1A7FF0,
+        "_rwFreeListEnable": 0x1A9960,
+        "FreeListCreate": 0x1A9970,
+        "RwFreeListCreate": 0x1A9B50,
+        "RwFreeListCreateAndPreallocateSpace": 0x1A9B60,
+        "_RwFreeListFree": 0x1A9B70,
+        "RwFreeListDestroy": 0x1A9C40,
+        "_rwFreeListAllocReal": 0x1A9D30,
+        "_rwFreeListFreeReal": 0x1A9F10,
+        "RwFreeListPurge": 0x1AA0C0,
+        "RwFreeListForAllUsed": 0x1AA240,
+        "RwFreeListPurgeAllFreeLists": 0x1AA3F0,
+        "HMalloc": 0x1AA460,
+        "HRealloc": 0x1AA470,
+        "HCalloc": 0x1AA480,
+        "_rwMemoryOpen": 0x1AA490,
+        "_rwMemoryClose": 0x1AA5B0,
         "_rwPluginRegistryAddPluginStream": 0x1AB810,
         "_rwPluginRegistryAddPlgnStrmlwysCB": 0x1AB870,
         "_rwPluginRegistryAddPlgnStrmRightsCB": 0x1AB8C0,
@@ -354,7 +371,7 @@ def ps2_flags(command: list, include: Path, ps2_build: str, extra: list) -> list
     i = next(k for k, arg in enumerate(flags) if arg.startswith("-"))
     while i < len(flags):
         arg = flags[i]
-        if arg in PS2_DROP:
+        if arg in PS2_DROP or tuple(flags[i : i + 2]) in PS2_DROP_PAIRS:
             i += 2
             continue
         i += 1

@@ -75,7 +75,7 @@ int _rwPluginRegistryClose(void)
                 }
             }
             if (toolkitNonFLRegList != 0) {
-                ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk04(toolkitNonFLRegList);
+                ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(toolkitNonFLRegList);
                 toolkitNonFLRegList = 0;
             }
         }
@@ -143,7 +143,7 @@ int _rwPluginRegistryAddPlugin(RWbatkregUnk00 *arg0, int arg1, unsigned int arg2
             }
         }
         if (numRegToolkits == slot) {
-            grown = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00(
+            grown = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(
                 (numRegToolkits + 1) * sizeof(RWbatkregUnk00 *), 0x40000);
             copied = 0;
             if (toolkitNonFLRegList != 0) {
@@ -151,7 +151,7 @@ int _rwPluginRegistryAddPlugin(RWbatkregUnk00 *arg0, int arg1, unsigned int arg2
                     grown[copied] = toolkitNonFLRegList[copied];
                     copied++;
                 }
-                ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk04(toolkitNonFLRegList);
+                ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(toolkitNonFLRegList);
                 toolkitNonFLRegList = 0;
             }
             grown[copied] = arg0;
