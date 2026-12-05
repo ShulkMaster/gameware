@@ -12,6 +12,6 @@ typedef struct RWbabboxUnk00 {
     RWbabboxUnk01 unk0C;
 } RWbabboxUnk00;
 
-void RwBBoxCalculate(RWbabboxUnk00 *arg0, RWbabboxUnk01 *arg1, int arg2);
+RWbabboxUnk00 *RwBBoxCalculate(RWbabboxUnk00 *arg0, RWbabboxUnk01 *arg1, int arg2);
 
 #endif
