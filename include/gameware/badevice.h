@@ -25,10 +25,7 @@ enum {
 #endif
 
 typedef struct RWbadeviceUnk00 {
-    RWCBMalloc unk00;
-    RWCBFree unk04;
-    RWCBRealloc unk08;
-    RWCBCalloc unk0C;
+    RWbamemoryUnk02 unk00;
     RWCBFreeListAlloc unk10;
     RWCBFreeListFree unk14;
 } RWbadeviceUnk00;
