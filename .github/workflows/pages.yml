@@ -1,0 +1,177 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [decomp-updated]
+  schedule:
+    - cron: "23 5 * * 1"
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  decomps:
+    if: github.repository == 'ShulkMaster/gameware'
+    runs-on: ubuntu-latest
+    outputs:
+      mk-deception: ${{ steps.heads.outputs.mk-deception }}
+      mk-da: ${{ steps.heads.outputs.mk-da }}
+    steps:
+      - name: Resolve the game decomps' main commits
+        id: heads
+        run: |
+          set -eu
+          for repo in mk-deception mk-da; do
+            sha="$(git ls-remote "https://github.com/ShulkMaster/${repo}.git" refs/heads/main | cut -f1)"
+            test -n "$sha"
+            echo "${repo}: ${sha}"
+            echo "${repo}=${sha}" >> "$GITHUB_OUTPUT"
+          done
+
+  reports:
+    needs: decomps
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/shulkmaster/mk-da-build:main
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - decomp: mk-deception
+            version: GQNE5D
+          - decomp: mk-deception
+            version: SLUS_208.81
+          - decomp: mk-da
+            version: GMKE5D
+    env:
+      DECOMP_SHA: ${{ needs.decomps.outputs[matrix.decomp] }}
+    steps:
+      - name: Restore the report of this decomp commit
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: reports/${{ matrix.version }}/report.json
+          key: objdiff-report-${{ matrix.version }}-${{ env.DECOMP_SHA }}
+
+      - name: Check out ${{ matrix.decomp }}
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ShulkMaster/${{ matrix.decomp }}
+          ref: ${{ env.DECOMP_SHA }}
+          path: decomp
+          submodules: recursive
+
+      - name: Build the objdiff report
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: decomp
+        run: |
+          set -eu
+          git config --global --add safe.directory '*'
+          cp -a /orig .
+          python3 configure.py --version ${{ matrix.version }} \
+            --binutils /binutils --compilers /compilers \
+            --dtk /tools/dtk --objdiff /tools/objdiff-cli \
+            --wrapper /tools/wibo --sjiswrap /tools/sjiswrap.exe
+          ninja all_source build/${{ matrix.version }}/report.json
+          mkdir -p ../reports/${{ matrix.version }}
+          cp build/${{ matrix.version }}/report.json ../reports/${{ matrix.version }}/report.json
+
+      - name: Upload the report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.version }}_report
+          path: reports/${{ matrix.version }}/report.json
+          retention-days: 7
+
+  site:
+    needs: [decomps, reports]
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/shulkmaster/mk-da-build:main
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Check out gameware
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          path: gameware
+
+      - name: Check out mk-deception
+        uses: actions/checkout@v4
+        with:
+          repository: ShulkMaster/mk-deception
+          ref: ${{ needs.decomps.outputs.mk-deception }}
+          path: decomps/mk-deception
+
+      - name: Check out mk-da
+        uses: actions/checkout@v4
+        with:
+          repository: ShulkMaster/mk-da
+          ref: ${{ needs.decomps.outputs.mk-da }}
+          path: decomps/mk-da
+
+      - name: Download the reports
+        uses: actions/download-artifact@v4
+        with:
+          pattern: "*_report"
+          path: reports
+
+      - name: Place the reports
+        run: |
+          set -eu
+          git config --global --add safe.directory '*'
+          for pair in mk-deception:GQNE5D mk-deception:SLUS_208.81 mk-da:GMKE5D; do
+            decomp="${pair%%:*}"
+            version="${pair#*:}"
+            mkdir -p "decomps/${decomp}/build/${version}"
+            cp "reports/${version}_report/report.json" "decomps/${decomp}/build/${version}/report.json"
+          done
+
+      - name: Build the DeDuck site
+        working-directory: gameware
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MK_ORIG: /orig
+        run: |
+          set -eu
+          export MKD_DECOMP="$GITHUB_WORKSPACE/decomps/mk-deception"
+          export MKDA_DECOMP="$GITHUB_WORKSPACE/decomps/mk-da"
+          echo "@shulkmaster:registry=https://npm.pkg.github.com" >> ~/.npmrc
+          echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" >> ~/.npmrc
+          npx -y @shulkmaster/deduck@0.4.0 build \
+            --config deduck.json \
+            --base "/${GITHUB_REPOSITORY#*/}/" \
+            --out "$GITHUB_WORKSPACE/_site"
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: site
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

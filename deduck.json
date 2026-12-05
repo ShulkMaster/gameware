@@ -1,0 +1,69 @@
+{
+  "$schema": "https://github.com/ShulkMaster/deduck/schema/deduck.schema.json",
+  "project": {
+    "name": "gameware",
+    "shortName": "gameware",
+    "description": "RenderWare decompilation from Midway Mortal Kombat titles uses, cross-platform builds of the same games",
+    "repository": "https://github.com/ShulkMaster/gameware"
+  },
+  "library": {
+    "defaultVersion": "3.6.0.3",
+    "versions": [
+      {
+        "id": "3.2.0.0",
+        "name": "RenderWare 3.2.0.0",
+        "detect": [{ "symbol": "RwEngineGetVersion", "returns": "0x32000" }],
+        "sources": ["GMKE5D"]
+      },
+      {
+        "id": "3.6.0.3",
+        "name": "RenderWare 3.6.0.3",
+        "root": "src",
+        "include": ["include"],
+        "define": { "GW_RW_VERSION": 221187, "GW_PLATFORM_GCN": 1 },
+        "detect": [{ "symbol": "RwEngineGetVersion", "returns": "0x36003" }],
+        "sources": ["SLUS_208.81"]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "GQNE5D",
+      "game": "Mortal Kombat: Deception",
+      "platform": "gc",
+      "platformName": "GameCube",
+      "region": "USA",
+      "retail": {
+        "map": "${MK_ORIG}/GQNE5D/files/mk6gc_release.MAP",
+        "elf": "${MK_ORIG}/GQNE5D/files/mk6gc_release.elf"
+      },
+      "decomp": "${MKD_DECOMP}",
+      "repository": "https://github.com/ShulkMaster/mk-deception"
+    },
+    {
+      "id": "SLUS_208.81",
+      "game": "Mortal Kombat: Deception",
+      "platform": "ps2",
+      "platformName": "PlayStation 2",
+      "region": "USA",
+      "retail": {
+        "elf": "${MK_ORIG}/SLUS_208.81/SLUS_208.81"
+      },
+      "decomp": "${MKD_DECOMP}",
+      "repository": "https://github.com/ShulkMaster/mk-deception"
+    },
+    {
+      "id": "GMKE5D",
+      "game": "Mortal Kombat: Deadly Alliance",
+      "platform": "gc",
+      "platformName": "GameCube",
+      "region": "USA",
+      "retail": {
+        "elf": "${MK_ORIG}/GMKE5D/files/mk5gc_release.elf"
+      },
+      "decomp": "${MKDA_DECOMP}",
+      "units": ["renderware/*"],
+      "repository": "https://github.com/ShulkMaster/mk-da"
+    }
+  ]
+}

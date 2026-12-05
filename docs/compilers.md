@@ -12,3 +12,17 @@ The PS2 RenderWare code was built with an older compiler than the game code
 
 The PS2 RenderWare libraries are optimized (`-O4,p`), unlike the GameCube
 3.6.0.3 ones.
+
+## GameCube 3.6.0.3 (`GQNE5D`)
+
+The RenderWare units are built without optimization (`-opt off -opt space`)
+and without automatic inlining: `_rwPluginRegistryWriteDataChunks` calls
+`_rwPluginRegistryGetSize` from the same unit (`bl` at `0x8025230C`), a call
+that automatic inlining would remove. The units that need it in mk-deception
+take `-inline noauto`.
+
+## GameCube 3.2.0.0 (`GMKE5D`)
+
+The 3.2.0.0 units are optimized and inline automatically:
+`_rwPluginRegistryWriteDataChunks` (`0x801B7858`) holds the body of
+`_rwPluginRegistryGetSize` instead of a call.

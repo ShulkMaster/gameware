@@ -1,0 +1,164 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hosts:
+    if: github.repository == 'ShulkMaster/gameware'
+    runs-on: ubuntu-latest
+    outputs:
+      mk-deception: ${{ steps.heads.outputs.mk-deception }}
+      mk-da: ${{ steps.heads.outputs.mk-da }}
+      trusted: ${{ steps.event.outputs.trusted }}
+      base: ${{ steps.event.outputs.base }}
+    steps:
+      - name: Resolve the host decomps' main commits
+        id: heads
+        run: |
+          set -eu
+          for repo in mk-deception mk-da; do
+            sha="$(git ls-remote "https://github.com/ShulkMaster/${repo}.git" refs/heads/main | cut -f1)"
+            test -n "$sha"
+            echo "${repo}: ${sha}"
+            echo "${repo}=${sha}" >> "$GITHUB_OUTPUT"
+          done
+
+      - name: Pick the base commit and check image access
+        id: event
+        env:
+          EVENT: ${{ github.event_name }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -eu
+          trusted=true
+          base=""
+          case "$EVENT" in
+            pull_request)
+              base="$PR_BASE"
+              if [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]; then
+                trusted=false
+              fi
+              ;;
+            push)
+              if [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]; then
+                base="$PUSH_BEFORE"
+              fi
+              ;;
+          esac
+          echo "trusted=${trusted}" >> "$GITHUB_OUTPUT"
+          echo "base=${base}" >> "$GITHUB_OUTPUT"
+          if [ "$trusted" = false ]; then
+            echo "Pull request from a fork: the private build image is not available to it, so the retail compare is skipped." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  compare:
+    needs: hosts
+    if: needs.hosts.outputs.trusted == 'true'
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/shulkmaster/mk-da-build:main
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - build: GQNE5D
+            decomp: mk-deception
+            version: GQNE5D
+            platform: gc
+          - build: SLUS_208.81
+            decomp: mk-deception
+            version: GQNE5D
+            platform: ps2
+          - build: GMKE5D
+            decomp: mk-da
+            version: GMKE5D
+            platform: gc
+    env:
+      BUILD: ${{ matrix.build }}
+      VERSION: ${{ matrix.version }}
+      PLATFORM: ${{ matrix.platform }}
+      HOST_SHA: ${{ needs.hosts.outputs[matrix.decomp] }}
+      BASE_SHA: ${{ needs.hosts.outputs.base }}
+      PS2_COMPILER: mwcps2-3.0b52-030722
+      ORIG_ROOT: /orig
+      COMPILERS: /compilers
+      BINUTILS: /binutils
+      TOOLS: /tools
+    steps:
+      - name: Check out gameware
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          path: gameware
+
+      - name: Check out ${{ matrix.decomp }}
+        uses: actions/checkout@v4
+        with:
+          repository: ShulkMaster/${{ matrix.decomp }}
+          ref: ${{ env.HOST_SHA }}
+          path: host
+          submodules: recursive
+
+      - name: Split the retail ${{ matrix.version }} build
+        working-directory: host
+        run: |
+          set -eu
+          git config --global --add safe.directory '*'
+          mkdir -p orig
+          cp -a "$ORIG_ROOT/$VERSION" orig/
+          if [ "$PLATFORM" = ps2 ]; then
+            cp -a "$ORIG_ROOT/$BUILD" orig/
+          fi
+          python3 configure.py --version "$VERSION" \
+            --binutils "$BINUTILS" --compilers "$COMPILERS" \
+            --dtk "$TOOLS/dtk" --objdiff "$TOOLS/objdiff-cli" \
+            --wrapper "$TOOLS/wibo" --sjiswrap "$TOOLS/sjiswrap.exe"
+          ninja "build/$VERSION/config.json"
+          mkdir -p build/tools
+          ln -sf "$TOOLS/objdiff-cli" "$TOOLS/wibo" build/tools/
+          if [ "$PLATFORM" = ps2 ]; then
+            python3 tools/download_tool.py ps2_compiler "build/ps2_compilers/PS2/$PS2_COMPILER" --tag "$PS2_COMPILER"
+          fi
+
+      - name: Compare the pull request with retail
+        run: |
+          set -eu
+          python3 gameware/tools/compare_rw.py diff "$VERSION" host --platform "$PLATFORM" \
+            --ps2-compiler "$PS2_COMPILER" --json head.json > head.md 2> head.err || status=$?
+          cat head.md head.err
+          cat head.md head.err >> "$GITHUB_STEP_SUMMARY"
+          exit "${status:-0}"
+
+      - name: Compare the base commit with retail
+        if: env.BASE_SHA != ''
+        continue-on-error: true
+        run: |
+          set -eu
+          git -C gameware worktree add --detach "$GITHUB_WORKSPACE/base" "$BASE_SHA"
+          python3 gameware/tools/compare_rw.py diff "$VERSION" host --platform "$PLATFORM" \
+            --ps2-compiler "$PS2_COMPILER" --tree "$GITHUB_WORKSPACE/base" --json base.json
+
+      - name: Fail on lost matches
+        run: |
+          set -eu
+          python3 gameware/tools/ci_gate.py --build "$BUILD" --head head.json --base base.json > gate.md || status=$?
+          cat gate.md
+          cat gate.md >> "$GITHUB_STEP_SUMMARY"
+          exit "${status:-0}"
