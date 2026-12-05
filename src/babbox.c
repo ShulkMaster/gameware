@@ -1,6 +1,6 @@
 #include "gameware/babbox.h"
 
-void RwBBoxCalculate(RWbabboxUnk00 *arg0, RWbabboxUnk01 *arg1, int arg2)
+RWbabboxUnk00 *RwBBoxCalculate(RWbabboxUnk00 *arg0, RWbabboxUnk01 *arg1, int arg2)
 {
     arg0->unk0C = arg1[0];
     arg0->unk00 = arg1[0];
@@ -25,4 +25,5 @@ void RwBBoxCalculate(RWbabboxUnk00 *arg0, RWbabboxUnk01 *arg1, int arg2)
             arg0->unk00.unk08 = arg1->unk08;
         }
     }
+    return arg0;
 }

@@ -25,6 +25,12 @@ POISONED_INCLUDES = {
 
 DEFINE_RE = re.compile(r"^\s*#\s*define\s+(\w+)(.*)$")
 IFNDEF_RE = re.compile(r"^\s*#\s*ifndef\s+(\w+)\s*$")
+CONDITIONAL_RE = re.compile(r"^\s*#\s*(if|ifdef|ifndef|elif|else)\b(.*)$")
+IDENT_RE = re.compile(r"[A-Za-z_]\w*")
+NUMBER_RE = re.compile(r"(?<!\w)\d\w*")
+GUARD_RE = re.compile(r"^GAMEWARE_\w+_H$")
+SELECTORS = {"GW_RW_VERSION", "GW_PLATFORM_GCN", "GW_PLATFORM_PS2"}
+VERSION_HEADER = Path("include/gameware/version.h")
 SUBMODULE_RE = re.compile(r"^\s*path\s*=\s*(\S+)\s*$", re.MULTILINE)
 
 IMAGE_TOOLS = [
@@ -42,20 +48,47 @@ def fail(message: str) -> None:
 def sources(gameware: Path) -> list:
     return sorted(
         p
-        for tree in gameware.glob("rw*")
+        for tree in (gameware / "src", gameware / "include")
         for p in tree.rglob("*")
         if p.suffix in (".c", ".h")
     )
 
 
+def selector_names(gameware: Path) -> set:
+    header = gameware / VERSION_HEADER
+    defined = set()
+    if header.is_file():
+        defined = {m.group(1) for m in map(DEFINE_RE.match, header.read_text().splitlines()) if m}
+    return SELECTORS | {name for name in defined if name.startswith("GW_RW_VERSION_")}
+
+
+def check_conditional(kind: str, condition: str, allowed: set, in_header: bool) -> str:
+    if kind in ("else", "elif"):
+        return f"#{kind}: write each version or platform block on its own"
+    names = [name for name in IDENT_RE.findall(NUMBER_RE.sub(" ", condition)) if name != "defined"]
+    if kind == "ifndef" and len(names) == 1 and GUARD_RE.match(names[0]):
+        return ""
+    unknown = sorted(set(names) - allowed)
+    if not names or unknown:
+        return f"#{kind}{condition}: unknown selector {', '.join(unknown) or '(none)'}; use {', '.join(sorted(allowed))}"
+    if in_header:
+        return ""
+    if kind == "ifndef" or "!" in condition.replace("!=", ""):
+        return f"#{kind}{condition}: negated selector; write the other block with its own selector"
+    if NUMBER_RE.search(condition):
+        return f"#{kind}{condition}: raw number; compare with a GW_RW_VERSION_* name"
+    return ""
+
+
 def check_macros(gameware: Path) -> list:
-    """Allow only `#ifndef X` + `#define X` include guards."""
     errors = []
+    allowed = selector_names(gameware)
     for path in sources(gameware):
+        rel = path.relative_to(gameware)
         previous = ""
         for number, line in enumerate(path.read_text().splitlines(), 1):
             define = DEFINE_RE.match(line)
-            if define:
+            if define and rel != VERSION_HEADER:
                 guard = IFNDEF_RE.match(previous)
                 is_guard = (
                     guard is not None
@@ -63,8 +96,12 @@ def check_macros(gameware: Path) -> list:
                     and define.group(2).strip() == ""
                 )
                 if not is_guard:
-                    rel = path.relative_to(gameware)
                     errors.append(f"{rel}:{number}: macro `{define.group(1)}`")
+            conditional = CONDITIONAL_RE.match(line)
+            if conditional:
+                error = check_conditional(*conditional.groups(), allowed, rel == VERSION_HEADER)
+                if error:
+                    errors.append(f"{rel}:{number}: {error}")
             if line.strip():
                 previous = line
     return errors

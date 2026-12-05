@@ -26,8 +26,8 @@ enum {
 
 void *_rwErrorOpen(void *arg0, int arg1, int arg2);
 void *_rwErrorClose(void *arg0, int arg1, int arg2);
-void RwErrorSet(RWbaerrUnk01 *arg0);
-void RwErrorGet(RWbaerrUnk01 *arg0);
+RWbaerrUnk01 *RwErrorSet(RWbaerrUnk01 *arg0);
+RWbaerrUnk01 *RwErrorGet(RWbaerrUnk01 *arg0);
 unsigned int _rwerror(unsigned int arg0, ...);
 
 #endif
