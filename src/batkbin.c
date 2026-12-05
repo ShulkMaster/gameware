@@ -106,11 +106,13 @@ RWbatkregUnk00 *_rwPluginRegistryInvokeRights(RWbatkregUnk00 *arg0, unsigned int
             break;
         }
     }
-    if (node != 0 && node->unk1C != 0) {
-        if (!node->unk1C(arg2, node->unk00, node->unk04, arg3)) {
-            return 0;
+    if (node != 0) {
+        if (node->unk1C != 0) {
+            if (!node->unk1C(arg2, node->unk00, node->unk04, arg3)) {
+                return 0;
+            }
+            return arg0;
         }
-        return arg0;
     }
     return 0;
 }
@@ -127,9 +129,10 @@ int _rwPluginRegistryGetSize(RWbatkregUnk00 *arg0, void *arg1)
             continue;
         }
         bytes = node->unk14(arg1, node->unk00, node->unk04);
-        if (bytes > 0) {
-            total += bytes + 12;
+        if (bytes <= 0) {
+            continue;
         }
+        total += bytes + 12;
     }
     return total;
 }

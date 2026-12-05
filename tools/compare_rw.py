@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 import argparse
-import importlib.util
 import json
 import os
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -26,6 +26,7 @@ SPLIT_RANGE_RE = re.compile(r"^\s+(\.\w+)\s+start:0x([0-9A-Fa-f]+)\s+end:0x([0-9
 DRIVE_RE = re.compile(r"^[A-Za-z]:/")
 PS2_BUILDS = {"GQNE5D": "SLUS_208.81"}
 PS2_COMPILER = "mwcps2-3.0b52-030722"
+PS2_ELF_SHA1 = {"SLUS_208.81": "7657eff03bbfd816c541693812ab6bea076f0cf9"}
 PS2_DROP = {"-proc", "-align", "-fp", "-fp_contract", "-common", "-sym", "-maxerrors", "-opt"}
 PS2_DROP_BARE = {"-multibyte"}
 PS2_PINS = {
@@ -248,12 +249,13 @@ def compare(args) -> None:
     out.mkdir(parents=True, exist_ok=True)
     extra = shlex.split(args.cflags)
     if args.platform == "ps2":
-        compare_ps2(args, gameware, host, tree, extra)
+        write_json(args, compare_ps2(args, gameware, host, tree, extra))
         return
 
     rows = []
     details = []
     project_units = []
+    results = {}
     for name in source_names(tree, args):
         unit = host.units.get(name)
         target = host.path(unit["target_path"]) if unit and unit.get("target_path") else None
@@ -268,6 +270,7 @@ def compare(args) -> None:
         obj.unlink(missing_ok=True)
         build = subprocess.run(cmd, cwd=host_root, capture_output=True, text=True)
         if build.returncode != 0:
+            results[name] = {"status": "compile error", "exact": False, "functions": {}}
             rows.append((name, unit["name"] if unit else "-", "compile error", []))
             details.append(f"{name}: compile error ({flags_from} flags): {compile_error(build.stdout + build.stderr)}")
             continue
@@ -276,6 +279,7 @@ def compare(args) -> None:
             fail(f"{name}: includes poisoned header {', '.join(bad)}")
         if target is None or not target.is_file():
             right = objdiff_json(host.tool("objdiff-cli"), ["diff", "-2", str(obj), "-o", "-", "--format", "json"])
+            results[name] = {"status": "no retail object", "exact": False, "functions": {}}
             rows.append((name, "-", "no retail object", []))
             for symbol in right["right"]["symbols"]:
                 if "instructions" in symbol:
@@ -295,15 +299,18 @@ def compare(args) -> None:
             s["name"] for s in diff["right"]["symbols"]
             if "instructions" in s and "target_symbol" not in s
         ]
+        functions = {}
         for symbol in diff["left"]["symbols"]:
             if "instructions" not in symbol:
                 continue
             percent = symbol.get("match_percent", 0.0) if "target_symbol" in symbol else None
+            functions[symbol["name"]] = percent
             if percent != 100.0:
                 shown = "missing in source" if percent is None else f"{percent:.2f}%"
                 details.append(f"{name}: {symbol['name']} (0x{int(symbol.get('size', 0)):X}) {shown}")
         for symbol in extras:
             details.append(f"{name}: {symbol} not in retail unit; {host.locate(symbol)}")
+        results[name] = {"status": None, "functions": functions, "extras": extras}
         rows.append((name, unit["name"], None, extras))
 
     (out / "objdiff.json").write_text(json.dumps({"min_version": "2.0.0", "units": project_units}, indent=2))
@@ -327,10 +334,17 @@ def compare(args) -> None:
         data = measure(measures, "total_data", "matched_data_percent")
         functions = f"{measures.get('matched_functions', 0)}/{measures.get('total_functions', 0)}"
         exact = "yes" if code == 100.0 and data == 100.0 and not extras else "no"
+        results[name].update({"exact": exact == "yes", "code": code, "data": data})
         print(f"| `{name}` | {retail} | {code:.2f} | {data:.2f} | {functions} | {exact} |")
     if details:
         print("\n" + "\n".join(f"- {line}" for line in details))
     print(f"\nObjects and objdiff project: {out}")
+    write_json(args, {"build": args.version, "units": results})
+
+
+def write_json(args, result: dict) -> None:
+    if args.json:
+        args.json.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
 
 
 def ps2_flags(command: list, include: Path, ps2_build: str, extra: list) -> list:
@@ -352,45 +366,43 @@ def ps2_flags(command: list, include: Path, ps2_build: str, extra: list) -> list
     return [*out, *SELECTORS[ps2_build], *extra]
 
 
-def load_ps2_cross(path: Path):
-    if not path.is_file():
-        fail(f"{path}: no ps2_cross.py; pass --ps2-cross")
-    spec = importlib.util.spec_from_file_location("ps2_cross", path)
-    module = importlib.util.module_from_spec(spec)
-    sys.modules["ps2_cross"] = module
-    try:
-        spec.loader.exec_module(module)
-    except ImportError as error:
-        fail(f"ps2_cross.py needs the host's PS2 venv ({error}); run this script with <host>/build/venv/bin/python")
-    return module
+def ps2_tools(args, host: Host) -> tuple:
+    compilers = args.ps2_compilers or host.path("build/ps2_compilers")
+    mwcc = compilers / "PS2" / args.ps2_compiler / "mwccps2.exe"
+    wibo = host.path("build/tools/wibo")
+    if not wibo.is_file():
+        wibo = Path(shutil.which("wibo") or wibo)
+    missing = [str(p) for p in (mwcc, wibo) if not p.is_file()]
+    if missing:
+        fail("missing PS2 tools: " + ", ".join(missing))
+    return wibo, mwcc
 
 
-def same_bytes(placement_func, start, image) -> bool:
-    if image.end_of(start) - start > placement_func.size:
-        return False
-    words = image.words_at(start, len(placement_func.words))
-    mask = placement_func.mask
-    return bool(((words & mask) == (placement_func.words & mask)).all())
+def compare_ps2(args, gameware: Path, host: Host, tree: Path, extra: list) -> dict:
+    from ps2_place import RetailImage, object_functions, place_unit
 
-
-def compare_ps2(args, gameware: Path, host: Host, tree: Path, extra: list) -> None:
     ps2_build = PS2_BUILDS.get(args.version)
     if ps2_build is None:
         fail(f"no PS2 retail build known for {args.version}")
-    cross = load_ps2_cross(args.ps2_cross or host.root / ".agent-work/tooling/ps2_cross.py")
-    tools = cross.Tools.find(args.ps2_compiler)
-    image = cross.Ps2Image(host.path(f"orig/{ps2_build}/{ps2_build}"))
-    out = gameware / "build" / "compare" / ps2_build
-    obj_dir = out / "obj"
+    wibo, mwcc = ps2_tools(args, host)
+    image = RetailImage(host.path(f"orig/{ps2_build}/{ps2_build}"), PS2_ELF_SHA1[ps2_build])
+    obj_dir = gameware / "build" / "compare" / ps2_build / "obj"
     obj_dir.mkdir(parents=True, exist_ok=True)
+    pins = dict(PS2_PINS.get(ps2_build, {}))
+    for pin in args.ps2_pin:
+        name, _, address = pin.partition("=")
+        pins[name] = int(address, 16)
 
-    units = []
-    failed = []
+    print(f"## {ps2_build} RW {RW_VERSIONS[ps2_build]} ({host.root.name}, {args.ps2_compiler}) vs {tree.name}\n")
+    print("| Unit | PS2 range | Code % | Functions | Exact |")
+    print("| --- | --- | ---: | ---: | --- |")
+    details = []
+    results = {}
     for name in source_names(tree, args):
         unit = host.units.get(name)
         if not unit or not unit.get("base_path"):
-            failed.append((name, f"no {args.version} unit to take flags from"))
-            continue
+            unit = host.template()[0]
+            details.append(f"{name}: flags from {unit['name'].rsplit('/', 1)[-1]} (no {args.version} rule for {name})")
         source = args.source.resolve() if args.source else tree / "src" / f"{name}.c"
         flags = ps2_flags(host.command(unit), tree / "include", ps2_build, extra)
         obj = obj_dir / f"{source.stem}.o"
@@ -400,87 +412,49 @@ def compare_ps2(args, gameware: Path, host: Host, tree: Path, extra: list) -> No
         obj.unlink(missing_ok=True)
         deps.unlink(missing_ok=True)
         build = subprocess.run(
-            [str(tools.wibo), str(tools.mwcc), *flags, "-MMD", "-c", str(source), "-o", str(obj_dir)],
+            [str(wibo), str(mwcc), *flags, "-MMD", "-c", str(source), "-o", str(obj_dir)],
             cwd=host.root, capture_output=True, text=True,
         )
         if not had_stray and stray.exists():
             stray.replace(deps)
         if build.returncode != 0 or not obj.is_file():
-            failed.append((name, "compile error: " + compile_error(build.stdout + build.stderr)))
+            results[name] = {"status": "compile error", "exact": False, "functions": {}}
+            print(f"| `{name}` | - | compile error | | no |")
+            details.append(f"{name}: compile error: {compile_error(build.stdout + build.stderr)}")
             continue
         bad = poisoned(read_deps(deps, host.root), host.root, args.version)
         if bad:
             fail(f"{name}: includes poisoned header {', '.join(bad)}")
-        entry = cross.Unit(unit["name"].split("/", 1)[1], str(source), " ".join(flags), obj)
-        entry.sections, entry.syms = cross.read_obj(obj)
-        entry.funcs = cross.unit_functions(entry.sections, entry.syms)
-        units.append(entry)
-
-    pins = dict(PS2_PINS.get(ps2_build, {}))
-    for pin in args.ps2_pin:
-        name, _, address = pin.partition("=")
-        pins[name] = int(address, 16)
-    if pins:
-        place = cross.place_unit
-
-        def place_pinned(entry, image, known, min_sim):
-            pinned = {cross.key_for(entry, f.name, f.local): pins[f.name] for f in entry.funcs if f.name in pins}
-            place(entry, image, {**known, **pinned}, min_sim)
-
-        cross.place_unit = place_pinned
-    result = cross.run_pipeline(units, image, tools, out / "place", args.min_sim, "")
-    reports = {}
-    for label in ("struct", "named"):
-        path = out / "place" / f"report_{label}.json"
-        if path.is_file():
-            reports[label] = {u["name"]: u for u in json.loads(path.read_text()).get("units", [])}
-
-    print(f"\n## {ps2_build} RW {RW_VERSIONS[ps2_build]} ({host.root.name}, {args.ps2_compiler}) vs {tree.name}\n")
-    print("| Unit | PS2 range | Struct % | Named % | Functions | Exact |")
-    print("| --- | --- | ---: | ---: | ---: | --- |")
-    details = []
-    scored = {u.name: u for u in result.units}
-    for entry in units:
-        key = f"main/{entry.name}"
-        unit_name = entry.name.rsplit("/", 1)[-1]
-        if entry.name not in scored or entry.error or key not in reports.get("struct", {}):
-            reason = entry.error or "not located"
-            print(f"| `{unit_name}` | - | {reason} | | | no |")
-            for func in entry.funcs:
-                details.append(f"{unit_name}: {func.name} (0x{func.size:X}) not located")
+        placements = place_unit(object_functions(obj), image, pins)
+        located = [p for p in placements if p.address is not None]
+        if not located:
+            results[name] = {"status": "not located", "exact": False, "functions": {p.function.name: None for p in placements}}
+            print(f"| `{name}` | - | not located | | no |")
+            details.extend(f"{name}: {p.function.name} (0x{p.function.size:X}) not located" for p in placements)
             continue
-        struct = reports["struct"][key]
-        named = reports.get("named", {}).get(key, {})
-        measures = struct.get("measures", {})
-        code = measure(measures, "total_code", "matched_code_percent")
-        named_code = measure(named.get("measures", {}), "total_code", "matched_code_percent")
-        placed = {p.func.name: p for p in entry.placed}
-        missing = [f for f in entry.funcs if f.name not in placed]
-        matched = measures.get("matched_functions", 0)
-        for func in struct.get("functions", []):
-            percent = float(func.get("fuzzy_match_percent", 0.0))
-            if percent == 100.0:
+        total = sum(p.function.size for p in placements)
+        code = sum(p.score * p.function.size for p in placements) / total if total else 100.0
+        matched = sum(p.exact for p in placements)
+        exact = matched == len(placements)
+        low = min(p.address for p in located)
+        high = max(p.address + p.function.size for p in located)
+        print(f"| `{name}` | 0x{low:08X}-0x{high:08X} | {code:.2f} | {matched}/{len(placements)} | {'yes' if exact else 'no'} |")
+        for p in placements:
+            if p.exact:
                 continue
-            at = placed.get(func["name"])
-            where = f" at 0x{at.start:08X}" if at else ""
-            if at and same_bytes(at.func, at.start, image):
-                matched += 1
-                details.append(f"{unit_name}: {func['name']}{where} bytes equal retail (scorer trims the trailing nop)")
-                continue
-            details.append(f"{unit_name}: {func['name']} (0x{int(func.get('size', 0)):X}){where} {percent:.2f}%")
-        functions = f"{matched}/{len(entry.funcs)}"
-        exact = "yes" if matched == len(entry.funcs) and not missing else "no"
-        lo, hi = entry.text
-        print(f"| `{unit_name}` | 0x{lo:08X}-0x{hi:08X} | {code:.2f} | {named_code:.2f} | {functions} | {exact} |")
-        for func in missing:
-            details.append(f"{unit_name}: {func.name} (0x{func.size:X}) not located")
-        if entry.gaps:
-            details.append(f"{unit_name}: {len(entry.gaps)} PS2 functions in range with no source")
-    for name, reason in failed:
-        print(f"| `{name}` | - | {reason} | | | no |")
+            where = f" at 0x{p.address:08X}" if p.address is not None else ""
+            shown = p.note or f"{p.score:.2f}%"
+            details.append(f"{name}: {p.function.name} (0x{p.function.size:X}){where} {shown}")
+        results[name] = {
+            "status": None,
+            "exact": exact,
+            "code": round(code, 2),
+            "functions": {p.function.name: (100.0 if p.exact else None if p.address is None else round(p.score, 2)) for p in placements},
+        }
     if details:
         print("\n" + "\n".join(f"- {line}" for line in details))
-    print(f"\nObjects, placement and reports: {out}")
+    print(f"\nObjects: {obj_dir}")
+    return {"build": ps2_build, "units": results}
 
 
 def m2c(args) -> None:
@@ -534,10 +508,10 @@ def main() -> None:
     diff.add_argument("--platform", choices=["gc", "ps2"], default="gc",
                       help="ps2: compile with the PS2 compiler and place the functions in the game's PS2 ELF")
     diff.add_argument("--ps2-compiler", default=PS2_COMPILER)
-    diff.add_argument("--ps2-cross", type=Path, help="placement library (default: <host>/.agent-work/tooling/ps2_cross.py)")
-    diff.add_argument("--min-sim", type=float, default=0.55, help="PS2: minimum similarity to place a non-exact function")
+    diff.add_argument("--ps2-compilers", type=Path, help="PS2: compilers root holding PS2/<id>/mwccps2.exe (default: <host>/build/ps2_compilers)")
     diff.add_argument("--ps2-pin", action="append", default=[], metavar="FUNC=0xADDR",
                       help="PS2: known start address of a function (repeatable)")
+    diff.add_argument("--json", type=Path, help="also write per-unit and per-function results as JSON")
     diff.set_defaults(run=compare)
 
     decompile = sub.add_parser("m2c", help="run m2c on the host's retail assembly of one unit")
