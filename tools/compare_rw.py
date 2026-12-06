@@ -107,6 +107,7 @@ PS2_PINS = {
         "_rwChunkGroupOpen": 0x1ACBB0,
         "_rwChunkGroupClose": 0x1ACC40,
         "RwBBoxCalculate": 0x1AD4C0,
+        "RwRasterSetFromImage": 0x1B14C0,
         "_rwObjectHasFrameSetFrame": 0x1B31E0,
         "_rwObjectHasFrameReleaseFrame": 0x1B3250,
         "_rwRenderPipelineOpen": 0x1CEE60,
