@@ -3,6 +3,7 @@ name: Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
   repository_dispatch:
     types: [decomp-updated]
@@ -14,12 +15,12 @@ permissions:
   packages: read
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.pull_request.number) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   decomps:
-    if: github.repository == 'ShulkMaster/gameware'
+    if: github.repository == 'ShulkMaster/gameware' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     outputs:
       mk-deception: ${{ steps.heads.outputs.mk-deception }}
@@ -157,13 +158,21 @@ jobs:
             --base "/${GITHUB_REPOSITORY#*/}/" \
             --out "$GITHUB_WORKSPACE/_site"
 
+      - name: Upload the site
+        uses: actions/upload-artifact@v4
+        with:
+          name: deduck_site
+          path: _site
+
       - name: Upload the Pages artifact
+        if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   deploy:
     needs: site
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write

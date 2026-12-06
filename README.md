@@ -53,3 +53,4 @@ python3 tools/compare_rw.py m2c GQNE5D path/to/mk-deception baerr -f RwErrorSet 
 - [Libraries in scope](docs/libraries.md)
 - [Source layout](docs/layout.md)
 - [Tools](docs/tools.md)
+- [Continuous integration](docs/ci.md)
