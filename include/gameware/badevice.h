@@ -75,6 +75,14 @@ typedef struct RWbadeviceUnk02 {
     RWCBDeviceTableEntry unk70;
 } RWbadeviceUnk02;
 
+enum {
+    stkEngineLightPass = 0xA
+};
+
+typedef struct RWbadeviceUnk03 {
+    unsigned short unk00;
+} RWbadeviceUnk03;
+
 unsigned int _rwGetNumEngineInstances(void);
 
 #endif

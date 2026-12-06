@@ -149,6 +149,16 @@ PS2_PINS = {
         "_rpSectorClose": 0x1D7350,
         "RpWorldSectorRegisterPlugin": 0x1D7370,
         "RpWorldSectorRegisterPluginStream": 0x1D73A0,
+        "LightTidyDestroyLight": 0x1D5B50,
+        "LightSync": 0x1D5B60,
+        "RpLightSetRadius": 0x1D5B70,
+        "RpLightSetColor": 0x1D5BB0,
+        "RpLightSetConeAngle": 0x1D5C10,
+        "RpLightRegisterPlugin": 0x1D5C80,
+        "RpLightDestroy": 0x1D5CB0,
+        "RpLightCreate": 0x1D5D10,
+        "_rpLightClose": 0x1D5E00,
+        "_rpLightOpen": 0x1D5E80,
     },
 }
 
