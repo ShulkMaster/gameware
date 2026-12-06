@@ -3,6 +3,7 @@
 
 #include "gameware/version.h"
 #include "gameware/bamemory.h"
+#include "gameware/baframe.h"
 
 #ifdef GW_PLATFORM_GCN
 extern char *RwEngineInstance;
@@ -82,6 +83,11 @@ enum {
 typedef struct RWbadeviceUnk03 {
     unsigned short unk00;
 } RWbadeviceUnk03;
+
+typedef struct RWbadeviceUnk04 {
+    unsigned char unk00[0xBC];
+    RWbaframeUnk01 unkBC;
+} RWbadeviceUnk04;
 
 unsigned int _rwGetNumEngineInstances(void);
 
