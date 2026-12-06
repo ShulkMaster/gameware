@@ -34,6 +34,7 @@ typedef struct RWbadeviceUnk00 {
 
 typedef struct RWbadeviceUnk01 {
     int unk00;
+    unsigned int unk04;
 } RWbadeviceUnk01;
 
 enum {
