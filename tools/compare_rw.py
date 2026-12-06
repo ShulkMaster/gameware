@@ -159,6 +159,10 @@ PS2_PINS = {
         "RpLightCreate": 0x1D5D10,
         "_rpLightClose": 0x1D5E00,
         "_rpLightOpen": 0x1D5E80,
+        "QuatFromXDiagDomMatrix": 0x23A720,
+        "QuatFromYDiagDomMatrix": 0x23A7A0,
+        "QuatFromZDiagDomMatrix": 0x23A820,
+        "RtQuatConvertFromMatrix": 0x23A8A0,
     },
 }
 
