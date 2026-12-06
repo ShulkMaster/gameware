@@ -225,6 +225,9 @@ PS2_PINS = {
         "QuatFromYDiagDomMatrix": 0x23A7A0,
         "QuatFromZDiagDomMatrix": 0x23A820,
         "RtQuatConvertFromMatrix": 0x23A8A0,
+        "_rpSkinSplitDataDestroy": 0x21DB40,
+        "_rpSkinSplitDataStreamRead": 0x21DBA0,
+        "_rpSkinSplitDataStreamGetSize": 0x21DD70,
     },
 }
 
