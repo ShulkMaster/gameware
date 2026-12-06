@@ -1,12 +1,24 @@
 #ifndef GAMEWARE_BASECTOR_H
 #define GAMEWARE_BASECTOR_H
 
+#include "gameware/version.h"
 #include "gameware/batkreg.h"
+#include "gameware/p2core.h"
 
 typedef struct RWbasectorUnk00 {
     int unk00;
     int unk04;
 } RWbasectorUnk00;
+
+typedef struct RWbasectorUnk01 {
+#if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
+    unsigned char unk00[0x7C];
+#endif
+#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
+    unsigned char unk00[0x88];
+#endif
+    RWp2coreUnk01 *renderPipe;
+} RWbasectorUnk01;
 
 extern RWbatkregUnk00 sectorTKList;
 
