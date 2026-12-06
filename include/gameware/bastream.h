@@ -50,7 +50,11 @@ typedef struct RWbastreamUnk02 {
 
 void *_rwStreamModuleOpen(void *arg0, int arg1, int arg2);
 void *_rwStreamModuleClose(void *arg0, int arg1, int arg2);
-RWbastreamUnk02 *RwStreamSkip();
 RWbastreamUnk02 *_rwStreamInitialize(RWbastreamUnk02 *arg0, int arg1, int arg2, int arg3, void *arg4);
+unsigned int RwStreamRead(RWbastreamUnk02 *arg0, void *arg1, unsigned int arg2);
+RWbastreamUnk02 *RwStreamWrite(RWbastreamUnk02 *arg0, const void *arg1, unsigned int arg2);
+RWbastreamUnk02 *RwStreamSkip(RWbastreamUnk02 *arg0, unsigned int arg1);
+int RwStreamClose(RWbastreamUnk02 *arg0, void *arg1);
+RWbastreamUnk02 *RwStreamOpen(int arg0, int arg1, void *arg2);
 
 #endif

@@ -4,10 +4,6 @@
 #include "gameware/version.h"
 
 void *memcpy(void *arg0, const void *arg1, unsigned int arg2);
-unsigned int RwStreamRead(RWbastreamUnk02 *arg0, void *arg1, unsigned int arg2);
-RWbastreamUnk02 *RwStreamWrite(RWbastreamUnk02 *arg0, const void *arg1, unsigned int arg2);
-void *RwMemLittleEndian32(void *arg0, unsigned int arg1);
-void *RwMemNative32(void *arg0, unsigned int arg1);
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 static int ChunkIsComplex(const RWbabinaryUnk00 *arg0)

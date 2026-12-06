@@ -44,6 +44,7 @@ typedef struct RWbamemoryUnk02 {
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 void _rwFreeListEnable(int arg0);
+RWbamemoryUnk00 *RwFreeListCreate(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
 void *_rwFreeListAllocReal(RWbamemoryUnk00 *arg0, unsigned int arg1);
 RWbamemoryUnk00 *_rwFreeListFreeReal(RWbamemoryUnk00 *arg0, void *arg1);
 int RwFreeListPurge(RWbamemoryUnk00 *arg0);
@@ -58,6 +59,7 @@ RWbamemoryUnk00 *RwFreeListCreateAndPreallocateSpace(unsigned int arg0, unsigned
 int RwFreeListDestroy(RWbamemoryUnk00 *arg0);
 RWbamemoryUnk00 *RwFreeListForAllUsed(RWbamemoryUnk00 *arg0, RWCBUsedBlock arg1, void *arg2);
 int RwFreeListPurgeAllFreeLists(void);
+int _rwMemoryOpen(RWbamemoryUnk02 *arg0);
 void _rwMemoryClose(void);
 
 #endif
