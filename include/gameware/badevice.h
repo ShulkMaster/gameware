@@ -89,6 +89,13 @@ typedef struct RWbadeviceUnk04 {
     RWbaframeUnk01 unkBC;
 } RWbadeviceUnk04;
 
+#if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
+typedef struct RWbadeviceUnk05 {
+    unsigned char unk00[0x134];
+    RWbadeviceUnk00 unk134;
+} RWbadeviceUnk05;
+#endif
+
 unsigned int _rwGetNumEngineInstances(void);
 
 #endif
