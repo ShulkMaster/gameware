@@ -113,6 +113,7 @@ PS2_PINS = {
         "_rwRenderPipelineClose": 0x1CEE90,
         "_rwPipeAttach": 0x1CEEC0,
         "_rwPipeInitForCamera": 0x1CEED0,
+        "RxRenderStateVectorSetDefaultRenderStateVector": 0x1D2ED0,
         "_repartition": 0x1D3070,
         "_insertionsort": 0x1D32B0,
         "_rx_rxRadixExchangeSort": 0x1D3440,
