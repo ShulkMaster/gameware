@@ -36,6 +36,44 @@ typedef struct RWbadeviceUnk01 {
     int unk00;
 } RWbadeviceUnk01;
 
+enum {
+    stkDeviceTable = 0x48
+};
+
+typedef int (*RWCBDeviceTableEntry)(void *, void *, int);
+
+typedef struct RWbadeviceUnk02 {
+    RWCBDeviceTableEntry unk00;
+    RWCBDeviceTableEntry unk04;
+    RWCBDeviceTableEntry unk08;
+    RWCBDeviceTableEntry unk0C;
+    RWCBDeviceTableEntry unk10;
+    RWCBDeviceTableEntry unk14;
+    RWCBDeviceTableEntry unk18;
+    RWCBDeviceTableEntry unk1C;
+    RWCBDeviceTableEntry unk20;
+    RWCBDeviceTableEntry unk24;
+    RWCBDeviceTableEntry unk28;
+    RWCBDeviceTableEntry unk2C;
+    RWCBDeviceTableEntry unk30;
+    RWCBDeviceTableEntry unk34;
+    RWCBDeviceTableEntry unk38;
+    RWCBDeviceTableEntry unk3C;
+    RWCBDeviceTableEntry unk40;
+    RWCBDeviceTableEntry unk44;
+    RWCBDeviceTableEntry unk48;
+    RWCBDeviceTableEntry unk4C;
+    RWCBDeviceTableEntry unk50;
+    RWCBDeviceTableEntry unk54;
+    RWCBDeviceTableEntry unk58;
+    RWCBDeviceTableEntry unk5C;
+    RWCBDeviceTableEntry unk60;
+    RWCBDeviceTableEntry unk64;
+    RWCBDeviceTableEntry unk68;
+    RWCBDeviceTableEntry unk6C;
+    RWCBDeviceTableEntry unk70;
+} RWbadeviceUnk02;
+
 unsigned int _rwGetNumEngineInstances(void);
 
 #endif
