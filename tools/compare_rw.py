@@ -237,6 +237,8 @@ PS2_PINS = {
         "_rpSkinSplitDataDestroy": 0x21DB40,
         "_rpSkinSplitDataStreamRead": 0x21DBA0,
         "_rpSkinSplitDataStreamGetSize": 0x21DD70,
+        "RpHAnimKeyFrameStreamRead": 0x21F4B0,
+        "RpHAnimKeyFrameStreamGetSize": 0x21F5A0,
     },
 }
 
