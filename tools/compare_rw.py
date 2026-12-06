@@ -32,6 +32,11 @@ PS2_DROP_PAIRS = {("-inline", "noauto")}
 PS2_DROP_BARE = {"-multibyte"}
 PS2_PINS = {
     "SLUS_208.81": {
+        "ChunkIsComplex": 0x1A7860,
+        "_rwStreamReadChunkHeader": 0x1A79C0,
+        "RwStreamFindChunk": 0x1A7B10,
+        "RwStreamReadReal": 0x1A7C70,
+        "RwStreamReadInt32": 0x1A7CD0,
         "_rwColorOpen": 0x1A7D30,
         "_rwColorClose": 0x1A7D50,
         "_rwErrorOpen": 0x1A7D70,
