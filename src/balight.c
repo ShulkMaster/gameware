@@ -198,7 +198,7 @@ RWbalightUnk03 *RpLightCreate(int arg0)
     created->unk00.unk00[2] = 0;
     created->unk00.unk00[3] = 0;
     created->unk00.unk04 = 0;
-    created->unk10 = LightSync;
+    created->unk00.unk10 = LightSync;
     created->unk14 = 0.0f;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
     created->unk28 = 0.0f;

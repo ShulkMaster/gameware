@@ -5,8 +5,6 @@
 #include "gameware/batypehf.h"
 #include "gameware/bamemory.h"
 
-typedef void *(*RWCBLightSync)(void *);
-
 typedef struct RWbalightUnk00 {
     int unk00;
     int unk04;
@@ -25,7 +23,6 @@ typedef struct RWbalightUnk02 {
 
 typedef struct RWbalightUnk03 {
     RWbatypehfUnk00 unk00;
-    RWCBLightSync unk10;
     float unk14;
     RWbalightUnk02 unk18;
     float unk28;
