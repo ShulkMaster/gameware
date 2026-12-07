@@ -21,10 +21,10 @@ static void InitLeaf(RWpalquantUnk01 *arg0)
 {
     arg0->unk18 = 0;
     arg0->unk00 = 0.0f;
-    arg0->unk04.unk00 = 0.0f;
-    arg0->unk04.unk04 = 0.0f;
-    arg0->unk04.unk08 = 0.0f;
-    arg0->unk04.unk0C = 0.0f;
+    arg0->unk04 = 0.0f;
+    arg0->unk08 = 0.0f;
+    arg0->unk0C = 0.0f;
+    arg0->unk10 = 0.0f;
     arg0->unk14 = 0.0f;
 }
 
@@ -52,18 +52,18 @@ static void LeafAddPixel(RWpalquantUnk01 *arg0, RWbaimageUnk01 *arg1, float arg2
     tone.unk04 = tone.unk04 * arg2;
     tone.unk08 = tone.unk08 * arg2;
     tone.unk0C = tone.unk0C * arg2;
-    arg0->unk04.unk00 = arg0->unk04.unk00 + tone.unk00;
-    arg0->unk04.unk04 = arg0->unk04.unk04 + tone.unk04;
-    arg0->unk04.unk08 = arg0->unk04.unk08 + tone.unk08;
-    arg0->unk04.unk0C = arg0->unk04.unk0C + tone.unk0C;
+    arg0->unk04 = arg0->unk04 + tone.unk00;
+    arg0->unk08 = arg0->unk08 + tone.unk04;
+    arg0->unk0C = arg0->unk0C + tone.unk08;
+    arg0->unk10 = arg0->unk10 + tone.unk0C;
 }
 
 static void LeafCalcStats(RWpalquantUnk01 *arg0, RWbaimageUnk01 *arg1)
 {
     RWpalquantUnk00 tone;
 
-    arg0->unk14 = arg0->unk14 - (arg0->unk04.unk00 * arg0->unk04.unk00 + arg0->unk04.unk04 * arg0->unk04.unk04 +
-                                 arg0->unk04.unk08 * arg0->unk04.unk08 + arg0->unk04.unk0C * arg0->unk04.unk0C) /
+    arg0->unk14 = arg0->unk14 - (arg0->unk04 * arg0->unk04 + arg0->unk08 * arg0->unk08 +
+                                 arg0->unk0C * arg0->unk0C + arg0->unk10 * arg0->unk10) /
                                     arg0->unk00;
     if (arg0->unk14 < 0.0f) {
         arg0->unk14 = 0.0f;
@@ -77,10 +77,10 @@ static void LeafCalcStats(RWpalquantUnk01 *arg0, RWbaimageUnk01 *arg1)
     tone.unk04 = tone.unk04 * arg0->unk00;
     tone.unk08 = tone.unk08 * arg0->unk00;
     tone.unk0C = tone.unk0C * arg0->unk00;
-    arg0->unk04.unk00 = arg0->unk04.unk00 + tone.unk00;
-    arg0->unk04.unk04 = arg0->unk04.unk04 + tone.unk04;
-    arg0->unk04.unk08 = arg0->unk04.unk08 + tone.unk08;
-    arg0->unk04.unk0C = arg0->unk04.unk0C + tone.unk0C;
+    arg0->unk04 = arg0->unk04 + tone.unk00;
+    arg0->unk08 = arg0->unk08 + tone.unk04;
+    arg0->unk0C = arg0->unk0C + tone.unk08;
+    arg0->unk10 = arg0->unk10 + tone.unk0C;
 }
 
 static void StatsAdd(RWpalquantUnk01 *arg0, RWpalquantUnk01 *arg1, RWpalquantUnk01 *arg2)
@@ -95,14 +95,14 @@ static void StatsAdd(RWpalquantUnk01 *arg0, RWpalquantUnk01 *arg1, RWpalquantUnk
         if (arg2->unk00 > 0.0f) {
             inv1 = 1.0f / arg1->unk00;
             inv2 = 1.0f / arg2->unk00;
-            mean1.unk00 = arg1->unk04.unk00 * inv1;
-            mean1.unk04 = arg1->unk04.unk04 * inv1;
-            mean1.unk08 = arg1->unk04.unk08 * inv1;
-            mean1.unk0C = arg1->unk04.unk0C * inv1;
-            mean2.unk00 = arg2->unk04.unk00 * inv2;
-            mean2.unk04 = arg2->unk04.unk04 * inv2;
-            mean2.unk08 = arg2->unk04.unk08 * inv2;
-            mean2.unk0C = arg2->unk04.unk0C * inv2;
+            mean1.unk00 = arg1->unk04 * inv1;
+            mean1.unk04 = arg1->unk08 * inv1;
+            mean1.unk08 = arg1->unk0C * inv1;
+            mean1.unk0C = arg1->unk10 * inv1;
+            mean2.unk00 = arg2->unk04 * inv2;
+            mean2.unk04 = arg2->unk08 * inv2;
+            mean2.unk08 = arg2->unk0C * inv2;
+            mean2.unk0C = arg2->unk10 * inv2;
             mean1.unk00 = mean1.unk00 - mean2.unk00;
             mean1.unk04 = mean1.unk04 - mean2.unk04;
             mean1.unk08 = mean1.unk08 - mean2.unk08;
@@ -112,10 +112,10 @@ static void StatsAdd(RWpalquantUnk01 *arg0, RWpalquantUnk01 *arg1, RWpalquantUnk
                                             (inv1 + inv2);
         }
     }
-    arg0->unk04.unk00 = arg1->unk04.unk00 + arg2->unk04.unk00;
-    arg0->unk04.unk04 = arg1->unk04.unk04 + arg2->unk04.unk04;
-    arg0->unk04.unk08 = arg1->unk04.unk08 + arg2->unk04.unk08;
-    arg0->unk04.unk0C = arg1->unk04.unk0C + arg2->unk04.unk0C;
+    arg0->unk04 = arg1->unk04 + arg2->unk04;
+    arg0->unk08 = arg1->unk08 + arg2->unk08;
+    arg0->unk0C = arg1->unk0C + arg2->unk0C;
+    arg0->unk10 = arg1->unk10 + arg2->unk10;
     arg0->unk00 = arg1->unk00 + arg2->unk00;
 }
 
@@ -127,23 +127,23 @@ static void StatsSub(RWpalquantUnk01 *arg0, RWpalquantUnk01 *arg1, RWpalquantUnk
     RWpalquantUnk00 mean0;
 
     arg0->unk00 = arg1->unk00 - arg2->unk00;
-    arg0->unk04.unk00 = arg1->unk04.unk00 - arg2->unk04.unk00;
-    arg0->unk04.unk04 = arg1->unk04.unk04 - arg2->unk04.unk04;
-    arg0->unk04.unk08 = arg1->unk04.unk08 - arg2->unk04.unk08;
-    arg0->unk04.unk0C = arg1->unk04.unk0C - arg2->unk04.unk0C;
+    arg0->unk04 = arg1->unk04 - arg2->unk04;
+    arg0->unk08 = arg1->unk08 - arg2->unk08;
+    arg0->unk0C = arg1->unk0C - arg2->unk0C;
+    arg0->unk10 = arg1->unk10 - arg2->unk10;
     arg0->unk14 = arg1->unk14 - arg2->unk14;
     if (arg0->unk00 > 0.0f) {
         if (arg2->unk00 > 0.0f) {
             inv2 = 1.0f / arg2->unk00;
             inv0 = 1.0f / arg0->unk00;
-            mean2.unk00 = arg2->unk04.unk00 * inv2;
-            mean2.unk04 = arg2->unk04.unk04 * inv2;
-            mean2.unk08 = arg2->unk04.unk08 * inv2;
-            mean2.unk0C = arg2->unk04.unk0C * inv2;
-            mean0.unk00 = arg0->unk04.unk00 * inv0;
-            mean0.unk04 = arg0->unk04.unk04 * inv0;
-            mean0.unk08 = arg0->unk04.unk08 * inv0;
-            mean0.unk0C = arg0->unk04.unk0C * inv0;
+            mean2.unk00 = arg2->unk04 * inv2;
+            mean2.unk04 = arg2->unk08 * inv2;
+            mean2.unk08 = arg2->unk0C * inv2;
+            mean2.unk0C = arg2->unk10 * inv2;
+            mean0.unk00 = arg0->unk04 * inv0;
+            mean0.unk04 = arg0->unk08 * inv0;
+            mean0.unk08 = arg0->unk0C * inv0;
+            mean0.unk0C = arg0->unk10 * inv0;
             mean2.unk00 = mean2.unk00 - mean0.unk00;
             mean2.unk04 = mean2.unk04 - mean0.unk04;
             mean2.unk08 = mean2.unk08 - mean0.unk08;
@@ -160,10 +160,10 @@ static void RepresentativeColor(RWbaimageUnk01 *arg0, RWpalquantUnk01 *arg1)
     RWpalquantUnk00 tone;
     int level[4];
 
-    tone.unk00 = arg1->unk04.unk00 * (1.0f / arg1->unk00);
-    tone.unk04 = arg1->unk04.unk04 * (1.0f / arg1->unk00);
-    tone.unk08 = arg1->unk04.unk08 * (1.0f / arg1->unk00);
-    tone.unk0C = arg1->unk04.unk0C * (1.0f / arg1->unk00);
+    tone.unk00 = arg1->unk04 * (1.0f / arg1->unk00);
+    tone.unk04 = arg1->unk08 * (1.0f / arg1->unk00);
+    tone.unk08 = arg1->unk0C * (1.0f / arg1->unk00);
+    tone.unk0C = arg1->unk10 * (1.0f / arg1->unk00);
     FromMatchSpace(&tone);
     level[0] = tone.unk00 * 255.99f;
     level[1] = tone.unk04 * 255.99f;
@@ -282,10 +282,10 @@ static void assignindex(RWpalquantUnk02 *arg0, int *arg1, int arg2, RWpalquantUn
 {
     int corner[4];
     RWpalquantUnk03 span;
-    int dr;
-    int dg;
-    int db;
-    int da;
+    int delta0;
+    int delta1;
+    int delta2;
+    int delta3;
     int slot;
 
     if (arg0 == 0) {
@@ -299,18 +299,18 @@ static void assignindex(RWpalquantUnk02 *arg0, int *arg1, int arg2, RWpalquantUn
     span.unk10[1] = arg1[1] + (1 << arg2);
     span.unk10[2] = arg1[2] + (1 << arg2);
     span.unk10[3] = arg1[3] + (1 << arg2);
-    dr = span.unk10[0] - arg3->unk00[0];
-    dg = span.unk10[1] - arg3->unk00[1];
-    db = span.unk10[2] - arg3->unk00[2];
-    da = span.unk10[3] - arg3->unk00[3];
-    if (dr <= 0 || dg <= 0 || db <= 0 || da <= 0) {
+    delta0 = span.unk10[0] - arg3->unk00[0];
+    delta1 = span.unk10[1] - arg3->unk00[1];
+    delta2 = span.unk10[2] - arg3->unk00[2];
+    delta3 = span.unk10[3] - arg3->unk00[3];
+    if (delta0 <= 0 || delta1 <= 0 || delta2 <= 0 || delta3 <= 0) {
         return;
     }
-    dr = span.unk00[0] - arg3->unk10[0];
-    dg = span.unk00[1] - arg3->unk10[1];
-    db = span.unk00[2] - arg3->unk10[2];
-    da = span.unk00[3] - arg3->unk10[3];
-    if (dr >= 0 || dg >= 0 || db >= 0 || da >= 0) {
+    delta0 = span.unk00[0] - arg3->unk10[0];
+    delta1 = span.unk00[1] - arg3->unk10[1];
+    delta2 = span.unk00[2] - arg3->unk10[2];
+    delta3 = span.unk00[3] - arg3->unk10[3];
+    if (delta0 >= 0 || delta1 >= 0 || delta2 >= 0 || delta3 >= 0) {
         return;
     }
     if (arg2 == 0) {
@@ -343,10 +343,10 @@ static void addvolume(RWpalquantUnk02 *arg0, int *arg1, int arg2, RWpalquantUnk0
 {
     int corner[4];
     RWpalquantUnk03 span;
-    int dr;
-    int dg;
-    int db;
-    int da;
+    int delta0;
+    int delta1;
+    int delta2;
+    int delta3;
     int slot;
 
     if (arg0 == 0) {
@@ -360,30 +360,30 @@ static void addvolume(RWpalquantUnk02 *arg0, int *arg1, int arg2, RWpalquantUnk0
     span.unk10[1] = arg1[1] + (1 << arg2);
     span.unk10[2] = arg1[2] + (1 << arg2);
     span.unk10[3] = arg1[3] + (1 << arg2);
-    dr = span.unk10[0] - arg3->unk00[0];
-    dg = span.unk10[1] - arg3->unk00[1];
-    db = span.unk10[2] - arg3->unk00[2];
-    da = span.unk10[3] - arg3->unk00[3];
-    if (dr <= 0 || dg <= 0 || db <= 0 || da <= 0) {
+    delta0 = span.unk10[0] - arg3->unk00[0];
+    delta1 = span.unk10[1] - arg3->unk00[1];
+    delta2 = span.unk10[2] - arg3->unk00[2];
+    delta3 = span.unk10[3] - arg3->unk00[3];
+    if (delta0 <= 0 || delta1 <= 0 || delta2 <= 0 || delta3 <= 0) {
         return;
     }
-    dr = span.unk00[0] - arg3->unk10[0];
-    dg = span.unk00[1] - arg3->unk10[1];
-    db = span.unk00[2] - arg3->unk10[2];
-    da = span.unk00[3] - arg3->unk10[3];
-    if (dr >= 0 || dg >= 0 || db >= 0 || da >= 0) {
+    delta0 = span.unk00[0] - arg3->unk10[0];
+    delta1 = span.unk00[1] - arg3->unk10[1];
+    delta2 = span.unk00[2] - arg3->unk10[2];
+    delta3 = span.unk00[3] - arg3->unk10[3];
+    if (delta0 >= 0 || delta1 >= 0 || delta2 >= 0 || delta3 >= 0) {
         return;
     }
-    dr = span.unk00[0] - arg3->unk00[0];
-    dg = span.unk00[1] - arg3->unk00[1];
-    db = span.unk00[2] - arg3->unk00[2];
-    da = span.unk00[3] - arg3->unk00[3];
-    if (dr >= 0 && dg >= 0 && db >= 0 && da >= 0) {
-        dr = arg3->unk10[0] - span.unk10[0];
-        dg = arg3->unk10[1] - span.unk10[1];
-        db = arg3->unk10[2] - span.unk10[2];
-        da = arg3->unk10[3] - span.unk10[3];
-        if (dr >= 0 && dg >= 0 && db >= 0 && da >= 0) {
+    delta0 = span.unk00[0] - arg3->unk00[0];
+    delta1 = span.unk00[1] - arg3->unk00[1];
+    delta2 = span.unk00[2] - arg3->unk00[2];
+    delta3 = span.unk00[3] - arg3->unk00[3];
+    if (delta0 >= 0 && delta1 >= 0 && delta2 >= 0 && delta3 >= 0) {
+        delta0 = arg3->unk10[0] - span.unk10[0];
+        delta1 = arg3->unk10[1] - span.unk10[1];
+        delta2 = arg3->unk10[2] - span.unk10[2];
+        delta3 = arg3->unk10[3] - span.unk10[3];
+        if (delta0 >= 0 && delta1 >= 0 && delta2 >= 0 && delta3 >= 0) {
             StatsAdd(arg4, arg4, &arg0->unk00);
             return;
         }
@@ -458,14 +458,14 @@ static float FindBestCut(RWpalquantUnk02 *arg0, RWpalquantUnk03 *arg1, int arg2,
 static int nCut(RWpalquantUnk02 *arg0, RWpalquantUnk01 *arg1, RWpalquantUnk03 *arg2, RWpalquantUnk03 *arg3)
 {
     float scores[4];
-    int cuts[4];
+    int splitAt[4];
     int lane;
     int pick;
 
-    scores[0] = FindBestCut(arg0, arg2, 0, cuts, arg1);
-    scores[1] = FindBestCut(arg0, arg2, 1, cuts, arg1);
-    scores[2] = FindBestCut(arg0, arg2, 2, cuts, arg1);
-    scores[3] = FindBestCut(arg0, arg2, 3, cuts, arg1);
+    scores[0] = FindBestCut(arg0, arg2, 0, splitAt, arg1);
+    scores[1] = FindBestCut(arg0, arg2, 1, splitAt, arg1);
+    scores[2] = FindBestCut(arg0, arg2, 2, splitAt, arg1);
+    scores[3] = FindBestCut(arg0, arg2, 3, splitAt, arg1);
     pick = 0;
     for (lane = 0; lane < 4; lane++) {
         if (scores[lane] < scores[pick]) {
@@ -474,7 +474,7 @@ static int nCut(RWpalquantUnk02 *arg0, RWpalquantUnk01 *arg1, RWpalquantUnk03 *a
     }
     if (scores[pick] < arg1->unk14) {
         *arg3 = *arg2;
-        arg2->unk10[pick] = arg3->unk00[pick] = (unsigned char)cuts[pick];
+        arg2->unk10[pick] = arg3->unk00[pick] = (unsigned char)splitAt[pick];
         return 1;
     }
     return 0;
@@ -541,7 +541,7 @@ static int ExtractNodes(RWpalquantUnk02 *arg0, RWbaimageUnk01 *arg1, int arg2, i
         } else {
             RepresentativeColor(&arg1[arg2], &arg0->unk00);
             arg0->unk00.unk18 = arg2;
-            arg2++;
+            arg2 = arg2 + 1;
         }
     }
     return arg2;
@@ -590,7 +590,7 @@ int RwPalQuantResolvePalette(RWbaimageUnk01 *arg0, int arg1, RWpalquantUnk04 *ar
         arg2->unk0000[0].unk10[1] = 1 << QuantDepth;
         arg2->unk0000[0].unk10[2] = 1 << QuantDepth;
         arg2->unk0000[0].unk10[3] = 1 << QuantDepth;
-        BoxStats(&arg2->unk2400[0], arg2->unk4000, &arg2->unk0000[0]);
+        BoxStats(arg2->unk2400, arg2->unk4000, arg2->unk0000);
         arg2->unk2000[0] = arg2->unk2400[0].unk14;
         for (slot = 1; slot < kept; slot++) {
             pick = -1;
@@ -611,7 +611,7 @@ int RwPalQuantResolvePalette(RWbaimageUnk01 *arg0, int arg1, RWpalquantUnk04 *ar
                 arg2->unk2000[slot] = arg2->unk2400[slot].unk14;
             } else {
                 arg2->unk2000[pick] = 0.0f;
-                slot--;
+                slot = slot - 1;
             }
         }
         for (slot = 0; slot < kept; slot++) {
@@ -642,17 +642,20 @@ void RwPalQuantMatchImage(unsigned char *arg0, int arg1, int arg2, int arg3, RWp
         switch (arg5->unk0C) {
         case 4:
         case 8: {
-            RWbaimageUnk01 *table = arg5->unk18;
+            RWbaimageUnk01 *table;
 
+            table = arg5->unk18;
             rows = arg5->unk08;
             while (rows--) {
-                unsigned char *pick = row;
+                unsigned char *pick;
 
+                pick = row;
                 out = arg0;
                 cols = arg5->unk04;
                 for (pos = 0; pos < cols; pos++) {
-                    RWbaimageUnk01 *seen = &table[*pick++];
+                    RWbaimageUnk01 *seen;
 
+                    seen = &table[*pick++];
                     code = GetOctAdr(seen);
                     hit = GetIndex(arg4->unk4000, code, QuantDepth);
                     if (pos & 1) {
@@ -672,13 +675,15 @@ void RwPalQuantMatchImage(unsigned char *arg0, int arg1, int arg2, int arg3, RWp
         case 32: {
             rows = arg5->unk08;
             while (rows--) {
-                RWbaimageUnk01 *texel = (RWbaimageUnk01 *)row;
+                RWbaimageUnk01 *texel;
 
+                texel = (RWbaimageUnk01 *)row;
                 out = arg0;
                 cols = arg5->unk04;
                 for (pos = 0; pos < cols; pos++) {
-                    RWbaimageUnk01 *seen = texel++;
+                    RWbaimageUnk01 *seen;
 
+                    seen = texel++;
                     code = GetOctAdr(seen);
                     hit = GetIndex(arg4->unk4000, code, QuantDepth);
                     if (pos & 1) {
@@ -700,17 +705,20 @@ void RwPalQuantMatchImage(unsigned char *arg0, int arg1, int arg2, int arg3, RWp
         switch (arg5->unk0C) {
         case 4:
         case 8: {
-            RWbaimageUnk01 *table = arg5->unk18;
+            RWbaimageUnk01 *table;
 
+            table = arg5->unk18;
             rows = arg5->unk08;
             while (rows--) {
-                unsigned char *pick = row;
+                unsigned char *pick;
 
+                pick = row;
                 out = arg0;
                 cols = arg5->unk04;
                 while (cols--) {
-                    RWbaimageUnk01 *seen = &table[*pick++];
+                    RWbaimageUnk01 *seen;
 
+                    seen = &table[*pick++];
                     code = GetOctAdr(seen);
                     hit = GetIndex(arg4->unk4000, code, QuantDepth);
                     *out = hit;
@@ -724,13 +732,15 @@ void RwPalQuantMatchImage(unsigned char *arg0, int arg1, int arg2, int arg3, RWp
         case 32: {
             rows = arg5->unk08;
             while (rows--) {
-                RWbaimageUnk01 *texel = (RWbaimageUnk01 *)row;
+                RWbaimageUnk01 *texel;
 
+                texel = (RWbaimageUnk01 *)row;
                 out = arg0;
                 cols = arg5->unk04;
                 while (cols--) {
-                    RWbaimageUnk01 *seen = texel++;
+                    RWbaimageUnk01 *seen;
 
+                    seen = texel++;
                     code = GetOctAdr(seen);
                     hit = GetIndex(arg4->unk4000, code, QuantDepth);
                     *out = hit;

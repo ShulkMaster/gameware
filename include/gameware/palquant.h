@@ -13,7 +13,10 @@ typedef struct RWpalquantUnk00 {
 
 typedef struct RWpalquantUnk01 {
     float unk00;
-    RWpalquantUnk00 unk04;
+    float unk04;
+    float unk08;
+    float unk0C;
+    float unk10;
     float unk14;
     unsigned char unk18;
 } RWpalquantUnk01;
