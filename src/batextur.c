@@ -450,6 +450,7 @@ static RWbatexturUnk01 *TextureDefaultRead(char *arg0, char *arg1)
 {
     RWbatexturUnk01 *texture;
 
+    texture = 0;
     if (((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk1C != 0) {
         texture = TextureDefaultMipmapRead(arg0, arg1);
     } else {
@@ -556,11 +557,14 @@ static RWbarasterUnk00 *TextureRasterDefaultBuildMipmaps(RWbarasterUnk00 *arg0, 
 
 static int TextureAnnihilate(RWbatexturUnk01 *arg0)
 {
+    RWbamemoryUnk01 *prev;
+
     arg0->unk54 = arg0->unk54 + 1;
     _rwPluginRegistryDeInitObject(&textureTKList, arg0);
     if (arg0->unk04 != 0) {
         arg0->unk08.unk04->unk00 = arg0->unk08.unk00;
-        arg0->unk08.unk00->unk04 = arg0->unk08.unk04;
+        prev = arg0->unk08.unk04;
+        arg0->unk08.unk00->unk04 = prev;
     }
     if (arg0->unk00 != 0) {
         RwRasterDestroy(arg0->unk00);
@@ -670,6 +674,8 @@ RWbatexturUnk01 *RwTextureSetRaster(RWbatexturUnk01 *arg0, RWbarasterUnk00 *arg1
 RWbatexturUnk00 *RwTexDictionaryCreate(void)
 {
     RWbatexturUnk00 *made;
+    RWbamemoryUnk01 *link;
+    RWbamemoryUnk01 *self;
 
     made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk0C, 0x30016);
     if (made == 0) {
@@ -683,22 +689,27 @@ RWbatexturUnk00 *RwTexDictionaryCreate(void)
     made->unk10.unk00 = ((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk00.unk00;
     made->unk10.unk04 = &((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk00;
     ((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk00.unk00->unk04 = &made->unk10;
-    ((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk00.unk00 = &made->unk10;
+    link = &made->unk10;
+    ((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk00.unk00 = link;
     made->unk08.unk00 = &made->unk08;
-    made->unk08.unk04 = &made->unk08;
+    self = &made->unk08;
+    made->unk08.unk04 = self;
     _rwPluginRegistryInitObject(&texDictTKList, made);
     return made;
 }
 
 int RwTexDictionaryDestroy(RWbatexturUnk00 *arg0)
 {
+    RWbamemoryUnk01 *prev;
+
     if (((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk10 == arg0) {
         ((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk10 = 0;
     }
     RwTexDictionaryForAllTextures(arg0, (RWCBTextureEach)RwTextureDestroy, 0);
     _rwPluginRegistryDeInitObject(&texDictTKList, arg0);
     arg0->unk10.unk04->unk00 = arg0->unk10.unk00;
-    arg0->unk10.unk00->unk04 = arg0->unk10.unk04;
+    prev = arg0->unk10.unk04;
+    arg0->unk10.unk00->unk04 = prev;
     ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk0C, arg0);
     return 1;
 }
@@ -707,11 +718,15 @@ RWbatexturUnk00 *RwTexDictionaryForAllTextures(RWbatexturUnk00 *arg0, RWCBTextur
 {
     RWbamemoryUnk01 *link;
     RWbamemoryUnk01 *next;
+    RWbamemoryUnk01 *end;
+    RWbatexturUnk01 *texture;
 
+    end = &arg0->unk08;
     link = arg0->unk08.unk00;
-    while (link != &arg0->unk08) {
+    while (link != end) {
         next = link->unk00;
-        if (arg1((RWbatexturUnk01 *)((unsigned char *)link - 8), arg2) == 0) {
+        texture = (RWbatexturUnk01 *)((unsigned char *)link - 8);
+        if (arg1(texture, arg2) == 0) {
             break;
         }
         link = next;
@@ -780,24 +795,32 @@ RWbatexturUnk01 *RwTextureSetMaskName(RWbatexturUnk01 *arg0, char *arg1)
 
 RWbatexturUnk01 *RwTexDictionaryAddTexture(RWbatexturUnk00 *arg0, RWbatexturUnk01 *arg1)
 {
+    RWbamemoryUnk01 *prev;
+    RWbamemoryUnk01 *link;
+
     if (arg1->unk04 != 0) {
         arg1->unk08.unk04->unk00 = arg1->unk08.unk00;
-        arg1->unk08.unk00->unk04 = arg1->unk08.unk04;
+        prev = arg1->unk08.unk04;
+        arg1->unk08.unk00->unk04 = prev;
     }
     arg1->unk04 = arg0;
     arg1->unk08.unk00 = arg0->unk08.unk00;
     arg1->unk08.unk04 = &arg0->unk08;
     arg0->unk08.unk00->unk04 = &arg1->unk08;
-    arg0->unk08.unk00 = &arg1->unk08;
+    link = &arg1->unk08;
+    arg0->unk08.unk00 = link;
     return arg1;
 }
 
 void RwTexDictionaryRemoveTexture(RWbatexturUnk01 *arg0)
 {
+    RWbamemoryUnk01 *prev;
+
     if (arg0->unk04 != 0) {
         arg0->unk04 = 0;
         arg0->unk08.unk04->unk00 = arg0->unk08.unk00;
-        arg0->unk08.unk00->unk04 = arg0->unk08.unk04;
+        prev = arg0->unk08.unk04;
+        arg0->unk08.unk00->unk04 = prev;
     }
 }
 
