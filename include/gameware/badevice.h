@@ -4,6 +4,7 @@
 #include "gameware/version.h"
 #include "gameware/bamemory.h"
 #include "gameware/baframe.h"
+#include "gameware/batkreg.h"
 
 #ifdef GW_PLATFORM_GCN
 extern char *RwEngineInstance;
@@ -104,5 +105,7 @@ typedef struct RWbadeviceUnk06 {
 } RWbadeviceUnk06;
 
 unsigned int _rwGetNumEngineInstances(void);
+int RwEngineRegisterPlugin(int arg0, unsigned int arg1, RWCBPluginDefaultConstructor arg2,
+                           RWCBPluginDefaultDestructor arg3);
 
 #endif

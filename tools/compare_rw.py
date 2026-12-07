@@ -281,6 +281,12 @@ PS2_PINS = {
         "RwPalQuantInit": 0x1B5970,
         "DeleteOctTree": 0x1B5AA0,
         "RwPalQuantTerm": 0x1B5B90,
+        "AnimOpen": 0x3B8ED0,
+        "AnimClose": 0x3B8F30,
+        "RtAnimInitialize": 0x3B8F70,
+        "RtAnimRegisterInterpolationScheme": 0x3B8FB0,
+        "RtAnimInterpolatorCreate": 0x3B90E0,
+        "RtAnimInterpolatorDestroy": 0x3B9180,
     },
 }
 
