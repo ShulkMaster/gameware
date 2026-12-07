@@ -96,6 +96,13 @@ typedef struct RWbadeviceUnk05 {
 } RWbadeviceUnk05;
 #endif
 
+typedef struct RWbadeviceUnk06 {
+    struct RWbacameraUnk04 *unk00;
+    unsigned char unk04[0x14];
+    float unk18;
+    float unk1C;
+} RWbadeviceUnk06;
+
 unsigned int _rwGetNumEngineInstances(void);
 
 #endif
