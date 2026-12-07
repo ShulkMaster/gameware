@@ -58,8 +58,8 @@ static int TextureDefaultMipmapName(char *arg0, char *arg1, unsigned char arg2, 
 
 static int PalettizeImage(RWbaimageUnk00 **arg0, int arg1)
 {
-    RWpalquantUnk04 quant;
     RWbaimageUnk01 palette[256];
+    RWpalquantUnk04 quant;
     RWbaimageUnk00 *made;
 
     if (RwPalQuantInit(&quant) == 0) {
@@ -74,10 +74,11 @@ static int PalettizeImage(RWbaimageUnk00 **arg0, int arg1)
         memcpy(made->unk18, palette, (1 << arg1) * sizeof(RWbaimageUnk01));
         RwImageDestroy(*arg0);
         *arg0 = made;
-        RwPalQuantTerm(&quant);
-        return 1;
+    } else {
+        return 0;
     }
-    return 0;
+    RwPalQuantTerm(&quant);
+    return 1;
 }
 
 static int PalettizeMipmaps(RWbaimageUnk01 *arg0, RWbaimageUnk00 *arg1, RWbaimageUnk00 **arg2, int arg3, int arg4)
@@ -268,8 +269,8 @@ static RWbatexturUnk01 *TextureDefaultNormalRead(char *arg0, char *arg1)
         RwImageDestroy(image);
         return 0;
     }
-    if (((raster->unk23 << 8) & 0x6000) != 0) {
-        if (((raster->unk23 << 8) & 0x4000) != 0) {
+    if ((((unsigned char)raster->unk23 << 8) & 0x6000) != 0) {
+        if ((((unsigned char)raster->unk23 << 8) & 0x4000) != 0) {
             PalettizeMipmaps(palette, 0, &image, 1, 4);
         } else {
             PalettizeMipmaps(palette, 0, &image, 1, 8);
@@ -386,7 +387,7 @@ static RWbatexturUnk01 *TextureDefaultMipmapRead(char *arg0, char *arg1)
                 width = raster->unk0C;
                 height = raster->unk10;
                 depth = raster->unk14;
-                format = (raster->unk23 << 8) | raster->unk20;
+                format = ((unsigned char)raster->unk23 << 8) | raster->unk20;
                 RwRasterUnlock(raster);
                 images[level] = TextureImageReadAndSize(name, mask, request, &width, &height, &depth, &format);
                 if (images[level] == 0) {
@@ -397,8 +398,8 @@ static RWbatexturUnk01 *TextureDefaultMipmapRead(char *arg0, char *arg1)
                     return 0;
                 }
             }
-            if (((raster->unk23 << 8) & 0x6000) != 0) {
-                if (((raster->unk23 << 8) & 0x4000) != 0) {
+            if ((((unsigned char)raster->unk23 << 8) & 0x6000) != 0) {
+                if ((((unsigned char)raster->unk23 << 8) & 0x4000) != 0) {
                     PalettizeMipmaps(palette, 0, images, levels, 4);
                 } else {
                     PalettizeMipmaps(palette, 0, images, levels, 8);
@@ -514,8 +515,8 @@ static RWbarasterUnk00 *TextureRasterDefaultBuildMipmaps(RWbarasterUnk00 *arg0, 
             return 0;
         }
     }
-    if (((arg0->unk23 << 8) & 0x6000) != 0) {
-        if (((arg0->unk23 << 8) & 0x4000) != 0) {
+    if ((((unsigned char)arg0->unk23 << 8) & 0x6000) != 0) {
+        if ((((unsigned char)arg0->unk23 << 8) & 0x4000) != 0) {
             if (PalettizeMipmaps(palette, arg1, images, levels, 4) == 0) {
                 for (level = 0; level < levels; level++) {
                     if (images[level] != arg1) {
