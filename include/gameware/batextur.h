@@ -42,7 +42,7 @@ typedef struct RWbatexturUnk02 {
     int unk1C;
     int unk20;
     void *unk24;
-    int unk28;
+    unsigned short unk28;
     RWCBTextureMipmapGeneration unk2C;
     RWCBTextureMipmapName unk30;
 } RWbatexturUnk02;

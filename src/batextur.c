@@ -603,19 +603,21 @@ static int StringCompare(const char *arg0, const char *arg1)
 
 static RWbatexturUnk01 *TextureDefaultFind(const char *arg0)
 {
-    RWbatexturUnk00 *current;
     RWbamemoryUnk01 *link;
-    RWbamemoryUnk01 *head;
+    RWbatexturUnk00 *dict;
     RWbatexturUnk01 *found;
+    RWbamemoryUnk01 *head;
 
-    current = ((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk10;
-    if (current != 0) {
-        return RwTexDictionaryFindNamedTexture(current, arg0);
+    dict = ((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk10;
+    if (dict != 0) {
+        found = RwTexDictionaryFindNamedTexture(dict, arg0);
+        return found;
     }
     link = ((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk00.unk00;
     head = &((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk00;
     while (link != head) {
-        found = RwTexDictionaryFindNamedTexture((RWbatexturUnk00 *)((unsigned char *)link - 0x10), arg0);
+        dict = (RWbatexturUnk00 *)((unsigned char *)link - 0x10);
+        found = RwTexDictionaryFindNamedTexture(dict, arg0);
         if (found != 0) {
             return found;
         }
@@ -828,9 +830,11 @@ RWbatexturUnk01 *RwTexDictionaryFindNamedTexture(RWbatexturUnk00 *arg0, const ch
 {
     RWbamemoryUnk01 *link;
     RWbatexturUnk01 *texture;
+    RWbamemoryUnk01 *end;
 
     link = arg0->unk08.unk00;
-    while (link != &arg0->unk08) {
+    end = &arg0->unk08;
+    while (link != end) {
         texture = (RWbatexturUnk01 *)((unsigned char *)link - 8);
         if (texture->unk10 != 0 && StringCompare(texture->unk10, arg1) != 0) {
             return texture;
@@ -891,7 +895,10 @@ RWbatexturUnk01 *RwTextureRead(char *arg0, char *arg1)
 int RwTextureRegisterPlugin(int arg0, unsigned int arg1, RWCBPluginDefaultConstructor arg2,
                             RWCBPluginDefaultDestructor arg3, RWCBPluginDefaultCopy arg4)
 {
-    return _rwPluginRegistryAddPlugin(&textureTKList, arg0, arg1, arg2, arg3, arg4);
+    int offset;
+
+    offset = _rwPluginRegistryAddPlugin(&textureTKList, arg0, arg1, arg2, arg3, arg4);
+    return offset;
 }
 
 int RwTextureSetMipmapGenerationCallBack(RWCBTextureMipmapGeneration arg0)
@@ -948,6 +955,8 @@ void *_rwTextureClose(void *arg0, int arg1, int arg2)
 
 void *_rwTextureOpen(void *arg0, int arg1, int arg2)
 {
+    RWbamemoryUnk01 *head;
+
     textureModule.unk00 = arg1;
     ((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk08 = RwFreeListCreateAndPreallocateSpace(textureTKList.unk00, _rwTextureFreeListBlockSize, 4,
         _rwTextureFreeListPreallocBlocks, &_rwTextureFreeList, 0x40006);
@@ -962,7 +971,8 @@ void *_rwTextureOpen(void *arg0, int arg1, int arg2)
         return 0;
     }
     ((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk00.unk00 = &((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk00;
-    ((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk00.unk04 = &((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk00;
+    head = &((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk00;
+    ((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk00.unk04 = head;
     textureModule.unk04 += 1;
     dummyTexDict = RwTexDictionaryCreate();
     ((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk10 = dummyTexDict;
