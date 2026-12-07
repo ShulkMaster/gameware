@@ -22,7 +22,7 @@ static RWbatexturUnk03 textureModule;
 static char CalculateIndexCharacter(unsigned char arg0)
 {
     static const char character[] = "0123456789abcdef";
-    char result;
+    int result;
     int valid;
     char digit;
 
@@ -584,10 +584,10 @@ static int StringCompare(const char *arg0, const char *arg1)
         left = *arg0;
         right = *arg1;
         if (left >= 'a' && left <= 'z') {
-            left = left - 0x20;
+            left -= 0x20;
         }
         if (right >= 'a' && right <= 'z') {
-            right = right - 0x20;
+            right -= 0x20;
         }
         if (left != right) {
             return 0;
