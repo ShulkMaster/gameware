@@ -59,9 +59,7 @@ static RWbacameraUnk04 *CameraUpdateZShiftScale(RWbacameraUnk04 *arg0)
     float slope;
     float margin;
     float bias;
-#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    float depth;
-#endif
+    RWbacameraUnk06 depth;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
     lo = ((RWbadeviceUnk06 *)RwEngineInstance)->unk18;
@@ -83,19 +81,17 @@ static RWbacameraUnk04 *CameraUpdateZShiftScale(RWbacameraUnk04 *arg0)
         break;
     }
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    depth = farSide - nearSide;
+    depth.unk00 = farSide - nearSide;
 #endif
     span = hi - lo;
-    margin = span * 0.0001f;
+    margin = 0.0001f * span;
     hi = hi - margin;
     lo = lo + margin;
     span = hi - lo;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    slope = span / (farSide - nearSide);
+    depth.unk00 = farSide - nearSide;
 #endif
-#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    slope = span / depth;
-#endif
+    slope = span / depth.unk00;
     bias = 0.5f * ((hi + lo) - slope * (farSide + nearSide));
     arg0->unk8C = slope;
     arg0->unk90 = bias;
@@ -325,7 +321,7 @@ static RWbacameraUnk04 *CameraBuildPerspViewMatrix(RWbacameraUnk04 *arg0)
     axis.unk00 = world->unk10.unk00 * factor;
     axis.unk04 = world->unk10.unk04 * factor;
     axis.unk08 = world->unk10.unk08 * factor;
-    factor = 0.5f + factor * arg0->unk7C;
+    factor = factor * arg0->unk7C + 0.5f;
     axis.unk00 = world->unk20.unk00 * factor + axis.unk00;
     axis.unk04 = world->unk20.unk04 * factor + axis.unk04;
     axis.unk08 = world->unk20.unk08 * factor + axis.unk08;
@@ -650,13 +646,14 @@ int RwCameraFrustumTestSphere(RWbacameraUnk04 *arg0, RWbacameraUnk05 *arg1)
     face = arg0->unk98;
 #endif
     count = 6;
-    while (count--) {
+    while (count-- != 0) {
         side = arg1->unk00.unk00 * face->unk00.unk00 + arg1->unk00.unk04 * face->unk00.unk04 +
                arg1->unk00.unk08 * face->unk00.unk08;
         side = side - face->unk0C;
         if (side > arg1->unk0C) {
             return 0;
-        } else if (side > -arg1->unk0C) {
+        }
+        if (side > -arg1->unk0C) {
             verdict = 1;
         }
         face += 1;

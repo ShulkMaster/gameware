@@ -72,6 +72,10 @@ typedef struct RWbacameraUnk05 {
     float unk0C;
 } RWbacameraUnk05;
 
+typedef struct RWbacameraUnk06 {
+    float unk00;
+} RWbacameraUnk06;
+
 extern RWbatkregUnk00 cameraTKList;
 
 void *_rwCameraClose(void *arg0, int arg1, int arg2);
