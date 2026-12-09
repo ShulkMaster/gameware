@@ -157,11 +157,11 @@ unsigned int _rwGCNVtxFmtInstPos3D(void *arg0, RWgeominstUnk00 *arg1, unsigned i
     float baseX;
     float baseY;
     float baseZ;
+    unsigned char *u8Out;
+    signed char *s8Out;
     unsigned short *u16Out;
     short *s16Out;
     RWgeominstUnk00 *f32Out;
-    signed char *s8Out;
-    unsigned char *u8Out;
     int u8At;
     int s8At;
     int u16At;
@@ -219,8 +219,11 @@ unsigned int _rwGCNVtxFmtInstPos3D(void *arg0, RWgeominstUnk00 *arg1, unsigned i
         u16At = 0;
         while (u16At < arg4) {
             u16Out[0] = (int)(arg3 * (arg1->unk00 - baseX));
+            (void)u16Out[0];
             u16Out[1] = (int)(arg3 * (arg1->unk04 - baseY));
+            (void)u16Out[1];
             u16Out[2] = (int)(arg3 * (arg1->unk08 - baseZ));
+            (void)u16Out[2];
             arg1 = arg1 + 1;
             u16Out = (void *)((char *)u16Out + arg5);
             u16At = u16At + 1;
@@ -235,8 +238,11 @@ unsigned int _rwGCNVtxFmtInstPos3D(void *arg0, RWgeominstUnk00 *arg1, unsigned i
         s16At = 0;
         while (s16At < arg4) {
             s16Out[0] = (int)(arg3 * (arg1->unk00 - baseX));
+            (void)s16Out[0];
             s16Out[1] = (int)(arg3 * (arg1->unk04 - baseY));
+            (void)s16Out[1];
             s16Out[2] = (int)(arg3 * (arg1->unk08 - baseZ));
+            (void)s16Out[2];
             arg1 = arg1 + 1;
             s16Out = (void *)((char *)s16Out + arg5);
             s16At = s16At + 1;
@@ -251,6 +257,9 @@ unsigned int _rwGCNVtxFmtInstPos3D(void *arg0, RWgeominstUnk00 *arg1, unsigned i
         f32At = 0;
         while (f32At < arg4) {
             *f32Out = *arg1;
+            (void)f32Out->unk00;
+            (void)f32Out->unk04;
+            (void)f32Out->unk08;
             arg1 = arg1 + 1;
             f32Out = (void *)((char *)f32Out + arg5);
             f32At = f32At + 1;
@@ -320,6 +329,8 @@ unsigned int _rwGCNVtxFmtInstNrm(void *arg0, RWgeominstUnk00 *arg1, unsigned int
         f32At = 0;
         while (f32At < arg3) {
             *f32Out = *arg1;
+            (void)f32Out->unk00;
+            (void)f32Out->unk04;
             arg1 = arg1 + 1;
             f32Out = (void *)((char *)f32Out + arg4);
             f32At = f32At + 1;
@@ -401,6 +412,8 @@ unsigned int _rwGCNVtxFmtInstNrmCmp(void *arg0, signed char *arg1, unsigned int 
             f32Unpacked.unk04 = 0.0078125f * arg1[1];
             f32Unpacked.unk08 = 0.0078125f * arg1[2];
             *f32Out = f32Unpacked;
+            (void)f32Out->unk00;
+            (void)f32Out->unk04;
             arg1 = arg1 + 4;
             f32Out = (void *)((char *)f32Out + arg4);
             f32At = f32At + 1;
@@ -470,6 +483,8 @@ unsigned int _rwGCNVtxFmtInstNBT(void *arg0, RWgeominstUnk00 *arg1, unsigned int
         f32At = 0;
         while (f32At < arg3) {
             *f32Out = *arg1;
+            (void)f32Out->unk00;
+            (void)f32Out->unk04;
             arg1 = arg1 + 1;
             f32Out = (void *)((char *)f32Out + arg4);
             f32At = f32At + 1;
@@ -551,6 +566,8 @@ unsigned int _rwGCNVtxFmtInstNBTCmp(void *arg0, signed char *arg1, unsigned int 
             f32Unpacked.unk04 = 0.0078125f * arg1[1];
             f32Unpacked.unk08 = 0.0078125f * arg1[2];
             *f32Out = f32Unpacked;
+            (void)f32Out->unk00;
+            (void)f32Out->unk04;
             arg1 = arg1 + 4;
             f32Out = (void *)((char *)f32Out + arg4);
             f32At = f32At + 1;
@@ -664,9 +681,9 @@ unsigned int _rwGCNVtxFmtInstTex(void *arg0, RWgeominstUnk01 *arg1, unsigned int
     unsigned short *u16Out;
     short *s16Out;
     RWgeominstUnk01 *f32Out;
-    signed char *s8Out;
     unsigned int bytes;
     unsigned char *u8Out;
+    signed char *s8Out;
     int u8At;
     int s8At;
     int u16At;
@@ -743,6 +760,7 @@ unsigned int _rwGCNVtxFmtInstTex(void *arg0, RWgeominstUnk01 *arg1, unsigned int
         f32At = 0;
         while (f32At < arg4) {
             *f32Out = *arg1;
+            (void)f32Out->unk00;
             arg1 = arg1 + 1;
             f32Out = (void *)((char *)f32Out + arg5);
             f32At = f32At + 1;

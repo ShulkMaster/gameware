@@ -16,6 +16,7 @@ static void MWY_GCN_RW_GxBreakPtCallback_ForRW(void *arg0)
 {
     RWCBRwDlBreakPtCallback notify;
 
+    (void)arg0;
     notify = RwGxBreakPt_Callback;
     if (notify != 0) {
         notify();

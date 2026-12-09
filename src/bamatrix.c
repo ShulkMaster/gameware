@@ -448,6 +448,74 @@ RWbavectorUnk03 *RwMatrixUpdate(RWbavectorUnk03 *arg0)
     return arg0;
 }
 
+#if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3 && defined(GW_PLATFORM_GCN)
+RWbavectorUnk03 *RwMatrixMultiply(RWbavectorUnk03 *arg0, RWbavectorUnk03 *arg1, RWbavectorUnk03 *arg2)
+{
+    register RWbavectorUnk03 *result;
+    register RWbavectorUnk03 *left;
+    register RWbavectorUnk03 *right;
+
+    result = arg0;
+    left = arg1;
+    right = arg2;
+    asm {
+        psq_l f8, 0x0(right), 0, 0
+        psq_l f0, 0x0(left), 0, 0
+        psq_l f2, 0x10(left), 0, 0
+        psq_l f4, 0x20(left), 0, 0
+        ps_muls0 f12, f8, f0
+        psq_l f6, 0x30(left), 0, 0
+        ps_muls0 f13, f8, f2
+        psq_l f11, 0x30(right), 0, 0
+        ps_muls0 f30, f8, f4
+        psq_l f9, 0x10(right), 0, 0
+        ps_madds0 f31, f8, f6, f11
+        psq_l f10, 0x20(right), 0, 0
+        ps_madds1 f12, f9, f0, f12
+        psq_l f1, 0x8(left), 1, 0
+        ps_madds1 f13, f9, f2, f13
+        psq_l f3, 0x18(left), 1, 0
+        ps_madds1 f30, f9, f4, f30
+        psq_l f5, 0x28(left), 1, 0
+        ps_madds1 f31, f9, f6, f31
+        psq_l f7, 0x38(left), 1, 0
+        ps_madds0 f12, f10, f1, f12
+        psq_l f8, 0x8(right), 1, 0
+        ps_madds0 f13, f10, f3, f13
+        psq_l f11, 0x38(right), 1, 0
+        ps_madds0 f30, f10, f5, f30
+        psq_l f9, 0x18(right), 1, 0
+        ps_madds0 f31, f10, f7, f31
+        psq_l f10, 0x28(right), 1, 0
+        psq_st f12, 0x0(result), 0, 0
+        psq_st f13, 0x10(result), 0, 0
+        psq_st f30, 0x20(result), 0, 0
+        ps_muls0 f12, f8, f0
+        psq_st f31, 0x30(result), 0, 0
+        ps_muls0 f13, f8, f2
+        ps_muls0 f30, f8, f4
+        lwz left, 0xC(left)
+        lwz right, 0xC(right)
+        ps_madds0 f11, f8, f6, f11
+        ps_madds1 f12, f9, f0, f12
+        ps_madds1 f13, f9, f2, f13
+        ps_madds1 f8, f9, f4, f30
+        ps_madds1 f11, f9, f6, f11
+        ps_madds0 f12, f10, f1, f12
+        ps_madds0 f13, f10, f3, f13
+        and right, left, right
+        ps_madds0 f8, f10, f5, f8
+        stw right, 0xC(result)
+        ps_madds0 f11, f10, f7, f11
+        psq_st f12, 0x8(result), 1, 0
+        psq_st f13, 0x18(result), 1, 0
+        psq_st f8, 0x28(result), 1, 0
+        psq_st f11, 0x38(result), 1, 0
+    }
+    return arg0;
+}
+#endif
+
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
 RWbavectorUnk03 *RwMatrixMultiply(RWbavectorUnk03 *arg0, RWbavectorUnk03 *arg1, RWbavectorUnk03 *arg2)
 {
