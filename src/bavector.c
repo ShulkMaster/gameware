@@ -305,6 +305,110 @@ RWbavectorUnk02 *RwV3dTransformPoints(RWbavectorUnk02 *arg0, RWbavectorUnk02 *ar
 }
 #endif
 
+#if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3 && defined(GW_PLATFORM_GCN)
+RWbavectorUnk02 *RwV3dTransformPoint(RWbavectorUnk02 *arg0, RWbavectorUnk02 *arg1, RWbavectorUnk03 *arg2)
+{
+    register RWbavectorUnk02 *result;
+    register RWbavectorUnk02 *source;
+    register RWbavectorUnk03 *basis;
+
+    result = arg0;
+    source = arg1;
+    basis = arg2;
+    asm {
+        psq_l f8, 0x0(source), 0, 0
+        psq_l f9, 0x8(source), 1, 0
+        psq_l f0, 0x0(basis), 0, 0
+        psq_l f1, 0x8(basis), 1, 0
+        psq_l f6, 0x30(basis), 0, 0
+        psq_l f7, 0x38(basis), 1, 0
+        psq_l f2, 0x10(basis), 0, 0
+        psq_l f3, 0x18(basis), 1, 0
+        ps_madds0 f10, f0, f8, f6
+        ps_madds0 f11, f1, f8, f7
+        psq_l f4, 0x20(basis), 0, 0
+        psq_l f5, 0x28(basis), 1, 0
+        ps_madds1 f10, f2, f8, f10
+        ps_madds1 f11, f3, f8, f11
+        ps_madds0 f10, f4, f9, f10
+        ps_madds0 f11, f5, f9, f11
+        psq_st f10, 0x0(result), 0, 0
+        psq_st f11, 0x8(result), 1, 0
+    }
+    return arg0;
+}
+
+RWbavectorUnk02 *RwV3dTransformPoints(RWbavectorUnk02 *arg0, RWbavectorUnk02 *arg1, int arg2, RWbavectorUnk03 *arg3)
+{
+    register RWbavectorUnk02 *result;
+    register RWbavectorUnk02 *source;
+    register int remaining;
+    register RWbavectorUnk03 *basis;
+
+    result = arg0;
+    source = arg1;
+    remaining = arg2;
+    basis = arg3;
+    asm {
+        mtctr remaining
+        psq_l f0, 0x0(basis), 0, 0
+        psq_l f1, 0x8(basis), 1, 0
+        subi result, result, 4
+        psq_l f6, 0x30(basis), 0, 0
+        psq_l f7, 0x38(basis), 1, 0
+        psq_l f8, 0x0(source), 0, 0
+        psq_lu f9, 0x8(source), 1, 0
+        psq_l f2, 0x10(basis), 0, 0
+        psq_l f3, 0x18(basis), 1, 0
+        psq_l f4, 0x20(basis), 0, 0
+        psq_l f5, 0x28(basis), 1, 0
+    perPoint:
+        ps_madds0 f10, f0, f8, f6
+        ps_madds0 f11, f1, f8, f7
+        ps_madds1 f10, f2, f8, f10
+        ps_madds1 f11, f3, f8, f11
+        psq_lu f8, 0x4(source), 0, 0
+        ps_madds0 f10, f4, f9, f10
+        ps_madds0 f11, f5, f9, f11
+        psq_lu f9, 0x8(source), 1, 0
+        psq_stu f10, 0x4(result), 0, 0
+        psq_stu f11, 0x8(result), 1, 0
+        bdnz perPoint
+    }
+    return arg0;
+}
+
+RWbavectorUnk02 *RwV3dTransformVector(RWbavectorUnk02 *arg0, RWbavectorUnk02 *arg1, RWbavectorUnk03 *arg2)
+{
+    register RWbavectorUnk02 *result;
+    register RWbavectorUnk02 *source;
+    register RWbavectorUnk03 *basis;
+
+    result = arg0;
+    source = arg1;
+    basis = arg2;
+    asm {
+        psq_l f6, 0x0(source), 0, 0
+        psq_l f7, 0x8(source), 1, 0
+        psq_l f0, 0x0(basis), 0, 0
+        psq_l f1, 0x8(basis), 1, 0
+        psq_l f2, 0x10(basis), 0, 0
+        psq_l f3, 0x18(basis), 1, 0
+        ps_muls0 f10, f0, f6
+        ps_muls0 f11, f1, f6
+        psq_l f4, 0x20(basis), 0, 0
+        psq_l f5, 0x28(basis), 1, 0
+        ps_madds1 f10, f2, f6, f10
+        ps_madds1 f11, f3, f6, f11
+        ps_madds0 f10, f4, f7, f10
+        ps_madds0 f11, f5, f7, f11
+        psq_st f10, 0x0(result), 0, 0
+        psq_st f11, 0x8(result), 1, 0
+    }
+    return arg0;
+}
+#endif
+
 void *_rwVectorClose(void *arg0, int arg1, int arg2)
 {
 #ifdef GW_PLATFORM_GCN

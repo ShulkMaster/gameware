@@ -306,6 +306,9 @@ void *RwStreamReadReal(void *arg0, float *arg1, unsigned int arg2)
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
     RwMemFloat32ToReal(arg1, arg2);
 #endif
+#if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
+    (void)arg1;
+#endif
     return arg0;
 }
 
