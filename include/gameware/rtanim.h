@@ -11,9 +11,28 @@ typedef struct RWrtanimUnk00 {
     unsigned char unk14[4];
 } RWrtanimUnk00;
 
+typedef void (*RWCBRpHAnimKeyFrameApply)(void *, void *);
+typedef void (*RWCBRpHAnimKeyFrameBlend)(void *, void *, void *, float);
+typedef void (*RWCBRpHAnimKeyFrameInterpolate)(void *, void *, void *, float);
+typedef void (*RWCBRpHAnimKeyFrameAdd)(void *, void *, void *);
+typedef void (*RWCBRpHAnimKeyFrameMulRecip)(void *, void *);
+typedef RWrtanimUnk00 *(*RWCBRpHAnimKeyFrameStreamRead)(void *, RWrtanimUnk00 *);
+typedef int (*RWCBRpHAnimKeyFrameStreamWrite)(RWrtanimUnk00 *, void *);
+typedef int (*RWCBRpHAnimKeyFrameStreamGetSize)(RWrtanimUnk00 *);
+
 typedef struct RWrtanimUnk01 {
     int unk00;
-    unsigned char unk04[0x2C];
+    int unk04;
+    int unk08;
+    RWCBRpHAnimKeyFrameApply unk0C;
+    RWCBRpHAnimKeyFrameBlend unk10;
+    RWCBRpHAnimKeyFrameInterpolate unk14;
+    RWCBRpHAnimKeyFrameAdd unk18;
+    RWCBRpHAnimKeyFrameMulRecip unk1C;
+    RWCBRpHAnimKeyFrameStreamRead unk20;
+    RWCBRpHAnimKeyFrameStreamWrite unk24;
+    RWCBRpHAnimKeyFrameStreamGetSize unk28;
+    int unk2C;
 } RWrtanimUnk01;
 
 typedef struct RWrtanimUnk02 {
