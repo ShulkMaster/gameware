@@ -1,8 +1,13 @@
 #ifndef GAMEWARE_BAMATERI_H
 #define GAMEWARE_BAMATERI_H
 
+#include "gameware/batextur.h"
+
 typedef struct RWbamateriUnk00 {
-    unsigned char unk00[0x18];
+    RWbatexturUnk00 *unk00;
+    unsigned char unk04[4];
+    void *unk08;
+    unsigned char unk0C[0xC];
     short unk18;
 } RWbamateriUnk00;
 

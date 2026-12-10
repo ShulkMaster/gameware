@@ -11,6 +11,15 @@ typedef struct RWp2coreUnk00 {
     int unk30;
     int unk34;
     unsigned int unk38;
+    struct RWp2coreUnk01 *unk3C;
+    struct RWp2coreUnk01 *unk40;
+    struct RWp2coreUnk01 *unk44;
+    struct RWp2coreUnk01 *unk48;
+    struct RWp2coreUnk01 *unk4C;
+    struct RWp2coreUnk01 *unk50;
+    struct RWp2coreUnk01 *unk54;
+    struct RWp2coreUnk01 *unk58;
+    struct RWp2coreUnk01 *unk5C;
 } RWp2coreUnk00;
 
 typedef struct RWp2coreUnk04 {
