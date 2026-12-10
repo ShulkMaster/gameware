@@ -11,7 +11,7 @@ typedef struct RWbaim3dUnk00 {
 } RWbaim3dUnk00;
 
 typedef struct RWbaim3dUnk01 {
-    unsigned int unk00;
+    int unk00;
     RWbavectorUnk03 *unk04;
     unsigned char unk08[0x18];
     RWp2coreUnk01 *unk20;
@@ -44,7 +44,8 @@ typedef struct RWbaim3dUnk04 {
     RWbaim3dUnk03 live;
     RWbaim3dUnk03 preset;
 #ifdef GW_PLATFORM_PS2
-    unsigned char unk38[8];
+    RWp2coreUnk01 *unk38;
+    RWp2coreUnk01 *unk3C;
 #endif
     RWbaim3dUnk02 batch;
 } RWbaim3dUnk04;
@@ -52,7 +53,7 @@ typedef struct RWbaim3dUnk04 {
 extern RWbaim3dUnk00 _rwIm3DModule;
 extern RWbaim3dUnk04 *_rwIm3DGlobals;
 
-void *RwIm3DTransform(void *arg0, unsigned int arg1, RWbavectorUnk03 *arg2, unsigned int arg3);
+void *RwIm3DTransform(void *arg0, unsigned int arg1, RWbavectorUnk03 *arg2, int arg3);
 int RwIm3DEnd(void);
 int RwIm3DRenderIndexedPrimitive(int arg0, unsigned short *arg1, int arg2);
 int RwIm3DRenderPrimitive(int arg0);

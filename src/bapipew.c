@@ -1,6 +1,7 @@
 #include "gameware/bapipew.h"
 #include "gameware/bapipe.h"
 #include "gameware/badevice.h"
+#include "gameware/p2define.h"
 #include "gameware/version.h"
 
 int _rpCreatePlatformMaterialPipelines(void);
@@ -10,10 +11,12 @@ void _rpDestroyPlatformAtomicPipelines(void);
 int _rpCreatePlatformWorldSectorPipelines(void);
 void _rpDestroyPlatformWorldSectorPipelines(void);
 
+#ifdef GW_PLATFORM_PS2
+int fn_buildIm3DPipes(void);
+void fn_dropIm3DPipes(void);
+#endif
+
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-RWp2coreUnk01 *RxPipelineLock(RWp2coreUnk01 *arg0);
-RWp2coreUnk01 *RxLockedPipeUnlock(RWp2coreUnk01 *arg0);
-RWp2coreUnk01 *RxLockedPipeAddFragment(RWp2coreUnk01 *arg0, unsigned int *arg1, ...);
 RWp2coreUnk03 *RxNodeDefinitionGetTransform(void);
 RWp2coreUnk03 *RxNodeDefinitionGetCullTriangle(void);
 RWp2coreUnk03 *RxNodeDefinitionGetLight(void);
@@ -65,6 +68,9 @@ RWp2coreUnk01 *RpAtomicSetDefaultPipeline(RWp2coreUnk01 *arg0)
 
 void _rpWorldPipelineClose(void)
 {
+#ifdef GW_PLATFORM_PS2
+    fn_dropIm3DPipes();
+#endif
     _rpDestroyPlatformWorldSectorPipelines();
     _rpDestroyPlatformAtomicPipelines();
     _rpDestroyPlatformMaterialPipelines();
@@ -198,9 +204,16 @@ int _rpWorldPipelineOpen(void)
     if (ok != 0) {
         ok = _rpCreatePlatformAtomicPipelines();
     }
+#ifdef GW_PLATFORM_GCN
     if (ok != 0) {
         ok = _rpCreatePlatformWorldSectorPipelines();
     }
+#endif
+#ifdef GW_PLATFORM_PS2
+    if (ok != 0) {
+        ok = fn_buildIm3DPipes();
+    }
+#endif
     if (ok != 0) {
         return 1;
     }

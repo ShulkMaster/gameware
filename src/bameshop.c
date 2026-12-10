@@ -12,10 +12,10 @@ static RWbameshopUnk00 MeshopStatic = { { 0, 0, 0, 0, 0 }, RpBuildMeshGenerateDe
 
 static int SortPolygons(const void *arg0, const void *arg1)
 {
-    RWbamateriUnk00 *matA;
-    RWbamateriUnk00 *matB;
     RWbarasterUnk00 *rasA;
     RWbarasterUnk00 *rasB;
+    RWbamateriUnk00 *matA;
+    RWbamateriUnk00 *matB;
     RWbatexturUnk00 *texA;
     RWbatexturUnk00 *texB;
     unsigned int keyA;
@@ -30,8 +30,8 @@ static int SortPolygons(const void *arg0, const void *arg1)
 
     triA = (RWbameshUnk04 **)arg0;
     triB = (RWbameshUnk04 **)arg1;
-    matA = (*triA)->unk08;
-    matB = (*triB)->unk08;
+    matA = triA[0]->unk08;
+    matB = triB[0]->unk08;
     rasA = 0;
     rasB = 0;
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
@@ -80,14 +80,14 @@ static int SortPolygons(const void *arg0, const void *arg1)
 #endif
     }
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    keyA |= (*triA)->unk10 > (*triB)->unk10 ? 8 : 0;
-    keyB |= (*triA)->unk10 < (*triB)->unk10 ? 8 : 0;
-    keyA |= (*triA)->unk12 > (*triB)->unk12 ? 4 : 0;
-    keyB |= (*triA)->unk12 < (*triB)->unk12 ? 4 : 0;
-    keyA |= (*triA)->unk0E > (*triB)->unk0E ? 2 : 0;
-    keyB |= (*triA)->unk0E < (*triB)->unk0E ? 2 : 0;
-    keyA |= (*triA)->unk0C > (*triB)->unk0C ? 1 : 0;
-    keyB |= (*triA)->unk0C < (*triB)->unk0C ? 1 : 0;
+    keyA |= triA[0]->unk10 > triB[0]->unk10 ? 8 : 0;
+    keyB |= triA[0]->unk10 < triB[0]->unk10 ? 8 : 0;
+    keyA |= triA[0]->unk12 > triB[0]->unk12 ? 4 : 0;
+    keyB |= triA[0]->unk12 < triB[0]->unk12 ? 4 : 0;
+    keyA |= triA[0]->unk0E > triB[0]->unk0E ? 2 : 0;
+    keyB |= triA[0]->unk0E < triB[0]->unk0E ? 2 : 0;
+    keyA |= triA[0]->unk0C > triB[0]->unk0C ? 1 : 0;
+    keyB |= triA[0]->unk0C < triB[0]->unk0C ? 1 : 0;
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
     keyA |= rasA > rasB ? 8 : 0;
@@ -118,12 +118,12 @@ static inline void fn_fillBytes(void *arg0, int arg1, unsigned int arg2)
 
 static RWbameshUnk05 *SortPolygonsInTriListMesh(RWbameshUnk05 *arg0, RWbameshUnk01 *arg1, void *arg2)
 {
-    unsigned short *out;
+    unsigned int *seen;
     unsigned int triCount;
+    unsigned short *out;
     unsigned int mask;
     unsigned int k;
-    unsigned int *seen;
-    unsigned int bytes;
+    unsigned long bytes;
     unsigned short *copy;
     unsigned int placed;
     unsigned int t;
@@ -142,7 +142,7 @@ static RWbameshUnk05 *SortPolygonsInTriListMesh(RWbameshUnk05 *arg0, RWbameshUnk
     seen = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00((mask + 31) >> 3);
 #endif
     if (seen != 0) {
-        bytes = arg0->unk04 * 2;
+        bytes = arg0->unk04 * sizeof(unsigned short);
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
         copy = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes, 0x10502);
 #endif
@@ -155,7 +155,7 @@ static RWbameshUnk05 *SortPolygonsInTriListMesh(RWbameshUnk05 *arg0, RWbameshUnk
             while (placed < triCount) {
                 fn_fillBytes(seen, 0, (mask + 31) >> 3);
                 for (t = 0; t < triCount; t++) {
-                    face = &copy[t * 3];
+                    face = copy + t * 3;
                     if ((face[0] & face[1] & face[2]) != 0xFFFF &&
                         ((1 << (face[0] & 31)) & seen[face[0] >> 5]) == 0 &&
                         ((1 << (face[1] & 31)) & seen[face[1] >> 5]) == 0 &&
@@ -345,15 +345,17 @@ static unsigned int TriStripFollow(RWbameshopUnk04 *arg0, RWbameshopUnk01 *arg1,
                                    RWbameshUnk04 *arg3, int arg4)
 {
     unsigned int count;
-    RWbameshopUnk01 *from;
     RWbameshopUnk01 *other;
-    int turnAlways;
+    RWbameshopUnk01 *from;
     int swapBlocked;
+    int turnAlways;
     RWbameshopUnk02 *poly;
-    unsigned short vtx;
+#if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
     int side;
+#endif
     unsigned short last;
     unsigned short prev;
+    unsigned short vtx;
     int go;
 
     count = 0;
@@ -364,7 +366,9 @@ static unsigned int TriStripFollow(RWbameshopUnk04 *arg0, RWbameshopUnk01 *arg1,
     while (arg1 != 0) {
         poly = 0;
         vtx = 0;
+#if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
         side = -1;
+#endif
         if (arg0->unk04 & 1) {
             last = arg0->unk00[arg0->unk04 - 1];
             prev = arg0->unk00[arg0->unk04 - 2];
@@ -390,6 +394,7 @@ static unsigned int TriStripFollow(RWbameshopUnk04 *arg0, RWbameshopUnk01 *arg1,
         }
         count++;
         TriStripMarkTriUsed(poly, arg2, arg4);
+#if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
         if (arg1 == poly->unk04[0]) {
             side = 0;
         } else if (arg1 == poly->unk04[1]) {
@@ -402,6 +407,18 @@ static unsigned int TriStripFollow(RWbameshopUnk04 *arg0, RWbameshopUnk01 *arg1,
         } else {
             vtx = poly->unk04[(side + 1) % 3]->unk00;
         }
+#endif
+#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
+        if (last != arg3[poly->unk00].unk00 && prev != arg3[poly->unk00].unk00) {
+            vtx = arg3[poly->unk00].unk00;
+        }
+        if (last != arg3[poly->unk00].unk02 && prev != arg3[poly->unk00].unk02) {
+            vtx = arg3[poly->unk00].unk02;
+        }
+        if (last != arg3[poly->unk00].unk04 && prev != arg3[poly->unk00].unk04) {
+            vtx = arg3[poly->unk00].unk04;
+        }
+#endif
         from = arg1;
         arg1 = TriStripGetTriEdge(poly, arg0->unk00[arg0->unk04 - 1], vtx);
         if (arg4 < 4) {
@@ -457,8 +474,9 @@ static unsigned int TriStripFollow(RWbameshopUnk04 *arg0, RWbameshopUnk01 *arg1,
 
 static int TriStripStripTris(RWbameshUnk04 *arg0, unsigned int arg1, RWbameshopUnk04 **arg2, int arg3)
 {
+    RWbameshopUnk04 *fwd;
+    RWbameshopUnk04 *bwd;
     RWbameshopUnk01 *edges;
-    unsigned int placed;
     unsigned int base;
     RWbameshopUnk02 **polys;
     RWbameshopUnk01 *ahead;
@@ -467,14 +485,13 @@ static int TriStripStripTris(RWbameshUnk04 *arg0, unsigned int arg1, RWbameshopU
     RWbameshopUnk03 lists;
     unsigned int i;
     unsigned int j;
-    unsigned int best;
-    RWbameshopUnk04 *fwd;
-    RWbameshopUnk04 *bwd;
+    unsigned int link;
     RWbameshopUnk04 *made;
-    int tries;
     unsigned int start;
     unsigned int pick;
-    unsigned int link;
+    int tries;
+    unsigned int placed;
+    unsigned int best;
     int open;
     unsigned short *verts;
     unsigned int corner;
@@ -758,11 +775,11 @@ static int TriStripStripTris(RWbameshUnk04 *arg0, unsigned int arg1, RWbameshopU
 
 static int TriStripJoin(RWbameshopUnk04 **arg0, int arg1)
 {
+    RWbameshopUnk04 *after;
     RWbameshopUnk04 *joined;
     RWbameshopUnk04 *rest;
-    RWbameshopUnk04 *after;
-    RWbameshopUnk04 *pick;
     RWbameshopUnk04 *prev;
+    RWbameshopUnk04 *pick;
     unsigned int k;
     unsigned int m;
 
@@ -866,26 +883,26 @@ static int TriStripJoin(RWbameshopUnk04 **arg0, int arg1)
 
 static RWbameshUnk01 *TriStripMeshGenerate(RWbameshUnk03 *arg0, int arg1, int arg2)
 {
-    unsigned short meshCount;
-    unsigned short groupsSeen;
+    RWbameshUnk01 *head;
+    RWbameshUnk05 *piece;
     RWbameshUnk04 **order;
+    unsigned int i;
+    unsigned short groupsSeen;
+    unsigned short meshCount;
     RWbameshUnk05 **built;
     RWbameshUnk05 *groups;
-    unsigned int i;
     unsigned int groupCount;
     unsigned int stripsSeen;
     RWbameshUnk04 **cursor;
     RWbameshopUnk04 *strips;
     unsigned int need;
+    RWbameshUnk04 *chunk;
     unsigned int total;
     RWbamateriUnk00 *mat;
-    RWbameshUnk04 *chunk;
     unsigned int j;
     RWbameshopUnk04 *run;
     unsigned int span;
-    RWbameshUnk05 *piece;
     unsigned int bytes;
-    RWbameshUnk01 *head;
     unsigned short *slot;
 
     meshCount = 0;
@@ -902,7 +919,7 @@ static RWbameshUnk01 *TriStripMeshGenerate(RWbameshUnk03 *arg0, int arg1, int ar
         return 0;
     }
     for (i = 0; i < arg0->unk04; i++) {
-        order[i] = &arg0->unk08[i];
+        order[i] = arg0->unk08 + i;
     }
     qsort(order, arg0->unk04, 4, SortPolygons);
     groupCount = 1;
@@ -951,10 +968,12 @@ static RWbameshUnk01 *TriStripMeshGenerate(RWbameshUnk03 *arg0, int arg1, int ar
     strips = 0;
     for (i = 0; i < groupCount; i++) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-        chunk = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(groups[i].unk04 * 0x14, 0x10502);
+        chunk = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
+                    ->unk00.unk00(groups[i].unk04 * sizeof(RWbameshUnk04), 0x10502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-        chunk = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(groups[i].unk04 * 0x14);
+        chunk = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
+                    ->unk00.unk00(groups[i].unk04 * sizeof(RWbameshUnk04));
 #endif
         for (j = 0; j < groups[i].unk04; j++) {
             chunk[j] = **cursor;
@@ -1038,11 +1057,11 @@ RWbameshUnk01 *_rpTriListMeshGenerate(RWbameshUnk03 *arg0, void *arg1)
 {
     RWbameshUnk04 **order;
     unsigned int i;
+    RWbameshUnk01 *head;
     unsigned int count;
     RWbamateriUnk00 *mat;
-    unsigned int need;
-    RWbameshUnk01 *head;
     RWbameshUnk05 *piece;
+    unsigned int need;
     unsigned short *slot;
     RWbaerrUnk01 headErr;
     RWbaerrUnk01 orderErr;
@@ -1055,7 +1074,7 @@ RWbameshUnk01 *_rpTriListMeshGenerate(RWbameshUnk03 *arg0, void *arg1)
 #endif
     if (order != 0) {
         for (i = 0; i < arg0->unk04; i++) {
-            order[i] = &arg0->unk08[i];
+            order[i] = arg0->unk08 + i;
         }
         qsort(order, arg0->unk04, 4, SortPolygons);
         count = 1;
@@ -1068,8 +1087,8 @@ RWbameshUnk01 *_rpTriListMeshGenerate(RWbameshUnk03 *arg0, void *arg1)
                 }
             }
         }
-        need = count * 12 + arg0->unk04 * 6;
-        need += 16;
+        need = count * sizeof(RWbameshUnk05) + arg0->unk04 * (3 * sizeof(unsigned short));
+        need = need + sizeof(RWbameshUnk01);
         head = _rpMeshHeaderCreate(need);
         if (head == 0) {
             ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(order);
@@ -1116,9 +1135,9 @@ RWbameshUnk01 *_rpTriListMeshGenerate(RWbameshUnk03 *arg0, void *arg1)
 
 RWbameshUnk01 *_rpMeshOptimise(RWbameshUnk03 *arg0, unsigned int arg1)
 {
+    RWbameshUnk01 *made;
     RWCBRpBuildMeshGenerateDefaultTriStrip gen;
     void *genArg;
-    RWbameshUnk01 *made;
 
     gen = 0;
     genArg = 0;
