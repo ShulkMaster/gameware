@@ -90,22 +90,44 @@ typedef struct RWbadeviceUnk04 {
     RWbaframeUnk01 unkBC;
 } RWbadeviceUnk04;
 
+typedef int (*RWCBRwDlSystem)(int, void *, void *, int);
+
+typedef struct RWbadeviceUnk07 {
+    float unk00;
+    RWCBRwDlSystem unk04;
+} RWbadeviceUnk07;
+
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 typedef struct RWbadeviceUnk05 {
-    unsigned char unk00[0x134];
+    unsigned char unk00[0x10];
+    RWbadeviceUnk07 unk10;
+    unsigned char unk18[0x11C];
     RWbadeviceUnk00 unk134;
+    unsigned char unk14C[4];
+    RWbadeviceUnk01 unk150;
 } RWbadeviceUnk05;
 #endif
 
 typedef struct RWbadeviceUnk06 {
     struct RWbacameraUnk04 *unk00;
-    unsigned char unk04[0x14];
+    struct RWbaworldUnk00 *unk04;
+    unsigned char unk08[0x10];
     float unk18;
     float unk1C;
 } RWbadeviceUnk06;
 
+int RwEngineInit(RWbamemoryUnk02 *arg0, unsigned int arg1, unsigned int arg2);
+int RwEngineOpen(void *arg0);
+int RwEngineStart(void);
+int RwEngineClose(void);
+int RwEngineTerm(void);
+int RwEngineGetVersion(void);
+void *RwEngineGetVideoModeInfo(void *arg0, int arg1);
+int RwEngineGetCurrentVideoMode(void);
+int _rwDeviceSystemRequest(RWbadeviceUnk07 *arg0, int arg1, void *arg2, void *arg3, int arg4);
 unsigned int _rwGetNumEngineInstances(void);
 int RwEngineRegisterPlugin(int arg0, unsigned int arg1, RWCBPluginDefaultConstructor arg2,
                            RWCBPluginDefaultDestructor arg3);
+int RwEngineGetPluginOffset(unsigned int arg0);
 
 #endif

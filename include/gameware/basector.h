@@ -2,6 +2,8 @@
 #define GAMEWARE_BASECTOR_H
 
 #include "gameware/version.h"
+#include "gameware/bamesh.h"
+#include "gameware/baresour.h"
 #include "gameware/batkreg.h"
 #include "gameware/p2core.h"
 
@@ -11,11 +13,15 @@ typedef struct RWbasectorUnk00 {
 } RWbasectorUnk00;
 
 typedef struct RWbasectorUnk01 {
+    unsigned char unk00[0x34];
+    RWbaresourUnk03 *unk34;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    unsigned char unk00[0x7C];
+    unsigned char unk38[0x40];
+    RWbameshUnk01 *unk78;
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    unsigned char unk00[0x88];
+    unsigned char unk38[0x4C];
+    RWbameshUnk01 *unk84;
 #endif
     RWp2coreUnk01 *renderPipe;
 } RWbasectorUnk01;
@@ -27,5 +33,8 @@ void *_rpSectorClose(void *arg0, int arg1, int arg2);
 int RpWorldSectorRegisterPlugin(int arg0, int arg1, RWCBPluginDefaultConstructor arg2, RWCBPluginDefaultDestructor arg3,
                                 RWCBPluginDefaultCopy arg4);
 int RpWorldSectorRegisterPluginStream(int arg0, RWCBStreamRead arg1, RWCBStreamWrite arg2, RWCBStreamSize arg3);
+#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
+unsigned short RpWorldSectorGetNumVertices(RWbasectorUnk01 *arg0);
+#endif
 
 #endif

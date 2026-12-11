@@ -11,13 +11,13 @@ typedef struct RWbaim3dUnk00 {
 } RWbaim3dUnk00;
 
 typedef struct RWbaim3dUnk01 {
-    int unk00;
+    unsigned int unk00;
     RWbavectorUnk03 *unk04;
     unsigned char unk08[0x18];
     RWp2coreUnk01 *unk20;
     int unk24;
     unsigned short *unk28;
-    int unk2C;
+    unsigned int unk2C;
 } RWbaim3dUnk01;
 
 typedef struct RWbaim3dUnk02 {
@@ -49,6 +49,14 @@ typedef struct RWbaim3dUnk04 {
 #endif
     RWbaim3dUnk02 batch;
 } RWbaim3dUnk04;
+
+typedef struct RWbaim3dUnk05 {
+    RWbavectorUnk02 unk00;
+    unsigned char unk0C[0xC];
+    unsigned char unk18[4];
+    float unk1C;
+    float unk20;
+} RWbaim3dUnk05;
 
 extern RWbaim3dUnk00 _rwIm3DModule;
 extern RWbaim3dUnk04 *_rwIm3DGlobals;

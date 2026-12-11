@@ -181,8 +181,8 @@ int RwStreamFindChunk(void *arg0, unsigned int arg1, unsigned int *arg2, unsigne
                 err.unk04 = _rwerror(0x80000004);
                 RwErrorSet(&err);
                 return 0;
+            } else if (stamp < 0x35000) {
             }
-            stamp < 0x35000;
             if (arg2 != 0) {
                 *arg2 = payload;
             }
