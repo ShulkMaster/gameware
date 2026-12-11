@@ -10,7 +10,9 @@
 typedef struct RWbaworldUnk00 {
     unsigned char unk00[8];
     unsigned int unk08;
-    unsigned char unk0C[0x30];
+    unsigned char unk0C[0x14];
+    int unk20;
+    unsigned char unk24[0x18];
     RWbaframeUnk01 unk3C;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
     unsigned char unk44[0x28];
