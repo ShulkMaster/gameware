@@ -55,7 +55,7 @@ static int SortPolygons(const void *arg0, const void *arg1)
                 keyA |= transBIT;
             }
         }
-        if (matA->unk04[3] != 0xFF) {
+        if (matA->unk04.unk03 != 0xFF) {
             keyA |= transBIT;
         }
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
@@ -72,7 +72,7 @@ static int SortPolygons(const void *arg0, const void *arg1)
                 keyB |= transBIT;
             }
         }
-        if (matB->unk04[3] != 0xFF) {
+        if (matB->unk04.unk03 != 0xFF) {
             keyB |= transBIT;
         }
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
@@ -822,7 +822,7 @@ static int TriStripJoin(RWbameshopUnk04 **arg0, int arg1)
         for (pick = rest; pick != 0; pick = pick->unk0C) {
             if (pick->unk00[0] == joined->unk00[joined->unk04 - 1]) {
                 if ((joined->unk04 & 1) == 0 || arg1 == 0) {
-                    pick;
+                    (void)pick;
                     break;
                 }
                 joined->unk00[joined->unk04] = pick->unk00[0];

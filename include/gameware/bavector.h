@@ -70,6 +70,9 @@ RWbavectorUnk02 *RwV3dTransformVector(RWbavectorUnk02 *arg0, RWbavectorUnk02 *ar
 #endif
 
 RWbavectorUnk02 *RwV3dTransformPoints(RWbavectorUnk02 *arg0, RWbavectorUnk02 *arg1, int arg2, RWbavectorUnk03 *arg3);
+#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
+RWbavectorUnk02 *RwV3dTransformVectors(RWbavectorUnk02 *arg0, RWbavectorUnk02 *arg1, int arg2, RWbavectorUnk03 *arg3);
+#endif
 void *_rwVectorClose(void *arg0, int arg1, int arg2);
 void *_rwVectorOpen(void *arg0, int arg1, int arg2);
 
