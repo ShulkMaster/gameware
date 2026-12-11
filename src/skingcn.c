@@ -14,8 +14,7 @@
 #include "gameware/setup.h"
 #include "gameware/skingcnasm.h"
 #include "gameware/skinmatrixblend.h"
-#include "dolphin/gx.h"
-#include "dolphin/os.h"
+#include "gameware/imports.h"
 
 RWskingcnUnk00 _rpSkinGlobals = {0};
 

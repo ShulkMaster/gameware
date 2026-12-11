@@ -3,8 +3,7 @@
 #include "gameware/p2resort.h"
 #include "gameware/p2altmdl.h"
 #include "gameware/baerr.h"
-
-void *memset(void *arg0, int arg1, unsigned int arg2);
+#include "gameware/imports.h"
 
 static RWp2depUnk00 *_ReqCreate(RWp2coreUnk02 *arg0, unsigned int arg1)
 {

@@ -1,5 +1,5 @@
 #include "gameware/setup.h"
-#include "dolphin/gx.h"
+#include "gameware/imports.h"
 
 static const GXColor OpaqueWhite = {0xFF, 0xFF, 0xFF, 0xFF};
 static const GXColor OpaqueBlack = {0x00, 0x00, 0x00, 0xFF};

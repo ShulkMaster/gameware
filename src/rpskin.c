@@ -9,9 +9,8 @@
 #include "gameware/skingcn.h"
 #include "gameware/skingcng.h"
 #include "gameware/skinstream.h"
+#include "gameware/imports.h"
 
-void *memset(void *arg0, int arg1, unsigned int arg2);
-void *memcpy(void *arg0, const void *arg1, unsigned int arg2);
 void *RwStreamReadInt32(void *arg0, int *arg1, unsigned int arg2);
 void *RwStreamWriteInt32(void *arg0, const int *arg1, unsigned int arg2);
 

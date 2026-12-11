@@ -7,12 +7,9 @@
 #include "gameware/bamateri.h"
 #include "gameware/bastream.h"
 #include "gameware/version.h"
-
-float powf(float arg0, float arg1);
+#include "gameware/imports.h"
 
 #ifdef GW_PLATFORM_GCN
-extern unsigned char *ImagePixels;
-
 enum {
     stkPhongDepth = 32,
     stkPhongStride = 0x200,
@@ -22,8 +19,6 @@ enum {
 #endif
 
 #ifdef GW_PLATFORM_PS2
-extern unsigned char ImagePixels[];
-
 enum {
     stkPhongDepth = 8,
     stkPhongStride = 0x80,

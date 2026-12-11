@@ -1,9 +1,6 @@
 #include "gameware/rtquat.h"
 #include "gameware/version.h"
-
-#ifdef GW_PLATFORM_PS2
-float sqrtf(float arg0);
-#endif
+#include "gameware/imports.h"
 
 static RWrtquatUnk00 *QuatFromPositiveDiagMatrix(RWrtquatUnk00 *arg0, RWbavectorUnk03 *arg1, float arg2)
 {

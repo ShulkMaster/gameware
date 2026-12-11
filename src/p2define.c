@@ -6,10 +6,7 @@
 #include "gameware/baerr.h"
 #include "gameware/rwstring.h"
 #include "gameware/version.h"
-
-void *memset(void *arg0, int arg1, unsigned int arg2);
-void *memcpy(void *arg0, const void *arg1, unsigned int arg2);
-void *__va_arg(RWbaerrUnk02 *arg0, int arg1);
+#include "gameware/imports.h"
 
 enum {
     stkSlotsPerNode = 0x20,

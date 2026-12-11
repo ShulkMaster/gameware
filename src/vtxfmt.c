@@ -2,7 +2,7 @@
 #include "gameware/badevice.h"
 #include "gameware/baworld.h"
 #include "gameware/vbuffer.h"
-#include "dolphin/gx.h"
+#include "gameware/imports.h"
 
 static RWvtxfmtUnk02 _RpVtxFmtModule;
 static RWvtxfmtUnk00 _RpDlVtxFmtDefault;
