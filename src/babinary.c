@@ -2,8 +2,7 @@
 #include "gameware/bastream.h"
 #include "gameware/baerr.h"
 #include "gameware/version.h"
-
-void *memcpy(void *arg0, const void *arg1, unsigned int arg2);
+#include "gameware/imports.h"
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 static int ChunkIsComplex(const RWbabinaryUnk00 *arg0)

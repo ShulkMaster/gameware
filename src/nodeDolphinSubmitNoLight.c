@@ -3,8 +3,7 @@
 #include "gameware/baerr.h"
 #include "gameware/dldevice.h"
 #include "gameware/dlrendst.h"
-#include "dolphin/gx.h"
-#include "dolphin/gx/GXVert.h"
+#include "gameware/imports.h"
 
 static int _rwDlPrimConvTbl[] = {0, 0xA8, 0xB0, 0x90, 0x98, 0xA0, 0xB8};
 

@@ -1,8 +1,6 @@
 #include "gameware/geomcond.h"
 #include "gameware/badevice.h"
-
-void *memset(void *arg0, int arg1, unsigned int arg2);
-void *memcpy(void *arg0, const void *arg1, unsigned int arg2);
+#include "gameware/imports.h"
 
 static unsigned int TypeGetSize(unsigned int arg0)
 {

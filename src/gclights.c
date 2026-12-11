@@ -4,7 +4,7 @@
 #include "gameware/baworld.h"
 #include "gameware/baframe.h"
 #include "gameware/dldevice.h"
-#include "dolphin/gx.h"
+#include "gameware/imports.h"
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 GXLightObj _RwGCLightObjs[8];

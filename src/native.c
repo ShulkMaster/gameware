@@ -9,11 +9,10 @@
 #include "gameware/gcpipe.h"
 #include "gameware/ibuffer.h"
 #include "gameware/vbuffer.h"
+#include "gameware/imports.h"
 
 void *RwStreamReadInt32(void *arg0, int *arg1, unsigned int arg2);
 void *RwStreamWriteInt32(void *arg0, const int *arg1, unsigned int arg2);
-void DCFlushRange(void *arg0, unsigned int arg1);
-void GXInvalidateVtxCache(void);
 
 enum {
     stkNativeKind = 6,
@@ -236,8 +235,6 @@ RWbasectorUnk01 *_rpWorldSectorNativeRead(void *arg0, RWbasectorUnk01 *arg1)
 #endif
 
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-void *memset(void *arg0, int arg1, unsigned int arg2);
-
 void *_rpGeometryNativeWrite(void *arg0, RWbageometUnk00 *arg1)
 {
     static int id = stkNativeKind;

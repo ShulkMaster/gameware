@@ -6,8 +6,7 @@
 #include "gameware/baresamp.h"
 #include "gameware/palquant.h"
 #include "gameware/rwstring.h"
-
-void *memcpy(void *arg0, const void *arg1, unsigned int arg2);
+#include "gameware/imports.h"
 
 RWbatkregUnk00 textureTKList = {sizeof(RWbatexturUnk00), sizeof(RWbatexturUnk00)};
 RWbatkregUnk00 texDictTKList = {sizeof(RWbatexturUnk01), sizeof(RWbatexturUnk01)};

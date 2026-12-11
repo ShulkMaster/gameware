@@ -4,9 +4,7 @@
 #include "gameware/badevice.h"
 #include "gameware/baerr.h"
 #include "gameware/version.h"
-
-void *memset(void *arg0, int arg1, unsigned int arg2);
-void *memcpy(void *arg0, const void *arg1, unsigned int arg2);
+#include "gameware/imports.h"
 
 enum {
     stkSlotsPerNode = 0x20

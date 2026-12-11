@@ -8,8 +8,7 @@
 #include "gameware/batextur.h"
 #include "gameware/p2core.h"
 #include "gameware/version.h"
-
-void *memset(void *arg0, int arg1, unsigned int arg2);
+#include "gameware/imports.h"
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 RWbatkregUnk00 geometryTKList = {0x60, 0x60};

@@ -17,8 +17,7 @@
 #include "gameware/bafsys.h"
 #include "gameware/rwstring.h"
 #include "gameware/dldevice.h"
-
-void *memcpy(void *arg0, const void *arg1, unsigned int arg2);
+#include "gameware/imports.h"
 
 enum {
     stkEngineSize = 0x158

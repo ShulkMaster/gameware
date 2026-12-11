@@ -7,8 +7,8 @@
 #include "gameware/bastream.h"
 #include "gameware/batkbin.h"
 #include "gameware/version.h"
+#include "gameware/imports.h"
 
-void *memset(void *arg0, int arg1, unsigned int arg2);
 void *RwStreamReadInt32(void *arg0, int *arg1, unsigned int arg2);
 void *RwStreamWriteInt32(void *arg0, const int *arg1, unsigned int arg2);
 
@@ -23,9 +23,7 @@ static RWbamateriUnk03 materialModule;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 static unsigned int lastSeenRightsPluginId;
 static int lastSeenExtraData;
-#endif
 
-#if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 void *_rpReadMaterialRights(void *arg0, int arg1, void *arg2, int arg3, int arg4)
 {
     if (RwStreamReadInt32(arg0, (int *)&lastSeenRightsPluginId, 4) == 0) {

@@ -5,7 +5,7 @@
 #include "gameware/ibuffer.h"
 
 typedef struct RWitoolsUnk00 {
-    void *unk00[21];
+    void *unk00[26];
 } RWitoolsUnk00;
 
 void _rwGCNTriStripGetStats(unsigned short *arg0, unsigned int arg1, unsigned int *arg2, unsigned int *arg3, int arg4);

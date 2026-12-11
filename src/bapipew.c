@@ -118,9 +118,7 @@ static inline int fn_buildMaterialPipe(void)
     }
     return 0;
 }
-#endif
 
-#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
 static inline int fn_buildAtomicPipe(void)
 {
     RWp2coreUnk01 *built;
@@ -144,9 +142,7 @@ static inline int fn_buildAtomicPipe(void)
     }
     return 0;
 }
-#endif
 
-#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
 static inline int fn_buildSectorPipe(void)
 {
     RWp2coreUnk01 *built;

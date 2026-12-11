@@ -1,9 +1,6 @@
 #include "gameware/dlbrkpt.h"
 #include "gameware/badevice.h"
-#include "dolphin/gx.h"
-#include "dolphin/os.h"
-
-void *memset(void *arg0, int arg1, unsigned int arg2);
+#include "gameware/imports.h"
 
 int RwGxBreakPt_bQInitialized;
 RWCBRwDlBreakPtCallback RwGxBreakPt_Callback;

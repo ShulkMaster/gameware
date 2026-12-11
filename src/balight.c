@@ -3,14 +3,7 @@
 #include "gameware/baframe.h"
 #include "gameware/bavector.h"
 #include "gameware/version.h"
-
-#if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-float cosf(float arg0);
-#endif
-
-#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-double cos(double arg0);
-#endif
+#include "gameware/imports.h"
 
 static RWbatkregUnk00 lightTKList = {0x40, 0x40};
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3

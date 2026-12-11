@@ -10,10 +10,7 @@
 #include "gameware/vtools.h"
 #include "gameware/vtxdesc.h"
 #include "gameware/vtxfmt.h"
-
-void *memset(void *arg0, int arg1, unsigned int arg2);
-void DCFlushRange(void *arg0, unsigned int arg1);
-void GXInvalidateVtxCache(void);
+#include "gameware/imports.h"
 
 static RWvtxdescUnk00 VtxDesc;
 

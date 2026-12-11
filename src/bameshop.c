@@ -4,9 +4,7 @@
 #include "gameware/bamemory.h"
 #include "gameware/bamesh.h"
 #include "gameware/version.h"
-
-void *memcpy(void *arg0, const void *arg1, unsigned int arg2);
-void qsort(void *arg0, unsigned int arg1, unsigned int arg2, int (*arg3)(const void *, const void *));
+#include "gameware/imports.h"
 
 static RWbameshopUnk00 MeshopStatic = { { 0, 0, 0, 0, 0 }, RpBuildMeshGenerateDefaultTriStrip, 0 };
 

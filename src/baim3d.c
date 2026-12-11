@@ -3,8 +3,8 @@
 #include "gameware/baerr.h"
 #include "gameware/p2define.h"
 #include "gameware/version.h"
+#include "gameware/imports.h"
 
-void *memset(void *arg0, int arg1, unsigned int arg2);
 int _rwIm3DCreatePlatformTransformPipeline(RWp2coreUnk01 **arg0);
 void _rwIm3DDestroyPlatformTransformPipeline(RWp2coreUnk01 **arg0);
 int _rwIm3DCreatePlatformRenderPipelines(RWp2coreUnk01 **arg0);
@@ -328,9 +328,7 @@ static inline void fn_dropRenderPipes(void)
     ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk10 = 0;
     ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk14 = 0;
 }
-#endif
 
-#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
 static inline RWp2coreUnk01 *fn_buildTrianglePipe(void)
 {
     RWp2coreUnk01 *built;
@@ -359,9 +357,7 @@ static inline RWp2coreUnk01 *fn_buildTrianglePipe(void)
     }
     return 0;
 }
-#endif
 
-#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
 static inline RWp2coreUnk01 *fn_buildLinePipe(void)
 {
     RWp2coreUnk01 *built;
@@ -388,9 +384,7 @@ static inline RWp2coreUnk01 *fn_buildLinePipe(void)
     }
     return 0;
 }
-#endif
 
-#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
 static int Im3DCreateGenericRenderPipelines(void)
 {
     RWp2coreUnk01 **slots;
@@ -426,9 +420,7 @@ static int Im3DCreateGenericRenderPipelines(void)
     fn_dropRenderPipes();
     return 0;
 }
-#endif
 
-#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
 static inline int fn_buildTransformPipe(void)
 {
     RWp2coreUnk01 *built;
