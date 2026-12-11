@@ -6,9 +6,7 @@
 #include "gameware/batkreg.h"
 #include "gameware/osintf.h"
 #include "gameware/rwstring.h"
-
-void *memcpy(void *arg0, const void *arg1, unsigned int arg2);
-float powf(float arg0, float arg1);
+#include "gameware/imports.h"
 
 static RWbatkregUnk00 imageTKList = {sizeof(RWbaimageUnk00), sizeof(RWbaimageUnk00)};
 static unsigned int _rwImageFreeListBlockSize = 0x80;

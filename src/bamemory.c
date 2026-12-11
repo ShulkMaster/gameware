@@ -1,13 +1,7 @@
 #include "gameware/bamemory.h"
 #include "gameware/badevice.h"
 #include "gameware/version.h"
-
-void *malloc(unsigned int arg0);
-void free(void *arg0);
-void *realloc(void *arg0, unsigned int arg1);
-void *calloc(unsigned int arg0, unsigned int arg1);
-void *memset(void *arg0, int arg1, unsigned int arg2);
-void *memcpy(void *arg0, const void *arg1, unsigned int arg2);
+#include "gameware/imports.h"
 
 #ifdef GW_PLATFORM_GCN
 enum {

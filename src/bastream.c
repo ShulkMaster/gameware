@@ -4,8 +4,7 @@
 #include "gameware/bamemory.h"
 #include "gameware/baerr.h"
 #include "gameware/version.h"
-
-void *memcpy(void *arg0, const void *arg1, unsigned int arg2);
+#include "gameware/imports.h"
 
 typedef struct RWbastreamUnk07 {
     FILE *unk00;

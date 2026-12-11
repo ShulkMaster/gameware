@@ -1,7 +1,6 @@
 #include "gameware/ibuffer.h"
 #include "gameware/geominst.h"
-
-void *memset(void *arg0, int arg1, unsigned int arg2);
+#include "gameware/imports.h"
 
 unsigned int _rwGCNDisplayListGetStride(RWvtxdescUnk00 *arg0)
 {

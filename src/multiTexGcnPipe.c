@@ -1,7 +1,6 @@
 #include "gameware/multiTexGcnPipe.h"
 #include "gameware/badevice.h"
-
-void *memset(void *arg0, int arg1, unsigned int arg2);
+#include "gameware/imports.h"
 
 enum {
     stkEngineBlockSize = 8

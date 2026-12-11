@@ -11,6 +11,12 @@
 #include "gameware/batypehf.h"
 #include "gameware/bavector.h"
 #include "gameware/version.h"
+#include "gameware/imports.h"
+
+#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
+float RwIm2DGetNearScreenZ(void);
+float RwIm2DGetFarScreenZ(void);
+#endif
 
 RWbatkregUnk00 cameraTKList = {sizeof(RWbacameraUnk04), sizeof(RWbacameraUnk04)};
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
@@ -30,15 +36,6 @@ enum {
 enum {
     stkFreeListAlign = 16
 };
-#endif
-
-#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-float RwIm2DGetNearScreenZ(void);
-float RwIm2DGetFarScreenZ(void);
-#endif
-
-#ifdef GW_PLATFORM_PS2
-float sqrtf(float arg0);
 
 static inline float fn_invSqrt(float arg0)
 {

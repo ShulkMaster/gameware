@@ -3,16 +3,7 @@
 #include "gameware/bamemory.h"
 #include "gameware/baerr.h"
 #include "gameware/version.h"
-
-#if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-float sinf(float arg0);
-float cosf(float arg0);
-#endif
-
-#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-double sin(double arg0);
-double cos(double arg0);
-#endif
+#include "gameware/imports.h"
 
 static RWbamatrixUnk00 matrixModule;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
@@ -31,10 +22,6 @@ enum {
 enum {
     stkMatrixAlign = 16
 };
-#endif
-
-#ifdef GW_PLATFORM_PS2
-float sqrtf(float arg0);
 
 static inline float fn_invSqrt(float arg0)
 {

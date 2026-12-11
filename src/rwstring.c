@@ -4,19 +4,7 @@
 #include "gameware/bastream.h"
 #include "gameware/baerr.h"
 #include "gameware/version.h"
-
-int sprintf(char *arg0, const char *arg1, ...);
-int vsprintf(char *arg0, const char *arg1, void *arg2);
-char *strcpy(char *arg0, const char *arg1);
-char *strncpy(char *arg0, const char *arg1, unsigned int arg2);
-char *strcat(char *arg0, const char *arg1);
-char *strncat(char *arg0, const char *arg1, unsigned int arg2);
-char *strstr(const char *arg0, const char *arg1);
-int strcmp(const char *arg0, const char *arg1);
-int strncmp(const char *arg0, const char *arg1, unsigned int arg2);
-unsigned int strlen(const char *arg0);
-char *strtok(char *arg0, const char *arg1);
-int sscanf(const char *arg0, const char *arg1, ...);
+#include "gameware/imports.h"
 
 static const char nullString[] = "";
 

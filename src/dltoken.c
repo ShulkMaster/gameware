@@ -1,5 +1,5 @@
 #include "gameware/dltoken.h"
-#include "dolphin/gx.h"
+#include "gameware/imports.h"
 
 unsigned short _RwDlTokenCurrent = 1;
 unsigned short _RwDlTokenLastSeen;

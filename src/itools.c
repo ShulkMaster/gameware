@@ -5,8 +5,7 @@ static inline void fn_writeHeader(unsigned char *arg0, unsigned char arg1, unsig
     *arg0 = arg1;
     arg0++;
     *(unsigned short *)arg0 = arg2;
-    if (arg0 + 2) {
-    }
+    (void)(arg0 + 2);
 }
 
 void _rwGCNTriStripGetStats(unsigned short *arg0, unsigned int arg1, unsigned int *arg2, unsigned int *arg3, int arg4)

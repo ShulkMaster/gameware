@@ -2,8 +2,7 @@
 #include "gameware/badevice.h"
 #include "gameware/baerr.h"
 #include "gameware/version.h"
-
-float sqrtf(float arg0);
+#include "gameware/imports.h"
 
 static RWbavectorUnk00 vectorModule;
 

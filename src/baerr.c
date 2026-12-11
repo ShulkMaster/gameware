@@ -47,7 +47,7 @@ unsigned int _rwerror(unsigned int arg0, ...)
 #ifdef GW_PLATFORM_GCN
     RWbaerrUnk02 args;
 
-    __builtin_va_info(&args);
+    ((void)arg0, __builtin_va_info(&args));
 #endif
 #ifdef GW_PLATFORM_PS2
     char *args = (char *)__builtin_next_arg(arg0);

@@ -4,6 +4,7 @@
 #include "gameware/version.h"
 #include "gameware/bamateri.h"
 #include "gameware/bamatlst.h"
+#include "gameware/bamemory.h"
 
 typedef struct RWbameshUnk00 {
     int unk00;
@@ -20,7 +21,8 @@ typedef struct RWbameshUnk01 {
 
 typedef struct RWbameshUnk02 {
     short unk00;
-    unsigned char unk02[6];
+    unsigned char unk02[2];
+    RWbamemoryUnk00 *unk04;
     unsigned char unk08[0x20];
     unsigned char unk28[8];
 } RWbameshUnk02;

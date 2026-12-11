@@ -27,22 +27,6 @@ typedef void (*RWCBUsedBlock)(void *, void *);
 typedef void *(*RWCBMalloc)(unsigned int, unsigned int);
 typedef void *(*RWCBRealloc)(void *, unsigned int, unsigned int);
 typedef void *(*RWCBFreeListAlloc)(RWbamemoryUnk00 *, unsigned int);
-#endif
-
-#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-typedef void *(*RWCBMalloc)(unsigned int);
-typedef void *(*RWCBRealloc)(void *, unsigned int);
-typedef void *(*RWCBFreeListAlloc)(RWbamemoryUnk00 *);
-#endif
-
-typedef struct RWbamemoryUnk02 {
-    RWCBMalloc unk00;
-    RWCBFree unk04;
-    RWCBRealloc unk08;
-    RWCBCalloc unk0C;
-} RWbamemoryUnk02;
-
-#if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 void _rwFreeListEnable(int arg0);
 RWbamemoryUnk00 *RwFreeListCreate(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
 void *_rwFreeListAllocReal(RWbamemoryUnk00 *arg0, unsigned int arg1);
@@ -51,8 +35,18 @@ int RwFreeListPurge(RWbamemoryUnk00 *arg0);
 #endif
 
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
+typedef void *(*RWCBMalloc)(unsigned int);
+typedef void *(*RWCBRealloc)(void *, unsigned int);
+typedef void *(*RWCBFreeListAlloc)(RWbamemoryUnk00 *);
 RWbamemoryUnk00 *RwFreeListCreate(unsigned int arg0, unsigned int arg1, unsigned int arg2);
 #endif
+
+typedef struct RWbamemoryUnk02 {
+    RWCBMalloc unk00;
+    RWCBFree unk04;
+    RWCBRealloc unk08;
+    RWCBCalloc unk0C;
+} RWbamemoryUnk02;
 
 RWbamemoryUnk00 *RwFreeListCreateAndPreallocateSpace(unsigned int arg0, unsigned int arg1, unsigned int arg2,
                                                      unsigned int arg3, RWbamemoryUnk00 *arg4, unsigned int arg5);

@@ -24,6 +24,8 @@ SYMBOL_RE = re.compile(r"^(\S+) = (\.\w+):0x([0-9A-Fa-f]+); // type:(\w+)(?: siz
 SPLIT_UNIT_RE = re.compile(r"^(\S[^:]*):\s*$")
 SPLIT_RANGE_RE = re.compile(r"^\s+(\.\w+)\s+start:0x([0-9A-Fa-f]+)\s+end:0x([0-9A-Fa-f]+)")
 DRIVE_RE = re.compile(r"^[A-Za-z]:/")
+RELOC_DIFFS = ["-c", "functionRelocDiffs=name_address"]
+STT_SECTION = 3
 PS2_BUILDS = {"GQNE5D": "SLUS_208.81"}
 PS2_COMPILER = "mwcps2-3.0b52-030722"
 PS2_ELF_SHA1 = {"SLUS_208.81": "7657eff03bbfd816c541693812ab6bea076f0cf9"}
@@ -170,6 +172,20 @@ PS2_PINS = {
         "RwCameraRegisterPlugin": 0x1AF4C0,
         "RwCameraDestroy": 0x1AF4F0,
         "RwCameraCreate": 0x1AF550,
+        "CorePluginAttach": 0x1AF650,
+        "MallocWrapper": 0x1AF840,
+        "FreeWrapper": 0x1AF860,
+        "_rwDeviceSystemRequest": 0x1AF8A0,
+        "_rwGetNumEngineInstances": 0x1AF9C0,
+        "RwEngineRegisterPlugin": 0x1AF9D0,
+        "RwEngineGetPluginOffset": 0x1AFA00,
+        "RwEngineGetVideoModeInfo": 0x1AFA10,
+        "RwEngineGetCurrentVideoMode": 0x1AFA60,
+        "RwEngineStart": 0x1AFAF0,
+        "RwEngineClose": 0x1AFBA0,
+        "RwEngineOpen": 0x1AFC00,
+        "RwEngineTerm": 0x1AFD40,
+        "RwEngineInit": 0x1AFDA0,
         "_rwFrameOpen": 0x1AFF00,
         "_rwFrameClose": 0x1AFFB0,
         "rwSetHierarchyRoot": 0x1B0020,
@@ -218,8 +234,42 @@ PS2_PINS = {
         "_rwFrameSyncDirty": 0x1B1F20,
         "FrameSyncHierarchyLTMRecurse": 0x1B1F90,
         "_rwFrameSyncHierarchyLTM": 0x1B2150,
+        "TextureDefaultMipmapName": 0x1B22A0,
+        "TextureDefaultRead": 0x1B2360,
+        "TextureRasterDefaultBuildMipmaps": 0x1B2370,
+        "StringCompare": 0x1B2380,
+        "TextureDefaultFind": 0x1B2460,
+        "RwTextureSetMipmapping": 0x1B2510,
+        "RwTextureGetMipmapping": 0x1B2530,
+        "RwTextureSetAutoMipmapping": 0x1B2550,
+        "RwTextureGetAutoMipmapping": 0x1B2570,
+        "RwTexDictionaryCreate": 0x1B2590,
+        "RwTexDictionaryDestroy": 0x1B2670,
+        "RwTexDictionaryForAllTextures": 0x1B2720,
+        "RwTextureCreate": 0x1B27A0,
+        "RwTextureDestroy": 0x1B2860,
+        "RwTextureSetName": 0x1B2930,
+        "RwTextureSetMaskName": 0x1B29C0,
+        "RwTexDictionaryAddTexture": 0x1B2A50,
+        "RwTexDictionaryRemoveTexture": 0x1B2AB0,
+        "RwTexDictionaryFindNamedTexture": 0x1B2AE0,
+        "RwTexDictionarySetCurrent": 0x1B2B50,
+        "RwTexDictionaryGetCurrent": 0x1B2B70,
+        "RwTextureRead": 0x1B2B90,
+        "RwTextureRegisterPlugin": 0x1B2CE0,
+        "RwTextureRasterGenerateMipmaps": 0x1B2D10,
+        "_rwTextureClose": 0x1B2D50,
+        "_rwTextureOpen": 0x1B2F20,
         "_rwObjectHasFrameSetFrame": 0x1B31E0,
         "_rwObjectHasFrameReleaseFrame": 0x1B3250,
+        "RwIm3DTransform": 0x1CE510,
+        "RwIm3DEnd": 0x1CE5F0,
+        "RwIm3DRenderIndexedPrimitive": 0x1CE650,
+        "RwIm3DRenderPrimitive": 0x1CE7E0,
+        "RwIm3DSetTransformPipeline": 0x1CE980,
+        "RwIm3DSetRenderPipeline": 0x1CE9F0,
+        "_rwIm3DClose": 0x1CED20,
+        "_rwIm3DOpen": 0x1CED80,
         "_rwRenderPipelineOpen": 0x1CEE60,
         "_rwRenderPipelineClose": 0x1CEE90,
         "_rwPipeAttach": 0x1CEEC0,
@@ -232,6 +282,32 @@ PS2_PINS = {
         "RxPipelineExecute": 0x1CF460,
         "RxPipelineCreate": 0x1CF520,
         "_rxPipelineDestroy": 0x1CF5B0,
+        "StalacTiteAlloc": 0x1CF680,
+        "StalacMiteAlloc": 0x1CF700,
+        "PipelineCalcNumUniqueClusters": 0x1CF780,
+        "ReallocAndFixupSuperBlock": 0x1CF820,
+        "LockPipelineExpandData": 0x1CF9E0,
+        "_NodeCreate": 0x1CFC50,
+        "PipelineTallyInputs": 0x1CFE40,
+        "PipelineTopSort": 0x1CFF30,
+        "PipelineUnlockTopSort": 0x1D0360,
+        "RxLockedPipeUnlock": 0x1D0570,
+        "RxPipelineLock": 0x1D0C50,
+        "RxPipelineFindNodeByName": 0x1D0E40,
+        "RxLockedPipeAddFragment": 0x1D0F70,
+        "RxLockedPipeAddPath": 0x1D1260,
+        "_ReqAddEntry": 0x1D1330,
+        "_PropDownElimPath": 0x1D13F0,
+        "_ScopeTraceMerge": 0x1D1630,
+        "_PropagateDependenciesAndKillDeadPaths": 0x1D1710,
+        "_ForAllNodeReqsAddOutputClustersAndBuildContinuityBitfields": 0x1D1BA0,
+        "_TraceClusterScopes": 0x1D1E80,
+        "_AssignClusterSlots": 0x1D2130,
+        "_EnumPipelineClusters": 0x1D2220,
+        "_WriteHeadNodeRqdsAndOpts2PipelineRequirements": 0x1D22F0,
+        "_MyEnumPipelineClustersCallBack": 0x1D23C0,
+        "_ForAllNodesWriteClusterAllocations": 0x1D2410,
+        "_rxChaseDependencies": 0x1D27B0,
         "HeapFreeBlocksNewEntry": 0x1D2820,
         "HeapSuperBlockReset": 0x1D2930,
         "RxHeapFree": 0x1D2A30,
@@ -250,6 +326,19 @@ PS2_PINS = {
         "_rpSectorClose": 0x1D7350,
         "RpWorldSectorRegisterPlugin": 0x1D7370,
         "RpWorldSectorRegisterPluginStream": 0x1D73A0,
+        "GeometryAnnihilate": 0x1D48B0,
+        "_rpGeometryOpen": 0x1D4940,
+        "_rpGeometryClose": 0x1D4960,
+        "RpGeometryAddMorphTargets": 0x1D4980,
+        "RpGeometryForAllMaterials": 0x1D4C10,
+        "RpGeometryLock": 0x1D4CC0,
+        "RpGeometryUnlock": 0x1D4D20,
+        "RpGeometryCreate": 0x1D4D30,
+        "_rpGeometryAddRef": 0x1D5130,
+        "RpGeometryDestroy": 0x1D5150,
+        "RpGeometryRegisterPlugin": 0x1D5240,
+        "RpGeometryRegisterPluginStream": 0x1D5270,
+        "RpGeometryStreamRead": 0x1D52A0,
         "LightTidyDestroyLight": 0x1D5B50,
         "LightSync": 0x1D5B60,
         "RpLightSetRadius": 0x1D5B70,
@@ -260,6 +349,16 @@ PS2_PINS = {
         "RpLightCreate": 0x1D5D10,
         "_rpLightClose": 0x1D5E00,
         "_rpLightOpen": 0x1D5E80,
+        "_rpReadMaterialRights": 0x1D5F10,
+        "_rpSizeMaterialRights": 0x1D5F90,
+        "_rpMaterialSetDefaultSurfaceProperties": 0x1D5FC0,
+        "_rpMaterialOpen": 0x1D6010,
+        "_rpMaterialClose": 0x1D60A0,
+        "RpMaterialDestroy": 0x1D6110,
+        "RpMaterialSetTexture": 0x1D61A0,
+        "RpMaterialRegisterPlugin": 0x1D6200,
+        "RpMaterialRegisterPluginStream": 0x1D6230,
+        "RpMaterialStreamRead": 0x1D6280,
         "_rpMaterialListDeinitialize": 0x1D6680,
         "_rpMaterialListInitialize": 0x1D6730,
         "_rpMaterialListGetMaterial": 0x1D6750,
@@ -270,6 +369,11 @@ PS2_PINS = {
         "_rpMeshDestroy": 0x1D6F80,
         "_rpMeshRead": 0x1D6FF0,
         "_rpMeshSize": 0x1D72B0,
+        "RpWorldSetDefaultSectorPipeline": 0x1D9EA0,
+        "RpAtomicSetDefaultPipeline": 0x1D9F00,
+        "_rpWorldPipelineClose": 0x1D9FC0,
+        "_rpWorldPipelineOpen": 0x1DA000,
+        "_rpWorldPipeAttach": 0x1DA0F0,
         "QuatFromXDiagDomMatrix": 0x23A720,
         "QuatFromYDiagDomMatrix": 0x23A7A0,
         "QuatFromZDiagDomMatrix": 0x23A820,
@@ -277,6 +381,36 @@ PS2_PINS = {
         "_rpSkinSplitDataDestroy": 0x21DB40,
         "_rpSkinSplitDataStreamRead": 0x21DBA0,
         "_rpSkinSplitDataStreamGetSize": 0x21DD70,
+        "SkinAtomicAttachBestPipeForAttachedPlugins": 0x21DDA0,
+        "SkinFindMaxWeights": 0x21DE30,
+        "SkinFindNumUsedBones": 0x21DEB0,
+        "SkinCreateSkinData": 0x21DF80,
+        "SkinOpen": 0x21E160,
+        "SkinClose": 0x21E270,
+        "SkinGeometryConstructor": 0x21E300,
+        "SkinGeometryDestructor": 0x21E320,
+        "SkinGeometryCopy": 0x21E380,
+        "SkinAtomicConstructor": 0x21E390,
+        "SkinAtomicDestructor": 0x21E3D0,
+        "SkinAtomicCopy": 0x21E400,
+        "SkinAtomicAlways": 0x21E420,
+        "SkinAtomicRights": 0x21E4B0,
+        "SkinGeometrySize": 0x21E500,
+        "SkinGeometryRead": 0x21E5A0,
+        "SkinAtomicRead": 0x21E950,
+        "SkinAtomicGetSize": 0x21EBC0,
+        "RpSkinPluginAttach": 0x21EBD0,
+        "RpSkinAtomicSetHAnimHierarchy": 0x21ECC0,
+        "RpSkinGeometryGetSkin": 0x21ECE0,
+        "RpSkinGeometrySetSkin": 0x21ED00,
+        "RpSkinDestroy": 0x21ED90,
+        "RpSkinGetSkinToBoneMatrices": 0x21EE20,
+        "RpSkinAtomicSetType": 0x21EE30,
+        "_rpSkinGeometryNativeSize": 0x21F1C0,
+        "_rpSkinGeometryNativeRead": 0x21F220,
+        "_rpSkinPipelinesCreate": 0x21F480,
+        "_rpSkinPipelinesDestroy": 0x21F490,
+        "_rpSkinPipelinesAttach": 0x21F4A0,
         "RpHAnimKeyFrameStreamRead": 0x21F4B0,
         "RpHAnimKeyFrameStreamGetSize": 0x21F5A0,
         "HAnimOpen": 0x21F5B0,
@@ -290,6 +424,19 @@ PS2_PINS = {
         "RpHAnimHierarchyCreate": 0x21FC10,
         "RpHAnimHierarchyDestroy": 0x21FD80,
         "RpHAnimFrameGetHierarchy": 0x21FE30,
+        "SpecularClose": 0x328380,
+        "CreatePhongImage": 0x328420,
+        "specskin_open_images": 0x328610,
+        "SpecularOpen": 0x328810,
+        "SpecularGeometryConstructor": 0x328850,
+        "SpecularGeometryDestructor": 0x328880,
+        "SpecularGeometryCopy": 0x3288D0,
+        "SpecularMaterialConstructor": 0x328940,
+        "SpecularMaterialDestructor": 0x3289E0,
+        "SpecularMaterialCopy": 0x3289F0,
+        "SpecularMaterialStreamRead": 0x328A50,
+        "SpecularMaterialStreamGetSize": 0x328B00,
+        "RpSpecularPluginAttach": 0x328B50,
         "LeafAddPixel": 0x1B33C0,
         "LeafCalcStats": 0x1B3590,
         "StatsAdd": 0x1B3750,
@@ -537,7 +684,7 @@ def compare(args) -> None:
         })
         diff = objdiff_json(
             host.tool("objdiff-cli"),
-            ["diff", "-1", str(target), "-2", str(obj), "-o", "-", "--format", "json"],
+            ["diff", "-1", str(target), "-2", str(obj), "-o", "-", "--format", "json", *RELOC_DIFFS],
         )
         extras = [
             s["name"] for s in diff["right"]["symbols"]
@@ -561,7 +708,7 @@ def compare(args) -> None:
     report = {}
     if project_units:
         subprocess.run(
-            [host.tool("objdiff-cli"), "report", "generate", "-p", str(out), "-o", str(out / "report.json")],
+            [host.tool("objdiff-cli"), "report", "generate", "-p", str(out), "-o", str(out / "report.json"), *RELOC_DIFFS],
             check=True, capture_output=True,
         )
         report = {u["name"]: u for u in json.loads((out / "report.json").read_text())["units"]}
@@ -622,6 +769,101 @@ def ps2_tools(args, host: Host) -> tuple:
     return wibo, mwcc
 
 
+def ps2_calls(obj: Path) -> dict:
+    from ps2_place import R_MIPS_26, SPECIAL_SHNDX, STT_FUNC, read_object
+
+    sections, symbols = read_object(obj)
+    functions = [s for s in symbols if s.kind == STT_FUNC and s.shndx not in SPECIAL_SHNDX and s.size > 0]
+    calls = {}
+    for function in functions:
+        section = sections[function.shndx]
+        found = []
+        for r_offset, r_type, r_symbol in section.relocs:
+            if r_type != R_MIPS_26 or not function.value <= r_offset < function.value + function.size:
+                continue
+            word = int.from_bytes(section.data[r_offset:r_offset + 4], "little")
+            target = symbols[r_symbol]
+            callee, addend = target.name, (word & 0x03FFFFFF) << 2
+            if target.kind == STT_SECTION or not callee:
+                offset = target.value + addend
+                owner = next(
+                    (f for f in functions if f.shndx == target.shndx and f.value <= offset < f.value + f.size), None
+                )
+                callee, addend = (owner.name, offset - owner.value) if owner else (f"section {target.shndx}", offset)
+            found.append(((r_offset - function.value) // 4, word >> 26, callee, addend))
+        calls[function.name] = sorted(found)
+    return calls
+
+
+def ps2_call_check(placements: list, calls: dict, image, pins: dict) -> dict:
+    from ps2_place import call_target
+
+    known = {**pins, **{p.function.name: p.address for p in placements if p.address is not None}}
+    owners = {}
+    for callee, address in known.items():
+        owners.setdefault(address, set()).add(callee)
+    problems = {}
+    landed = {}
+    for p in placements:
+        if p.address is None or not image.matches(p.function, p.address):
+            continue
+        name = p.function.name
+        found = problems.setdefault(name, {})
+        retail = image.words(p.address, len(p.function.words))
+        ours = {index: (kind, callee, addend) for index, kind, callee, addend in calls.get(name, [])}
+        for index, word in enumerate(retail):
+            if word >> 26 in (2, 3) and index not in ours:
+                found.setdefault(index, []).append(f"retail call at +0x{index * 4:X} has no call in source")
+        for index, (kind, callee, addend) in sorted(ours.items()):
+            word = retail[index]
+            shown = callee if not addend else f"{callee}+0x{addend:X}"
+            if word >> 26 != kind:
+                found.setdefault(index, []).append(f"call to {shown} at +0x{index * 4:X} is not the same jump kind in retail")
+                continue
+            target = call_target(word, p.address + index * 4) - addend
+            if callee in known:
+                if target != known[callee]:
+                    found.setdefault(index, []).append(
+                        f"call to {shown} at +0x{index * 4:X} lands 0x{target:08X}, {callee} is at 0x{known[callee]:08X}"
+                    )
+                continue
+            landed.setdefault(callee, []).append((name, index, target, shown))
+    unpinned = {}
+    for callee, sites in landed.items():
+        for site in sites:
+            unpinned.setdefault(site[2], set()).add(callee)
+    for callee, sites in landed.items():
+        targets = sorted({site[2] for site in sites})
+        for name, index, target, shown in sites:
+            if len(targets) > 1:
+                other = ", ".join(f"0x{t:08X}" for t in targets if t != target)
+                problems[name].setdefault(index, []).append(
+                    f"call to {shown} at +0x{index * 4:X} lands 0x{target:08X}, other calls to it land {other}"
+                )
+            clash = sorted((owners.get(target, set()) | unpinned[target]) - {callee})
+            if clash:
+                problems[name].setdefault(index, []).append(
+                    f"call to {shown} at +0x{index * 4:X} lands 0x{target:08X}, the target of {', '.join(clash)}"
+                )
+    return {name: found for name, found in problems.items() if found}
+
+
+def ps2_apply_calls(placements: list, problems: dict) -> list:
+    from ps2_place import Placement
+
+    checked = []
+    for p in placements:
+        found = problems.get(p.function.name)
+        if not found:
+            checked.append(p)
+            continue
+        words = len(p.function.words)
+        score = min(99.99, 100.0 * (words - len(found)) / words)
+        note = "wrong calls: " + "; ".join(text for index in sorted(found) for text in found[index])
+        checked.append(Placement(p.function, p.address, False, score, note))
+    return checked
+
+
 def compare_ps2(args, gameware: Path, host: Host, tree: Path, extra: list) -> dict:
     from ps2_place import RetailImage, object_functions, place_unit
 
@@ -670,6 +912,8 @@ def compare_ps2(args, gameware: Path, host: Host, tree: Path, extra: list) -> di
         if bad:
             fail(f"{name}: includes poisoned header {', '.join(bad)}")
         placements = place_unit(object_functions(obj), image, pins)
+        problems = ps2_call_check(placements, ps2_calls(obj), image, pins)
+        placements = ps2_apply_calls(placements, problems)
         located = [p for p in placements if p.address is not None]
         if not located:
             results[name] = {"status": "not located", "exact": False, "functions": {p.function.name: None for p in placements}}
@@ -694,6 +938,10 @@ def compare_ps2(args, gameware: Path, host: Host, tree: Path, extra: list) -> di
             "exact": exact,
             "code": round(code, 2),
             "functions": {p.function.name: (100.0 if p.exact else None if p.address is None else round(p.score, 2)) for p in placements},
+            "calls": {
+                function: [text for index in sorted(found) for text in found[index]]
+                for function, found in sorted(problems.items())
+            },
         }
     if details:
         print("\n" + "\n".join(f"- {line}" for line in details))

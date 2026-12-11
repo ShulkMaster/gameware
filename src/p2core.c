@@ -4,9 +4,7 @@
 #include "gameware/badevice.h"
 #include "gameware/baerr.h"
 #include "gameware/version.h"
-
-void *memset(void *arg0, int arg1, unsigned int arg2);
-void *memcpy(void *arg0, const void *arg1, unsigned int arg2);
+#include "gameware/imports.h"
 
 enum {
     stkSlotsPerNode = 0x20
@@ -94,13 +92,13 @@ RWp2coreUnk02 *PipelineNodeDestroy(RWp2coreUnk02 *arg0, RWp2coreUnk01 *arg1)
     unsigned int col;
 
     if (arg1->unk00 == 0) {
-        if (arg0->unk00->unk14 != 0) {
-            arg0->unk00->unk14(arg0);
+        if (arg0->unk00->unk04.unk10 != 0) {
+            arg0->unk00->unk04.unk10(arg0);
         }
         arg0->unk00->unk3C -= 1;
         if (arg0->unk00->unk3C == 0) {
-            if (arg0->unk00->unk0C != 0) {
-                arg0->unk00->unk0C(arg0->unk00);
+            if (arg0->unk00->unk04.unk08 != 0) {
+                arg0->unk00->unk04.unk08(arg0->unk00);
             }
             fn_dropNodeDef(arg0);
         }
@@ -189,7 +187,7 @@ RWp2coreUnk01 *RxPipelineExecute(RWp2coreUnk01 *arg0, void *arg1, int arg2)
     arg0->unk10 = 0;
     head = arg0->unk08;
     def = head->unk00;
-    ran = def->unk04(head, &_rxExecCtxGlobal.unk10);
+    ran = def->unk04.unk00(head, &_rxExecCtxGlobal.unk10);
     if (ran == 0) {
         _rxExecCtxGlobal.unk08 = ran;
     }

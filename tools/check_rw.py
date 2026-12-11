@@ -31,6 +31,8 @@ NUMBER_RE = re.compile(r"(?<!\w)\d\w*")
 GUARD_RE = re.compile(r"^GAMEWARE_\w+_H$")
 SELECTORS = {"GW_RW_VERSION", "GW_PLATFORM_GCN", "GW_PLATFORM_PS2"}
 VERSION_HEADER = Path("include/gameware/version.h")
+IMPORTS_HEADER = Path("include/gameware/imports.h")
+IMPORTS_HOOK = "GW_IMPORTS_HEADER"
 SUBMODULE_RE = re.compile(r"^\s*path\s*=\s*(\S+)\s*$", re.MULTILINE)
 
 IMAGE_TOOLS = [
@@ -62,11 +64,13 @@ def selector_names(gameware: Path) -> set:
     return SELECTORS | {name for name in defined if name.startswith("GW_RW_VERSION_")}
 
 
-def check_conditional(kind: str, condition: str, allowed: set, in_header: bool) -> str:
+def check_conditional(kind: str, condition: str, allowed: set, in_header: bool, in_imports: bool = False) -> str:
     if kind in ("else", "elif"):
         return f"#{kind}: write each version or platform block on its own"
     names = [name for name in IDENT_RE.findall(NUMBER_RE.sub(" ", condition)) if name != "defined"]
     if kind == "ifndef" and len(names) == 1 and GUARD_RE.match(names[0]):
+        return ""
+    if in_imports and kind in ("ifdef", "ifndef") and names == [IMPORTS_HOOK]:
         return ""
     unknown = sorted(set(names) - allowed)
     if not names or unknown:
@@ -99,7 +103,9 @@ def check_macros(gameware: Path) -> list:
                     errors.append(f"{rel}:{number}: macro `{define.group(1)}`")
             conditional = CONDITIONAL_RE.match(line)
             if conditional:
-                error = check_conditional(*conditional.groups(), allowed, rel == VERSION_HEADER)
+                error = check_conditional(
+                    *conditional.groups(), allowed, rel == VERSION_HEADER, rel == IMPORTS_HEADER
+                )
                 if error:
                     errors.append(f"{rel}:{number}: {error}")
             if line.strip():

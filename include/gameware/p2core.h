@@ -11,10 +11,21 @@ typedef struct RWp2coreUnk00 {
     int unk30;
     int unk34;
     unsigned int unk38;
+    struct RWp2coreUnk01 *unk3C;
+    struct RWp2coreUnk01 *unk40;
+    struct RWp2coreUnk01 *unk44;
+    struct RWp2coreUnk01 *unk48;
+    struct RWp2coreUnk01 *unk4C;
+    struct RWp2coreUnk01 *unk50;
+    struct RWp2coreUnk01 *unk54;
+    struct RWp2coreUnk01 *unk58;
+    struct RWp2coreUnk01 *unk5C;
 } RWp2coreUnk00;
 
 typedef struct RWp2coreUnk04 {
-    unsigned char unk00[0xC];
+    unsigned int unk00;
+    unsigned int unk04;
+    struct RWp2depUnk00 *unk08;
 } RWp2coreUnk04;
 
 typedef struct RWp2coreUnk05 {
@@ -26,24 +37,63 @@ typedef struct RWp2coreUnk02 {
     struct RWp2coreUnk03 *unk00;
     unsigned int unk04;
     unsigned int *unk08;
-    unsigned char unk0C[0x10];
+    struct RWp2depUnk03 **unk0C;
+    unsigned int *unk10;
+    void *unk14;
+    unsigned int *unk18;
     RWp2coreUnk04 *unk1C;
     void *unk20;
     unsigned int unk24;
 } RWp2coreUnk02;
 
 typedef unsigned int (*RWCBNodeRun)(RWp2coreUnk02 *, RWp2coreUnk05 *);
+typedef int (*RWCBDefSetup)(struct RWp2coreUnk03 *);
 typedef void (*RWCBDefRelease)(struct RWp2coreUnk03 *);
+typedef int (*RWCBNodeSetup)(RWp2coreUnk02 *);
 typedef void (*RWCBNodeTeardown)(RWp2coreUnk02 *);
+typedef int (*RWCBNodeFinish)(RWp2coreUnk02 *, struct RWp2coreUnk01 *);
+
+typedef struct RWp2coreUnk06 {
+    RWCBNodeRun unk00;
+    RWCBDefSetup unk04;
+    RWCBDefRelease unk08;
+    RWCBNodeSetup unk0C;
+    RWCBNodeTeardown unk10;
+    RWCBNodeFinish unk14;
+} RWp2coreUnk06;
+
+typedef struct RWp2coreUnk10 {
+    char *unk00;
+    unsigned char unk04[4];
+    unsigned int unk08;
+} RWp2coreUnk10;
+
+typedef struct RWp2coreUnk08 {
+    RWp2coreUnk10 *unk00;
+    int unk04;
+    unsigned char unk08[4];
+} RWp2coreUnk08;
+
+typedef struct RWp2coreUnk09 {
+    char *unk00;
+    int *unk04;
+    int unk08;
+} RWp2coreUnk09;
+
+typedef struct RWp2coreUnk07 {
+    unsigned int unk00;
+    RWp2coreUnk08 *unk04;
+    int *unk08;
+    unsigned int unk0C;
+    RWp2coreUnk09 *unk10;
+} RWp2coreUnk07;
 
 typedef struct RWp2coreUnk03 {
-    unsigned char unk00[4];
-    RWCBNodeRun unk04;
-    unsigned char unk08[4];
-    RWCBDefRelease unk0C;
-    unsigned char unk10[4];
-    RWCBNodeTeardown unk14;
-    unsigned char unk18[0x20];
+    char *unk00;
+    RWp2coreUnk06 unk04;
+    unsigned char unk1C[4];
+    RWp2coreUnk07 unk20;
+    unsigned int unk34;
     int unk38;
     int unk3C;
 } RWp2coreUnk03;
@@ -52,13 +102,14 @@ typedef struct RWp2coreUnk01 {
     int unk00;
     unsigned int unk04;
     RWp2coreUnk02 *unk08;
-    unsigned char unk0C[4];
+    unsigned int unk0C;
     int unk10;
     struct RWp2altmdlUnk02 *unk14;
-    unsigned char unk18[8];
+    unsigned int unk18;
+    struct RWp2depUnk04 *unk1C;
     void *unk20;
     unsigned int unk24;
-    unsigned char unk28[4];
+    unsigned int unk28;
     unsigned int unk2C;
     int unk30;
 } RWp2coreUnk01;

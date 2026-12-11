@@ -1,6 +1,5 @@
 #include "gameware/geominst.h"
-
-float fmodf(float arg0, float arg1);
+#include "gameware/imports.h"
 
 unsigned int rwGCNPosGetSize(RWvtxdescUnk00 *arg0)
 {
