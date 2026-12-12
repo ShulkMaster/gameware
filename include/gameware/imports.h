@@ -8,6 +8,8 @@
 #ifndef GW_IMPORTS_HEADER
 #include "gameware/version.h"
 #include "gameware/baerr.h"
+#include "gameware/bamateri.h"
+#include "gameware/batextur.h"
 
 void *memset(void *arg0, int arg1, unsigned int arg2);
 void *memcpy(void *arg0, const void *arg1, unsigned int arg2);
@@ -52,6 +54,10 @@ int OSDisableInterrupts(void);
 int OSRestoreInterrupts(int arg0);
 void DCFlushRange(void *arg0, unsigned int arg1);
 void DCInvalidateRange(void *arg0, unsigned int arg1);
+
+void SetupAtomicSpecularity(void *arg0);
+void ProcessSpecularity(RWbamateriUnk00 *arg0, RWbatexturUnk00 *arg1, RWbatexturUnk00 *arg2, int arg3);
+void CleanupSpecularity(RWbamateriUnk00 *arg0, RWbatexturUnk00 *arg1, RWbatexturUnk00 *arg2);
 
 typedef float Mtx[3][4];
 
@@ -166,7 +172,11 @@ void GXSetTevColorOp(int arg0, int arg1, int arg2, int arg3, GXBool arg4, int ar
 void GXSetTevAlphaIn(int arg0, int arg1, int arg2, int arg3, int arg4);
 void GXSetTevAlphaOp(int arg0, int arg1, int arg2, int arg3, GXBool arg4, int arg5);
 void GXSetTevColor(int arg0, GXColor arg1);
+void GXSetTevKColor(int arg0, GXColor arg1);
+void GXSetTevKColorSel(int arg0, int arg1);
+void GXLoadTexMtxImm(const float arg0[][4], unsigned int arg1, int arg2);
 void GXSetTevOp(int arg0, int arg1);
+void (*DPObjectRenderSetup(int arg0, unsigned int arg1, int arg2, int arg3))(float *, unsigned char *, float);
 void GXSetNumChans(unsigned char arg0);
 void GXInitLightAttn(GXLightObj *arg0, float arg1, float arg2, float arg3, float arg4, float arg5, float arg6);
 void GXInitLightAttnA(GXLightObj *arg0, float arg1, float arg2, float arg3);
