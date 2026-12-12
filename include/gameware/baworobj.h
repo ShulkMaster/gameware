@@ -50,13 +50,8 @@ typedef struct RWbaworobjUnk06 {
     int unk04;
 } RWbaworobjUnk06;
 
-typedef struct RWbaworobjUnk07 {
-    RWbavectorUnk02 unk00;
-    RWbavectorUnk02 unk0C;
-} RWbaworobjUnk07;
-
-int _rpTieDestroy(RWbaframeUnk01 *arg0);
-int _rpLightTieDestroy(RWbaframeUnk01 *arg0);
+int _rpTieDestroy(RWbaworobjUnk04 *arg0);
+int _rpLightTieDestroy(RWbaworobjUnk04 *arg0);
 int _rpWorldObjRegisterExtensions(void);
 RWbaworldUnk00 *RpWorldAddCamera(RWbaworldUnk00 *arg0, RWbacameraUnk04 *arg1);
 RWbaworldUnk00 *RpWorldRemoveCamera(RWbaworldUnk00 *arg0, RWbacameraUnk04 *arg1);

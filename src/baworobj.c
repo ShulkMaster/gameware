@@ -36,7 +36,6 @@ static unsigned int _rpLightTieFreeListBlockSize = 0x20;
 static unsigned int _rpLightTieFreeListPreallocBlocks = 1;
 #endif
 
-static void *WorldCameraSync(void *arg0);
 static RWbaworldUnk00 *WorldSyncCamera(RWbaworldUnk00 *arg0, RWbacameraUnk04 *arg1);
 
 static void *WorldObjectOpen(void *arg0, int arg1, int arg2)
@@ -219,20 +218,20 @@ static inline void fn_unlink(RWbaframeUnk01 *arg0)
     arg0->unk00->unk04 = prev;
 }
 
-int _rpLightTieDestroy(RWbaframeUnk01 *arg0)
+int _rpLightTieDestroy(RWbaworobjUnk04 *arg0)
 {
-    fn_unlink(&((RWbaworobjUnk04 *)arg0)->unk0C);
-    fn_unlink(&((RWbaworobjUnk04 *)arg0)->unk00);
+    fn_unlink(&arg0->unk0C);
+    fn_unlink(&arg0->unk00);
     ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
         ->unk14(((RWbaworobjUnk01 *)&RwEngineInstance[worldObjModule.unk00])->unk04, arg0);
     return 1;
 }
 
-int _rpTieDestroy(RWbaframeUnk01 *arg0)
+int _rpTieDestroy(RWbaworobjUnk04 *arg0)
 {
-    if (((RWbaworobjUnk04 *)arg0)->unk08 != 0 && ((RWbaworobjUnk04 *)arg0)->unk14 != 0) {
-        fn_unlink(&((RWbaworobjUnk04 *)arg0)->unk0C);
-        fn_unlink(&((RWbaworobjUnk04 *)arg0)->unk00);
+    if (arg0->unk08 != 0 && arg0->unk14 != 0) {
+        fn_unlink(&arg0->unk0C);
+        fn_unlink(&arg0->unk00);
         ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
             ->unk14(((RWbaworobjUnk01 *)&RwEngineInstance[worldObjModule.unk00])->unk00, arg0);
     }
@@ -250,7 +249,7 @@ static void AtomicDestroyTies(RWbaclumpUnk00 *arg0)
     while (node != head) {
         tie = (RWbaworobjUnk04 *)((char *)node - 0xC);
         node = node->unk00;
-        _rpTieDestroy(&tie->unk00);
+        _rpTieDestroy(tie);
     }
 }
 
@@ -394,7 +393,7 @@ static void LightDestroyTies(RWbalightUnk03 *arg0)
         RWbaworobjUnk04 *tie = (RWbaworobjUnk04 *)((char *)link - 0xC);
 
         link = link->unk00;
-        _rpLightTieDestroy(&tie->unk00);
+        _rpLightTieDestroy(tie);
     }
 }
 
@@ -418,21 +417,22 @@ static void *WorldLightSync(void *arg0)
         world = ext->unk00;
         frame = light->unk00.unk04;
         if (world != 0 && frame != 0) {
-            RWbaworobjUnk07 box;
+            RWbavectorUnk02 inf;
+            RWbavectorUnk02 sup;
             RWbaworldUnk02 *stack[64];
             float radius;
 
             top = 0;
             radius = light->unk14;
             LightDestroyTies(light);
-            box.unk0C = RwFrameGetLTM(frame)->unk30;
-            box.unk00 = box.unk0C;
-            box.unk00.unk00 += radius;
-            box.unk00.unk04 += radius;
-            box.unk00.unk08 += radius;
-            box.unk0C.unk00 -= radius;
-            box.unk0C.unk04 -= radius;
-            box.unk0C.unk08 -= radius;
+            inf = RwFrameGetLTM(frame)->unk30;
+            sup = inf;
+            sup.unk00 += radius;
+            sup.unk04 += radius;
+            sup.unk08 += radius;
+            inf.unk00 -= radius;
+            inf.unk04 -= radius;
+            inf.unk08 -= radius;
             node = world->unk1C;
             do {
                 if (node->unk00 < 0) {
@@ -451,12 +451,12 @@ static void *WorldLightSync(void *arg0)
                     node = stack[top--];
                 } else {
                     plane = node;
-                    if (*(float *)((char *)&box.unk0C + node->unk00) < plane->unk10) {
+                    if (*(float *)((char *)&inf + node->unk00) < plane->unk10) {
                         node = plane->unk08;
-                        if (plane->unk14 < *(float *)((char *)&box.unk00 + plane->unk00)) {
+                        if (plane->unk14 < *(float *)((char *)&sup + plane->unk00)) {
                             stack[++top] = plane->unk0C;
                         }
-                    } else if (plane->unk14 < *(float *)((char *)&box.unk00 + plane->unk00)) {
+                    } else if (plane->unk14 < *(float *)((char *)&sup + plane->unk00)) {
                         node = plane->unk0C;
                     } else {
                         node = stack[top--];
@@ -526,7 +526,6 @@ static RWbaworldUnk00 *WorldSyncCamera(RWbaworldUnk00 *arg0, RWbacameraUnk04 *ar
     int outside;
     RWbasectorUnk01 *leafSector;
     int eyeFar;
-    RWbaworldUnk02 *next;
 
     top = 0;
     found = 0;
@@ -537,7 +536,7 @@ static RWbaworldUnk00 *WorldSyncCamera(RWbaworldUnk00 *arg0, RWbacameraUnk04 *ar
     planes = arg1->unk94;
     reversed = arg0->unk0C == 2;
     sector = ext->unk0C->unk1C;
-    while (1) {
+    do {
         leaf = (unsigned int)sector->unk00 >> 31;
         if (leaf != 0) {
             leafSector = (RWbasectorUnk01 *)sector;
@@ -578,18 +577,10 @@ static RWbaworldUnk00 *WorldSyncCamera(RWbaworldUnk00 *arg0, RWbacameraUnk04 *ar
                     stack[++top] = node->unk08;
                 }
             } else {
-                if (*(int *)&gapSup < 0) {
-                    next = node->unk08;
-                } else {
-                    next = node->unk0C;
-                }
-                sector = next;
+                sector = *(int *)&gapSup < 0 ? node->unk08 : node->unk0C;
             }
         }
-        if (top < 0) {
-            break;
-        }
-    }
+    } while (top >= 0);
     ext->unk00.unk08 = found;
     return arg0;
 }

@@ -537,22 +537,21 @@ int _rwDlCameraEndUpdate(void *arg0, void *arg1, int arg2)
     return 1;
 }
 
+static inline void fn_frameQueueFull(void *arg0)
+{
+    *(int *)arg0 = (_RwDlFrameNew - _RwDlFrameCurrent == -1 ||
+                    _RwDlLatency - 1 == _RwDlFrameNew - _RwDlFrameCurrent) ? 1 : 0;
+}
+
 int _rwDlRasterShowRaster(void *arg0, void *arg1, int arg2)
 {
     void *readPtr;
     void *writePtr;
     int mustWait;
     int ints;
-    int full;
 
     ints = OSDisableInterrupts();
-    full = 1;
-    if (_RwDlFrameNew - _RwDlFrameCurrent != -1) {
-        if (_RwDlLatency - 1 != _RwDlFrameNew - _RwDlFrameCurrent) {
-            full = 0;
-        }
-    }
-    mustWait = full ? 1 : 0;
+    fn_frameQueueFull(&mustWait);
     if (mustWait == 1) {
         OSSleepThread(&_RwDlWaitingDoneRender);
     }

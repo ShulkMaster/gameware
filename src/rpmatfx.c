@@ -171,7 +171,7 @@ static void *MatFXMaterialCopy(void *arg0, void *arg1, int arg2, int arg3)
     RWbamateriUnk00 *result;
     unsigned char i;
 
-    if ((RWrpmatfxUnk01 *)0 == source) {
+    if ((void *)0 == source) {
         return 0;
     }
     target = MatFXMaterialGetData(to);
@@ -245,7 +245,7 @@ static void *MatFXMaterialCopy(void *arg0, void *arg1, int arg2, int arg3)
 
 void *_rpMatFXStreamWriteTexture(void *arg0, RWbatexturUnk00 *arg1)
 {
-    int present = (RWbatexturUnk00 *)0 != arg1;
+    int present = 0 != arg1;
 
     if (RwStreamWriteInt32(arg0, &present, 4) == 0) {
         return 0;
@@ -686,6 +686,7 @@ RWbatexturUnk00 *_rpMatFXTextureMaskCreate(RWbatexturUnk00 *arg0, RWbatexturUnk0
     int outFormat;
     int wrap;
     RWbaimageUnk00 *scaled;
+    int format;
 
     maskSource = arg1->unk00;
     maskWidth = maskSource->unk0C;
@@ -721,7 +722,12 @@ RWbatexturUnk00 *_rpMatFXTextureMaskCreate(RWbatexturUnk00 *arg0, RWbatexturUnk0
     RwImageMakeMask(maskImage);
     RwImageApplyMask(baseImage, maskImage);
     RwImageFindRasterFormat(baseImage, 4, &outWidth, &outHeight, &outDepth, &outFormat);
-    if (((arg0 != 0) ? ((unsigned char)baseSource->unk23 << 8) : ((unsigned char)maskSource->unk23 << 8)) & 0x8000) {
+    if (arg0 != 0) {
+        format = (unsigned char)baseSource->unk23 << 8;
+    } else {
+        format = (unsigned char)maskSource->unk23 << 8;
+    }
+    if (format & 0x8000) {
         outFormat |= 0x9000;
     }
     raster = RwRasterCreate(outWidth, outHeight, outDepth, outFormat);

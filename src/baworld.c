@@ -132,7 +132,7 @@ void _rpWorldSectorDeinstanceAll(RWbaworldUnk02 *arg0)
         link = sector->unk38.unk00;
         end = &sector->unk38;
         while (link != end) {
-            RWbaframeUnk01 *tie = link;
+            RWbaworobjUnk04 *tie = (RWbaworobjUnk04 *)link;
 
             link = link->unk00;
             _rpTieDestroy(tie);
@@ -140,7 +140,7 @@ void _rpWorldSectorDeinstanceAll(RWbaworldUnk02 *arg0)
         link = sector->unk40.unk00;
         end = &sector->unk40;
         while (link != end) {
-            RWbaframeUnk01 *lightTie = link;
+            RWbaworobjUnk04 *lightTie = (RWbaworobjUnk04 *)link;
 
             link = link->unk00;
             _rpLightTieDestroy(lightTie);
@@ -182,18 +182,18 @@ void _rpWorldSectorDestroyRecurse(RWbaworldUnk02 *arg0)
         cur = atomicSector->unk38.unk00;
         head = &atomicSector->unk38;
         while (cur != head) {
-            RWbaframeUnk01 *next = cur;
+            RWbaworobjUnk04 *tie = (RWbaworobjUnk04 *)cur;
 
             cur = cur->unk00;
-            _rpTieDestroy(next);
+            _rpTieDestroy(tie);
         }
         cur = atomicSector->unk40.unk00;
         head = &atomicSector->unk40;
         while (cur != head) {
-            RWbaframeUnk01 *next = cur;
+            RWbaworobjUnk04 *lightTie = (RWbaworobjUnk04 *)cur;
 
             cur = cur->unk00;
-            _rpLightTieDestroy(next);
+            _rpLightTieDestroy(lightTie);
         }
         _rwPluginRegistryDeInitObject(&sectorTKList, atomicSector);
         if (atomicSector->unk08 != 0) {
