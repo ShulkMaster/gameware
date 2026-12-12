@@ -111,7 +111,9 @@ typedef struct RWbadeviceUnk05 {
 typedef struct RWbadeviceUnk06 {
     struct RWbacameraUnk04 *unk00;
     struct RWbaworldUnk00 *unk04;
-    unsigned char unk08[0x10];
+    unsigned short unk08;
+    unsigned short unk0A;
+    unsigned char unk0C[0xC];
     float unk18;
     float unk1C;
 } RWbadeviceUnk06;

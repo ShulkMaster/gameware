@@ -15,6 +15,7 @@ typedef struct RWgcpipeUnk00 {
     unsigned int unk20;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
     int unk24;
+    struct RWgcpipeUnk01 *unk28;
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
     unsigned int unk24;
@@ -27,7 +28,20 @@ typedef void *(*RWCBAllInOneReinstance)(void *, RWgcpipeUnk00 *);
 typedef void *(*RWCBAllInOneLighting)(void *, RWgcpipeUnk00 *);
 typedef void *(*RWCBAllInOneRender)(void *, RWgcpipeUnk00 *);
 
+typedef struct RWgcpipeUnk01 {
+    RWCBAllInOneInstance unk00;
+    RWCBAllInOneReinstance unk04;
+    RWCBAllInOneLighting unk08;
+    RWCBAllInOneRender unk0C;
+} RWgcpipeUnk01;
+
 extern int _RwDlPreInstanceOptimize;
+
+void *_rxGCDefaultRenderCallback(void *arg0, RWgcpipeUnk00 *arg1);
+void _rxGameCubeAllInOneSetInstanceCallBack(RWp2coreUnk02 *arg0, RWCBAllInOneInstance arg1);
+void _rxGameCubeAllInOneSetReinstanceCallBack(RWp2coreUnk02 *arg0, RWCBAllInOneReinstance arg1);
+void _rxGameCubeAllInOneSetLightingCallBack(RWp2coreUnk02 *arg0, RWCBAllInOneLighting arg1);
+void RxGameCubeAllInOneSetRenderCallBack(RWp2coreUnk02 *arg0, RWCBAllInOneRender arg1);
 
 void _rxGCResEntryWaitDone(RWbaresourUnk03 *arg0);
 
