@@ -11,14 +11,17 @@ typedef struct RWbarasterUnk00 {
     int unk0C;
     int unk10;
     int unk14;
-    unsigned char unk18[4];
+    int unk18;
     short unk1C;
     short unk1E;
     unsigned char unk20;
     unsigned char unk21;
     unsigned char unk22;
     unsigned char unk23;
-    unsigned char unk24[0x10];
+    unsigned char unk24[4];
+    int unk28;
+    int unk2C;
+    unsigned char unk30[4];
 } RWbarasterUnk00;
 
 typedef struct RWbarasterUnk01 {

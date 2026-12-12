@@ -51,6 +51,7 @@ extern unsigned char ImagePixels[];
 int OSDisableInterrupts(void);
 int OSRestoreInterrupts(int arg0);
 void DCFlushRange(void *arg0, unsigned int arg1);
+void DCInvalidateRange(void *arg0, unsigned int arg1);
 
 typedef float Mtx[3][4];
 
@@ -70,6 +71,18 @@ typedef struct GXLightObj {
 typedef struct GXFifoObj {
     unsigned char pad[0x80];
 } GXFifoObj;
+
+typedef struct GXTexObj {
+    unsigned char data[0x20];
+} GXTexObj;
+
+typedef struct GXTlutObj {
+    unsigned char data[0xC];
+} GXTlutObj;
+
+typedef struct GXTexRegion GXTexRegion;
+
+typedef int GXTexMapID;
 
 typedef enum GXSpotFn {
     GX_SP_OFF = 0,
@@ -146,6 +159,8 @@ void GXSetTexCoordGen2(GXTexCoordID arg0, GXTexGenType arg1, GXTexGenSrc arg2, u
                        unsigned int arg5);
 void GXSetNumTevStages(unsigned char arg0);
 void GXSetTevOrder(int arg0, int arg1, int arg2, int arg3);
+void GXSetTevSwapModeTable(int arg0, int arg1, int arg2, int arg3, int arg4);
+void GXSetTevSwapMode(int arg0, int arg1, int arg2);
 void GXSetTevColorIn(int arg0, int arg1, int arg2, int arg3, int arg4);
 void GXSetTevColorOp(int arg0, int arg1, int arg2, int arg3, GXBool arg4, int arg5);
 void GXSetTevAlphaIn(int arg0, int arg1, int arg2, int arg3, int arg4);
@@ -171,6 +186,23 @@ void GXSetArray(GXAttr arg0, void *arg1, unsigned char arg2);
 void GXInvalidateVtxCache(void);
 void GXLoadPosMtxImm(const Mtx arg0, unsigned int arg1);
 void GXLoadNrmMtxImm(const Mtx arg0, unsigned int arg1);
+void GXSetCurrentMtx(unsigned int arg0);
+void GXSetViewport(float arg0, float arg1, float arg2, float arg3, float arg4, float arg5);
+void GXSetViewportJitter(float arg0, float arg1, float arg2, float arg3, float arg4, float arg5, unsigned int arg6);
+void GXSetScissor(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
+void GXSetScissorBoxOffset(int arg0, int arg1);
+void GXGetProjectionv(float *arg0);
+void GXSetProjectionv(const float *arg0);
+unsigned int VIGetNextField(void);
+void GXSetPixelFmt(int arg0, int arg1);
+void GXSetZMode(GXBool arg0, int arg1, GXBool arg2);
+void GXSetColorUpdate(GXBool arg0);
+void GXSetBlendMode(int arg0, int arg1, int arg2, int arg3);
+void GXSetCullMode(int arg0);
+void GXSetZCompLoc(GXBool arg0);
+void GXSetAlphaCompare(int arg0, unsigned char arg1, int arg2, int arg3, unsigned char arg4);
+void GXSetAlphaUpdate(GXBool arg0);
+void GXSetFog(int arg0, float arg1, float arg2, float arg3, float arg4, GXColor arg5);
 void GXBegin(int arg0, int arg1, unsigned short arg2);
 void GXCallDisplayList(void *arg0, unsigned int arg1);
 void GXSetDrawDone(void);
@@ -180,6 +212,25 @@ GXFifoObj *GXGetCPUFifo(void);
 GXBreakPtCallback GXSetBreakPtCallback(GXBreakPtCallback arg0);
 void GXEnableBreakPt(void *arg0);
 void GXDisableBreakPt(void);
+
+void GXInitTexObj(GXTexObj *arg0, void *arg1, unsigned short arg2, unsigned short arg3, int arg4, int arg5, int arg6,
+                  GXBool arg7);
+void GXInitTexObjCI(GXTexObj *arg0, void *arg1, unsigned short arg2, unsigned short arg3, int arg4, int arg5, int arg6,
+                    GXBool arg7, unsigned int arg8);
+void GXInitTexObjLOD(GXTexObj *arg0, int arg1, int arg2, float arg3, float arg4, float arg5, GXBool arg6, GXBool arg7,
+                     int arg8);
+float GXGetTexObjLODBias(const GXTexObj *arg0);
+GXBool GXGetTexObjBiasClamp(const GXTexObj *arg0);
+GXBool GXGetTexObjEdgeLOD(const GXTexObj *arg0);
+int GXGetTexObjMaxAniso(const GXTexObj *arg0);
+unsigned int GXGetTexObjTlut(const GXTexObj *arg0);
+void GXInitTlutObj(GXTlutObj *arg0, void *arg1, int arg2, unsigned short arg3);
+void GXLoadTlut(GXTlutObj *arg0, unsigned int arg1);
+void GXLoadTexObj(GXTexObj *arg0, GXTexMapID arg1);
+void GXLoadTexObjPreLoaded(GXTexObj *arg0, GXTexRegion *arg1, GXTexMapID arg2);
+void GXInvalidateTexAll(void);
+
+void GXSetCopyClear(GXColor arg0, unsigned int arg1);
 
 static inline void GXSetTexCoordGen(GXTexCoordID arg0, GXTexGenType arg1, GXTexGenSrc arg2, unsigned int arg3)
 {

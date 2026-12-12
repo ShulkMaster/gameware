@@ -150,6 +150,8 @@ PS2_PINS = {
         "RwFrameRegisterPluginStream": 0x1AD5B0,
         "_rwFrameListDeinitialize": 0x1AD5E0,
         "_rwFrameListStreamRead": 0x1AD620,
+        "RwTextureStreamGetSize": 0x1ADA30,
+        "RwTextureStreamRead": 0x1ADAA0,
         "CameraUpdateZShiftScale": 0x1ADD30,
         "CameraBuildPerspClipPlanes": 0x1ADDF0,
         "CameraBuildPerspViewMatrix": 0x1AE720,
