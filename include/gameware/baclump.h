@@ -51,13 +51,7 @@ struct RWbaclumpUnk01 {
     RWbaframeUnk01 unk08;
     RWbaframeUnk01 unk10;
     RWbaframeUnk01 unk18;
-    union {
-        struct {
-            int unk20;
-            int unk24;
-        };
-        RWbaframeUnk01 unk20Link;
-    };
+    RWbaframeUnk01 unk20;
     RWCBClumpCallBack unk28;
 };
 
@@ -93,9 +87,9 @@ typedef struct RWbaclumpUnk06 {
 extern RWbatkregUnk00 atomicTKList;
 extern RWbatkregUnk00 clumpTKList;
 extern int lastSeenExtraData;
-extern int lastSeenRightsPluginId;
+extern unsigned int lastSeenRightsPluginId;
 
-void *_rpReadAtomicRights(void *arg0, int arg1);
+void *_rpReadAtomicRights(void *arg0, int arg1, void *arg2, int arg3, int arg4);
 void *_rpWriteAtomicRights(void *arg0, int arg1, void *arg2, int arg3, int arg4);
 int _rpSizeAtomicRights(void *arg0, int arg1, int arg2);
 RWbaclumpUnk00 *AtomicDefaultRenderCallBack(RWbaclumpUnk00 *arg0);

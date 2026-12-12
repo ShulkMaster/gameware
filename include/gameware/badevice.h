@@ -90,18 +90,35 @@ typedef struct RWbadeviceUnk04 {
     RWbaframeUnk01 unkBC;
 } RWbadeviceUnk04;
 
+struct RWdl2drendUnk00;
+
 typedef int (*RWCBRwDlSystem)(int, void *, void *, int);
+typedef int (*RWCBRwDlSetRenderState)(int, void *);
+typedef int (*RWCBRwDlGetRenderState)(int, void *);
+typedef int (*RWCBRwDlIm2DRenderLine)(struct RWdl2drendUnk00 *, int, int, int);
+typedef int (*RWCBRwDlIm2DRenderTriangle)(struct RWdl2drendUnk00 *, int, int, int, int);
+typedef int (*RWCBRwDlIm2DRenderPrimitive)(int, struct RWdl2drendUnk00 *, int);
+typedef int (*RWCBRwDlIm2DRenderIndexedPrimitive)(int, struct RWdl2drendUnk00 *, int, unsigned short *, int);
 
 typedef struct RWbadeviceUnk07 {
     float unk00;
     RWCBRwDlSystem unk04;
+    int unk08;
+    float unk0C;
+    RWCBRwDlSetRenderState unk10;
+    RWCBRwDlGetRenderState unk14;
+    RWCBRwDlIm2DRenderLine unk18;
+    RWCBRwDlIm2DRenderTriangle unk1C;
+    RWCBRwDlIm2DRenderPrimitive unk20;
+    RWCBRwDlIm2DRenderIndexedPrimitive unk24;
+    int unk28[4];
 } RWbadeviceUnk07;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 typedef struct RWbadeviceUnk05 {
     unsigned char unk00[0x10];
     RWbadeviceUnk07 unk10;
-    unsigned char unk18[0x11C];
+    unsigned char unk48[0xEC];
     RWbadeviceUnk00 unk134;
     unsigned char unk14C[4];
     RWbadeviceUnk01 unk150;

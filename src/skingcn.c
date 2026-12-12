@@ -215,7 +215,7 @@ void _rpSkinMatrixBlendUpdate(RWbavectorUnk03 *arg0, RWrpskinUnk00 *arg1, RWbave
 
 void _rpSkinBlendBodyP(RWrpskinUnk00 *arg0, RWbavectorUnk03 *arg1, void *arg2, void *arg3, RWvtxfmtUnk00 *arg4, int arg5)
 {
-    unsigned int *keep;
+    register unsigned int *keep;
     register unsigned int saved;
     register unsigned int fixedQuant;
     register unsigned int posQuant;
@@ -243,9 +243,7 @@ void _rpSkinBlendBodyP(RWrpskinUnk00 *arg0, RWbavectorUnk03 *arg1, void *arg2, v
     }
     asm {
         mfspr saved, GQR5
-    }
-    *keep = saved;
-    asm {
+        stw saved, 0(keep)
         mtspr GQR5, fixedQuant
         mtspr GQR6, posQuant
     }
@@ -278,7 +276,7 @@ void _rpSkinBlendBodyP(RWrpskinUnk00 *arg0, RWbavectorUnk03 *arg1, void *arg2, v
 void _rpSkinBlendBodyPN(RWrpskinUnk00 *arg0, RWbavectorUnk03 *arg1, void *arg2, void *arg3, void *arg4, void *arg5,
                         RWvtxfmtUnk00 *arg6, int arg7)
 {
-    unsigned int *keep;
+    register unsigned int *keep;
     register unsigned int saved;
     register unsigned int fixedQuant;
     register unsigned int posQuant;
@@ -317,9 +315,7 @@ void _rpSkinBlendBodyPN(RWrpskinUnk00 *arg0, RWbavectorUnk03 *arg1, void *arg2, 
     }
     asm {
         mfspr saved, GQR5
-    }
-    *keep = saved;
-    asm {
+        stw saved, 0(keep)
         mtspr GQR5, fixedQuant
         mtspr GQR6, posQuant
         mtspr GQR7, nrmQuant

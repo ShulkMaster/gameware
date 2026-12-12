@@ -221,7 +221,7 @@ static void MeshRenderUVAnim(RWbameshUnk05 *instance, RWibufferUnk00 *dl, RWgcpi
     }
     alphaTexture = RpMaterialGetAlphaPassTexture(material);
     SetFirstTextureAlphaPassWithAlphaComp(baseTexture, alphaTexture, pipe);
-    uv = matfx->unk00[0].uv.unk00;
+    uv = matfx->unk00[0].unk00.uv.unk00;
     if (uv != 0) {
         texMtx[0][0] = uv->unk00.unk00;
         texMtx[0][1] = uv->unk10.unk00;
@@ -547,7 +547,7 @@ static void MKMeshRenderDual(RWbameshUnk05 *arg0, RWibufferUnk00 *arg1, RWgcpipe
     RWrpmatfxUnk01 *matfx = *(RWrpmatfxUnk01 **)((unsigned char *)material + MatFXMaterialDataOffset);
     RWbatexturUnk00 *baseTexture = material->unk00;
     RWbatexturUnk00 *alphaTexture = RpMaterialGetAlphaPassTexture(material);
-    RWbatexturUnk00 *matfxTexture = matfx->unk00[0].dual.unk00;
+    RWbatexturUnk00 *matfxTexture = matfx->unk00[0].unk00.dual.unk00;
     RWbatexturUnk00 *dualAlphaTexture = RpMaterialGetDualAlphaPassTexture(material);
     int stage = 0;
     int texmap = 0;
@@ -603,7 +603,7 @@ static void MKMeshRenderDual(RWbameshUnk05 *arg0, RWibufferUnk00 *arg1, RWgcpipe
     GXSetTevColorOp(stage, 0, 0, 0, 1, 2);
     GXSetTevAlphaOp(stage, 0, 0, 0, 1, 2);
     stage++;
-    MKChooseBlendMode(matfx->unk00[0].dual.unk04, matfx->unk00[0].dual.unk08, &stage);
+    MKChooseBlendMode(matfx->unk00[0].unk00.dual.unk04, matfx->unk00[0].unk00.dual.unk08, &stage);
     if (specular->unk20) {
         ApplySpecularityToDualPass(material, &texgens, &stage);
     }
@@ -627,7 +627,8 @@ static void MKMeshRenderUVAnimDual(RWbameshUnk05 *mesh, RWibufferUnk00 *cmds, RW
 {
     RWbamateriUnk00 *material = mesh->unk08;
     RWrpspecularUnk01 *spec = (RWrpspecularUnk01 *)((unsigned char *)material + SpecularMaterialOffset);
-    RWrpmatfxUnk05 *dual = &(*(RWrpmatfxUnk01 **)((unsigned char *)material + MatFXMaterialDataOffset))->unk00[1].dual;
+    RWrpmatfxUnk05 *dual =
+        &(*(RWrpmatfxUnk01 **)((unsigned char *)material + MatFXMaterialDataOffset))->unk00[1].unk00.dual;
     RWrpmatfxUnk01 *matfx = *(RWrpmatfxUnk01 **)((unsigned char *)material + MatFXMaterialDataOffset);
     RWbatexturUnk00 *baseTex = material->unk00;
     RWbatexturUnk00 *alphaTex = RpMaterialGetAlphaPassTexture(material);
@@ -667,7 +668,7 @@ static void MKMeshRenderUVAnimDual(RWbameshUnk05 *mesh, RWibufferUnk00 *cmds, RW
     if ((pipe->unk08 & 8) && pipe->unk1C && (pipe->unk08 & 0x84)) {
         stage++;
     }
-    matrix = matfx->unk00[0].uv.unk00;
+    matrix = matfx->unk00[0].unk00.uv.unk00;
     if (matrix) {
         texMtx[0][0] = matrix->unk00.unk00;
         texMtx[0][1] = matrix->unk10.unk00;
@@ -694,7 +695,7 @@ static void MKMeshRenderUVAnimDual(RWbameshUnk05 *mesh, RWibufferUnk00 *cmds, RW
     } else {
         texCoordSrc = 4;
     }
-    matrix = matfx->unk00[0].uv.unk04;
+    matrix = matfx->unk00[0].unk00.uv.unk04;
     if (matrix) {
         texMtx[0][0] = matrix->unk00.unk00;
         texMtx[0][1] = matrix->unk10.unk00;

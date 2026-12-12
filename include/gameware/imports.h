@@ -55,6 +55,28 @@ int OSRestoreInterrupts(int arg0);
 void DCFlushRange(void *arg0, unsigned int arg1);
 void DCInvalidateRange(void *arg0, unsigned int arg1);
 
+typedef struct OSThreadQueue {
+    struct OSThread *head;
+    struct OSThread *tail;
+} OSThreadQueue;
+
+void OSInitThreadQueue(OSThreadQueue *arg0);
+void OSSleepThread(OSThreadQueue *arg0);
+void OSWakeupThread(OSThreadQueue *arg0);
+
+typedef void (*VIRetraceCallback)(unsigned int arg0);
+
+unsigned int VIGetTvFormat(void);
+void VISetNextFrameBuffer(void *arg0);
+void VISetBlack(int arg0);
+void VIFlush(void);
+VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback arg0);
+VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback arg0);
+
+extern struct RWdldeviceUnk00 GXNtsc480IntDf;
+extern struct RWdldeviceUnk00 GXPal528IntDf;
+extern struct RWdldeviceUnk00 GXMpal480IntDf;
+
 void SetupAtomicSpecularity(void *arg0);
 void ProcessSpecularity(RWbamateriUnk00 *arg0, RWbatexturUnk00 *arg1, RWbatexturUnk00 *arg2, int arg3);
 void CleanupSpecularity(RWbamateriUnk00 *arg0, RWbatexturUnk00 *arg1, RWbatexturUnk00 *arg2);
@@ -239,8 +261,24 @@ void GXLoadTlut(GXTlutObj *arg0, unsigned int arg1);
 void GXLoadTexObj(GXTexObj *arg0, GXTexMapID arg1);
 void GXLoadTexObjPreLoaded(GXTexObj *arg0, GXTexRegion *arg1, GXTexMapID arg2);
 void GXInvalidateTexAll(void);
+void GXInvalidateTexRegion(GXTexRegion *arg0);
 
+struct OSThread *GXSetCurrentGXThread(void);
+void GXFlush(void);
+GXFifoObj *GXInit(void *arg0, unsigned int arg1);
+void GXInitFifoBase(GXFifoObj *arg0, void *arg1, unsigned int arg2);
+void GXSetCPUFifo(GXFifoObj *arg0);
+void GXSetGPFifo(GXFifoObj *arg0);
+void GXSetDispCopyGamma(int arg0);
 void GXSetCopyClear(GXColor arg0, unsigned int arg1);
+void GXCopyDisp(void *arg0, GXBool arg1);
+void GXSetCopyClamp(int arg0);
+void GXSetDispCopySrc(unsigned short arg0, unsigned short arg1, unsigned short arg2, unsigned short arg3);
+void GXSetCopyFilter(GXBool arg0, const unsigned char arg1[12][2], GXBool arg2, const unsigned char arg3[7]);
+void GXSetTexCopySrc(unsigned short arg0, unsigned short arg1, unsigned short arg2, unsigned short arg3);
+void GXSetTexCopyDst(unsigned short arg0, unsigned short arg1, int arg2, GXBool arg3);
+void GXCopyTex(void *arg0, GXBool arg1);
+void GXPixModeSync(void);
 
 static inline void GXSetTexCoordGen(GXTexCoordID arg0, GXTexGenType arg1, GXTexGenSrc arg2, unsigned int arg3)
 {
