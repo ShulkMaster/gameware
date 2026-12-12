@@ -14,7 +14,7 @@ RWbatkregUnk00 clumpTKList = {sizeof(RWbaclumpUnk01), sizeof(RWbaclumpUnk01)};
 static RWbamemoryUnk00 _rpAtomicFreeList;
 static RWbamemoryUnk00 _rpClumpFreeList;
 static RWbaclumpUnk04 clumpModule;
-int lastSeenRightsPluginId;
+unsigned int lastSeenRightsPluginId;
 int lastSeenExtraData;
 static int _rpClumpLightExtOffset;
 static int _rpClumpCameraExtOffset;
@@ -45,9 +45,9 @@ static void ClumpTidyDestroyAtomic(void *arg0, void *arg1)
     RpAtomicDestroy(arg0);
 }
 
-void *_rpReadAtomicRights(void *arg0, int arg1)
+void *_rpReadAtomicRights(void *arg0, int arg1, void *arg2, int arg3, int arg4)
 {
-    if (RwStreamReadInt32(arg0, &lastSeenRightsPluginId, 4) == 0) {
+    if (RwStreamReadInt32(arg0, (int *)&lastSeenRightsPluginId, 4) == 0) {
         return 0;
     }
     if (arg1 == 8 && RwStreamReadInt32(arg0, &lastSeenExtraData, 4) == 0) {
@@ -507,7 +507,7 @@ RWbaclumpUnk01 *RpClumpCreate(void)
     (void)(made->unk08.unk00 = &made->unk08, made->unk08.unk04 = &made->unk08);
     (void)(made->unk10.unk00 = &made->unk10, made->unk10.unk04 = &made->unk10);
     (void)(made->unk18.unk00 = &made->unk18, made->unk18.unk04 = &made->unk18);
-    (void)(made->unk24 = 0, made->unk20 = 0);
+    (void)(made->unk20.unk04 = 0, made->unk20.unk00 = 0);
     RpClumpSetCallBack(made, 0);
     _rwPluginRegistryInitObject(&clumpTKList, made);
     return made;

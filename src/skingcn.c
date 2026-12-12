@@ -90,7 +90,7 @@ int _rpSkinVertexBuffersUpdate(RWrpskinUnk00 *arg0, RWbaclumpUnk00 *arg1, RWvbuf
     arg3->unk00->unk14 = _rpSkinMainResEntryCB;
     if (((RWbaclumpUnk00 *)arg3->unk00->unk0C)->unk00[0] == 1) {
         ext = (RWrpskinUnk01 *)((unsigned char *)arg3->unk00->unk0C + _rpSkinGlobals.unk04);
-        if ((RWbaresourUnk03 **)0 == ext->unk04) {
+        if ((void *)0 == ext->unk04) {
             ext->unk04 = (RWbaresourUnk03 **)arg2->unk0C[0].unk00;
             arg2->unk0C[0].unk00 = 0;
             if ((model->unk08 & 0x10) != 0) {
@@ -98,7 +98,7 @@ int _rpSkinVertexBuffersUpdate(RWrpskinUnk00 *arg0, RWbaclumpUnk00 *arg1, RWvbuf
                 arg2->unk0C[1].unk00 = 0;
             }
         }
-    } else if ((RWbaresourUnk03 **)0 == arg0->unk1C) {
+    } else if ((void *)0 == arg0->unk1C) {
         arg0->unk1C = (RWbaresourUnk03 **)arg2->unk0C[0].unk00;
         arg2->unk0C[0].unk00 = 0;
         if ((model->unk08 & 0x10) != 0) {
@@ -215,7 +215,7 @@ void _rpSkinMatrixBlendUpdate(RWbavectorUnk03 *arg0, RWrpskinUnk00 *arg1, RWbave
 
 void _rpSkinBlendBodyP(RWrpskinUnk00 *arg0, RWbavectorUnk03 *arg1, void *arg2, void *arg3, RWvtxfmtUnk00 *arg4, int arg5)
 {
-    unsigned int *keep;
+    register unsigned int *keep;
     register unsigned int saved;
     register unsigned int fixedQuant;
     register unsigned int posQuant;
@@ -243,9 +243,7 @@ void _rpSkinBlendBodyP(RWrpskinUnk00 *arg0, RWbavectorUnk03 *arg1, void *arg2, v
     }
     asm {
         mfspr saved, GQR5
-    }
-    *keep = saved;
-    asm {
+        stw saved, 0(keep)
         mtspr GQR5, fixedQuant
         mtspr GQR6, posQuant
     }
@@ -278,7 +276,7 @@ void _rpSkinBlendBodyP(RWrpskinUnk00 *arg0, RWbavectorUnk03 *arg1, void *arg2, v
 void _rpSkinBlendBodyPN(RWrpskinUnk00 *arg0, RWbavectorUnk03 *arg1, void *arg2, void *arg3, void *arg4, void *arg5,
                         RWvtxfmtUnk00 *arg6, int arg7)
 {
-    unsigned int *keep;
+    register unsigned int *keep;
     register unsigned int saved;
     register unsigned int fixedQuant;
     register unsigned int posQuant;
@@ -317,9 +315,7 @@ void _rpSkinBlendBodyPN(RWrpskinUnk00 *arg0, RWbavectorUnk03 *arg1, void *arg2, 
     }
     asm {
         mfspr saved, GQR5
-    }
-    *keep = saved;
-    asm {
+        stw saved, 0(keep)
         mtspr GQR5, fixedQuant
         mtspr GQR6, posQuant
         mtspr GQR7, nrmQuant
@@ -417,7 +413,7 @@ void *_rpSkinAtomicReinstanceCallBack(void *arg0, RWgcpipeUnk00 *arg1)
             posSlot = &rig->unk1C;
             nrmSlot = &rig->unk20;
         }
-        if ((RWbaresourUnk03 **)0 == *posSlot) {
+        if ((void *)0 == *posSlot) {
             if ((model->unk08 & 0x01000000) == 0) {
                 _rxGCAtomicDefaultReinstanceCallback(arg0, arg1);
             }
@@ -546,7 +542,7 @@ void *_rpSkinRenderCallback(void *arg0, RWgcpipeUnk00 *arg1)
         GXSetVtxDesc(GX_VA_PNMTXIDX, GX_DIRECT);
     }
     layout = ((RWvtxfmtUnk01 *)((unsigned char *)((RWbaclumpUnk00 *)arg0)->unk18 + _rpDlGeomVtxFmtOffset))->unk00;
-    if ((RWvtxfmtUnk00 *)0 == layout) {
+    if ((void *)0 == layout) {
         layout = _rpGameCubeVtxFmtGetDefault();
     }
     tint = _rwDlObjectRenderSetup(arg1->unk08, arg1->unk20, arg1->unk1C, block->unk04 & 1);
