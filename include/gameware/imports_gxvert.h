@@ -38,4 +38,10 @@ static inline void GXTexCoord2f32(const float arg0, const float arg1)
     GXWGFifo.f32 = arg1;
 }
 
+static inline void GXPosition2s16(const short arg0, const short arg1)
+{
+    GXWGFifo.s16 = arg0;
+    GXWGFifo.s16 = arg1;
+}
+
 #endif
