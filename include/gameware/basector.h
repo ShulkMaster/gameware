@@ -7,6 +7,7 @@
 #include "gameware/batkreg.h"
 #include "gameware/p2core.h"
 #include "gameware/baframe.h"
+#include "gameware/baimage.h"
 #include "gameware/geominst.h"
 #include "gameware/bageomet.h"
 
@@ -26,7 +27,7 @@ typedef struct RWbasectorUnk01 {
     RWgeominstUnk00 *unk08;
     RWbasectorUnk02 *unk0C;
     RWgeominstUnk01 *unk10[8];
-    RWgeominstUnk02 *unk30;
+    RWbaimageUnk01 *unk30;
     RWbaresourUnk03 *unk34;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
     RWbaframeUnk01 unk38;

@@ -23,13 +23,9 @@ typedef struct RWbatexturUnk00 {
     RWbamemoryUnk01 unk08;
     char unk10[0x20];
     char unk30[0x20];
-#if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
     unsigned int unk50;
     int unk54;
-#endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    int unk50;
-    int unk54;
     int unk58;
     int unk5C;
 #endif

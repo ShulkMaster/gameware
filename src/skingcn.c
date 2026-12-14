@@ -220,7 +220,7 @@ void _rpSkinBlendBodyP(RWrpskinUnk00 *arg0, RWbavectorUnk03 *arg1, void *arg2, v
     register unsigned int fixedQuant;
     register unsigned int posQuant;
     unsigned int home;
-    RWskingcnUnk02 job;
+    RWskingcnUnk01 job;
     int at;
     unsigned int bytes;
     unsigned int bone;
@@ -282,7 +282,7 @@ void _rpSkinBlendBodyPN(RWrpskinUnk00 *arg0, RWbavectorUnk03 *arg1, void *arg2, 
     register unsigned int posQuant;
     register unsigned int nrmQuant;
     unsigned int home;
-    RWskingcnUnk02 job;
+    RWskingcnUnk01 job;
     int at;
     unsigned int bytes;
     unsigned int bone;
@@ -558,8 +558,8 @@ void *_rpSkinRenderCallback(void *arg0, RWgcpipeUnk00 *arg1)
         while (left-- != 0) {
             mat = piece->unk08;
             spec = (RWrpspecularUnk01 *)((unsigned char *)mat + SpecularMaterialOffset);
-            if (((RWskingcnUnk01 *)&spec->unk2C)->unk00 == 0) {
-                if (((RWskingcnUnk01 *)&spec->unk2C)->unk04 != 0) {
+            if (((RWrpspecularUnk02 *)&spec->unk2C)->unk00 == 0) {
+                if (((RWrpspecularUnk02 *)&spec->unk2C)->unk04 != 0) {
                     pieces[deferred] = piece;
                     counts[deferred] = arg1->unk04->unk04 - (left + 1);
                     lists[deferred++] = cmds;
@@ -593,7 +593,7 @@ void *_rpSkinRenderCallback(void *arg0, RWgcpipeUnk00 *arg1)
             spec2 = (RWrpspecularUnk01 *)((unsigned char *)mat2 + SpecularMaterialOffset);
             piece = pieces[queued];
             cmds = lists[queued];
-            if (((RWskingcnUnk01 *)&spec2->unk2C)->unk00 == 0) {
+            if (((RWrpspecularUnk02 *)&spec2->unk2C)->unk00 == 0) {
                 tex2 = mat2->unk00;
                 mask = RpMaterialGetAlphaPassTexture(mat2);
                 if (tex2 != 0 && tex2->unk00 != 0) {
@@ -653,10 +653,10 @@ static RWrpskinUnk00 *_rpSkinCreate(RWrpskinUnk00 *arg0, unsigned int arg1)
     for (point = 0; point < arg1; point++) {
         for (lead = 0; lead < 3; lead++) {
             for (gap = 1; gap < 4 - lead; gap++) {
-                if ((((float *)&arg0->unk18[point]) + lead)[gap] > ((float *)&arg0->unk18[point])[lead]) {
-                    swap = ((float *)&arg0->unk18[point])[lead];
-                    ((float *)&arg0->unk18[point])[lead] = (((float *)&arg0->unk18[point]) + lead)[gap];
-                    (((float *)&arg0->unk18[point]) + lead)[gap] = swap;
+                if ((arg0->unk18[point].unk00 + lead)[gap] > arg0->unk18[point].unk00[lead]) {
+                    swap = arg0->unk18[point].unk00[lead];
+                    arg0->unk18[point].unk00[lead] = (arg0->unk18[point].unk00 + lead)[gap];
+                    (arg0->unk18[point].unk00 + lead)[gap] = swap;
                     low = (arg0->unk14[point] >> (lead * 8)) & 0xFF;
                     high = (arg0->unk14[point] >> ((lead + gap) * 8)) & 0xFF;
                     arg0->unk14[point] &= ~(0xFF << (lead * 8));
@@ -674,7 +674,7 @@ static RWrpskinUnk00 *_rpSkinCreate(RWrpskinUnk00 *arg0, unsigned int arg1)
         for (vertex = 0; vertex < arg1; vertex++) {
             sum = 0;
             for (lane = 0; lane < arg0->unk10; lane++) {
-                *out = (unsigned char)(int)(128.0f * ((float *)&arg0->unk18[vertex])[lane]);
+                *out = (int)(128.0f * arg0->unk18[vertex].unk00[lane]);
                 sum += *out;
                 out++;
             }

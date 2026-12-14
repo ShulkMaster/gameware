@@ -18,6 +18,18 @@ typedef struct RWbamemoryUnk00 {
     RWbamemoryUnk01 unk1C;
 } RWbamemoryUnk00;
 
+#ifdef GW_PLATFORM_GCN
+enum {
+    stkFreeListAlign = 4
+};
+#endif
+
+#ifdef GW_PLATFORM_PS2
+enum {
+    stkFreeListAlign = 16
+};
+#endif
+
 typedef void (*RWCBFree)(void *);
 typedef void *(*RWCBCalloc)(unsigned int, unsigned int);
 typedef RWbamemoryUnk00 *(*RWCBFreeListFree)(RWbamemoryUnk00 *, void *);
