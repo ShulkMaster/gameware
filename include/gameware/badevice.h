@@ -14,20 +14,6 @@ extern char *RwEngineInstance;
 extern char RwEngineInstance[];
 #endif
 
-#if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-enum {
-    stkEngineMemory = 0x134,
-    stkEnginePhase = 0x150
-};
-#endif
-
-#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-enum {
-    stkEngineMemory = 0x130,
-    stkEnginePhase = 0x14C
-};
-#endif
-
 typedef struct RWbadeviceUnk00 {
     RWbamemoryUnk02 unk00;
     RWCBFreeListAlloc unk10;
@@ -38,10 +24,6 @@ typedef struct RWbadeviceUnk01 {
     int unk00;
     unsigned int unk04;
 } RWbadeviceUnk01;
-
-enum {
-    stkDeviceTable = 0x48
-};
 
 typedef int (*RWCBDeviceTableEntry)(void *, void *, int);
 
@@ -77,18 +59,9 @@ typedef struct RWbadeviceUnk02 {
     RWCBDeviceTableEntry unk70;
 } RWbadeviceUnk02;
 
-enum {
-    stkEngineLightPass = 0xA
-};
-
 typedef struct RWbadeviceUnk03 {
     unsigned short unk00;
 } RWbadeviceUnk03;
-
-typedef struct RWbadeviceUnk04 {
-    unsigned char unk00[0xBC];
-    RWbaframeUnk01 unkBC;
-} RWbadeviceUnk04;
 
 struct RWdl2drendUnk00;
 
@@ -103,7 +76,7 @@ typedef int (*RWCBRwDlIm2DRenderIndexedPrimitive)(int, struct RWdl2drendUnk00 *,
 typedef struct RWbadeviceUnk07 {
     float unk00;
     RWCBRwDlSystem unk04;
-    int unk08;
+    float unk08;
     float unk0C;
     RWCBRwDlSetRenderState unk10;
     RWCBRwDlGetRenderState unk14;
@@ -114,26 +87,37 @@ typedef struct RWbadeviceUnk07 {
     int unk28[4];
 } RWbadeviceUnk07;
 
-#if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-typedef struct RWbadeviceUnk05 {
-    unsigned char unk00[0x10];
-    RWbadeviceUnk07 unk10;
-    unsigned char unk48[0xEC];
-    RWbadeviceUnk00 unk134;
-    unsigned char unk14C[4];
-    RWbadeviceUnk01 unk150;
-} RWbadeviceUnk05;
-#endif
+typedef void (*RWCBEngineFunc)(void);
 
-typedef struct RWbadeviceUnk06 {
+typedef struct RWbadeviceUnk05 {
     struct RWbacameraUnk04 *unk00;
     struct RWbaworldUnk00 *unk04;
     unsigned short unk08;
     unsigned short unk0A;
-    unsigned char unk0C[0xC];
-    float unk18;
-    float unk1C;
-} RWbadeviceUnk06;
+    unsigned char unk0C[4];
+    RWbadeviceUnk07 unk10;
+    RWbadeviceUnk02 unk48;
+    RWbaframeUnk01 unkBC;
+    RWCBEngineFunc unkC4[11];
+#if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
+    RWCBEngineFunc unkF0[17];
+#endif
+#if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
+    RWCBEngineFunc unkF0[16];
+#endif
+    RWbadeviceUnk00 unk134;
+    unsigned char unk14C[4];
+    RWbadeviceUnk01 unk150;
+} RWbadeviceUnk05;
+
+enum {
+    stkEngineLightPass = GW_OFFSETOF(RWbadeviceUnk05, unk0A),
+    stkDeviceTable = GW_OFFSETOF(RWbadeviceUnk05, unk48),
+    stkFileTable = GW_OFFSETOF(RWbadeviceUnk05, unkC4),
+    stkStringTable = GW_OFFSETOF(RWbadeviceUnk05, unkF0),
+    stkEngineMemory = GW_OFFSETOF(RWbadeviceUnk05, unk134),
+    stkEnginePhase = GW_OFFSETOF(RWbadeviceUnk05, unk150)
+};
 
 int RwEngineInit(RWbamemoryUnk02 *arg0, unsigned int arg1, unsigned int arg2);
 int RwEngineOpen(void *arg0);

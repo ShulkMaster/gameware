@@ -1,6 +1,7 @@
 #ifndef GAMEWARE_BAGEOMET_H
 #define GAMEWARE_BAGEOMET_H
 
+#include "gameware/baimage.h"
 #include "gameware/bamateri.h"
 #include "gameware/bamatlst.h"
 #include "gameware/bamesh.h"
@@ -46,7 +47,7 @@ typedef struct RWbageometUnk00 {
     int unk1C;
     RWbamatlstUnk00 unk20;
     RWbageometUnk03 *unk2C;
-    unsigned int *unk30;
+    RWbaimageUnk01 *unk30;
     float *unk34[8];
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
     RWbameshUnk01 *unk54;
@@ -54,7 +55,7 @@ typedef struct RWbageometUnk00 {
     RWbageometUnk01 *unk5C;
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    RWbamateriUnk02 unk54;
+    RWbamateriUnk01 unk54;
     RWbameshUnk01 *unk60;
     RWbaresourUnk03 *unk64;
     RWbageometUnk01 *unk68;

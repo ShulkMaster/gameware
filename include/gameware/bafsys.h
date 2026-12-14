@@ -11,7 +11,7 @@ typedef size_t (*RWCBFwrite)(const void *, size_t, size_t, FILE *);
 typedef char *(*RWCBFgets)(char *, int, FILE *);
 typedef int (*RWCBFputs)(const char *, FILE *);
 typedef int (*RWCBFeof)(FILE *);
-typedef int (*RWCBFseek)(FILE *, u32, int);
+typedef int (*RWCBFseek)(FILE *, long, int);
 typedef int (*RWCBFflush)(FILE *);
 typedef long (*RWCBFtell)(FILE *);
 
@@ -28,10 +28,6 @@ typedef struct RWbafsysUnk00 {
     RWCBFflush unk24;
     RWCBFtell unk28;
 } RWbafsysUnk00;
-
-enum {
-    stkFileTable = 0xC4
-};
 
 RWbafsysUnk00 *RwOsGetFileInterface(void);
 int _rwFileSystemOpen(void);
