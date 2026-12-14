@@ -27,7 +27,7 @@ int _rwFileSystemOpen(void)
     ((RWbafsysUnk00 *)&RwEngineInstance[stkFileTable])->unk14 = fgets;
     ((RWbafsysUnk00 *)&RwEngineInstance[stkFileTable])->unk18 = fputs;
     ((RWbafsysUnk00 *)&RwEngineInstance[stkFileTable])->unk1C = feof;
-    ((RWbafsysUnk00 *)&RwEngineInstance[stkFileTable])->unk20 = fseek;
+    ((RWbafsysUnk00 *)&RwEngineInstance[stkFileTable])->unk20 = (RWCBFseek)fseek;
     ((RWbafsysUnk00 *)&RwEngineInstance[stkFileTable])->unk24 = fflush;
     ((RWbafsysUnk00 *)&RwEngineInstance[stkFileTable])->unk28 = ftell;
     return 1;
