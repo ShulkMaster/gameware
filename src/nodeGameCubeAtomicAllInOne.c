@@ -217,7 +217,7 @@ void *_rxGCAtomicDefaultReinstanceCallback(void *arg0, RWgcpipeUnk00 *arg1)
     }
     if (model->unk18 != 1 && (subject->unk4C & 1) != 0) {
         fn_waitBlockDone(block);
-        _rxGCInstanceMorphUpdate(model, (RWgcmorphUnk00 *)block, (RWgcmorphUnk01 *)&subject->unk4C);
+        _rxGCInstanceMorphUpdate(model, block, (RWbaclumpUnk06 *)&subject->unk4C);
         subject->unk4C &= ~1;
     }
     return arg0;
