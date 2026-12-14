@@ -397,7 +397,7 @@ RWbaresourUnk03 *_rwDlGeometrySkinInstanceOptimized(RWbageometUnk00 *arg0, void 
     }
     arrayBytes = _rwGCNVertexBufferGetSize(attrs, feeds.unk00);
     total += arrayBytes;
-    block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total + 0x18, 0x30116);
+    block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total + sizeof(RWbaresourUnk03), 0x30116);
     block->unk00.unk00 = 0;
     block->unk00.unk04 = 0;
     block->unk0C = arg1;
@@ -416,7 +416,7 @@ RWbaresourUnk03 *_rwDlGeometrySkinInstanceOptimized(RWbageometUnk00 *arg0, void 
         if (layout == 0) {
             arrays->unk04 &= ~1;
             for (point = 0; point < arg0->unk14; point++) {
-                if (((RWgeominstUnk02 *)arg0->unk30)[point].unk03 < 0xFF) {
+                if (arg0->unk30[point].unk03 < 0xFF) {
                     arrays->unk04 |= 1;
                     break;
                 }
@@ -704,7 +704,7 @@ RWbaresourUnk03 *_rwDlGeometrySkinInstanceFast(RWbageometUnk00 *arg0, void *arg1
     arrayBytes = _rwGCNVertexBufferGetSize(attrs, feeds.unk00);
     total += arrayBytes;
     if ((arg0->unk08 & 0x02000000) != 0) {
-        block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total + 0x18, 0x30116);
+        block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total + sizeof(RWbaresourUnk03), 0x30116);
         block->unk00.unk00 = 0;
         block->unk00.unk04 = 0;
         block->unk0C = arg1;
@@ -726,7 +726,7 @@ RWbaresourUnk03 *_rwDlGeometrySkinInstanceFast(RWbageometUnk00 *arg0, void *arg1
         if (layout == 0) {
             arrays->unk04 &= ~1;
             for (point = 0; point < arg0->unk14; point++) {
-                if (((RWgeominstUnk02 *)arg0->unk30)[point].unk03 < 0xFF) {
+                if (arg0->unk30[point].unk03 < 0xFF) {
                     arrays->unk04 |= 1;
                     break;
                 }

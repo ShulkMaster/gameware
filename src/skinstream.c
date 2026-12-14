@@ -29,9 +29,7 @@ int _rpSkinGeometryNativeSize(RWbageometUnk00 *arg0)
 {
     int total;
     RWrpskinUnk00 *skin;
-#ifdef GW_PLATFORM_GCN
     RWskinstreamUnk00 *header;
-#endif
 
     total = 0;
     skin = *(RWrpskinUnk00 **)((unsigned char *)arg0 + _rpSkinGlobals.unk08);

@@ -2,6 +2,7 @@
 #include "gameware/baclump.h"
 #include "gameware/badevice.h"
 #include "gameware/baresour.h"
+#include "gameware/baworobj.h"
 #include "gameware/bageomet.h"
 #include "gameware/dltoken.h"
 #include "gameware/gclights.h"
@@ -46,7 +47,7 @@ void *_rxGCAtomicDefaultLightingCallback(void *arg0, RWgcpipeUnk00 *arg1)
     RWbavectorUnk02 *origin;
     RWbaframeUnk01 *tieLink;
     RWbaframeUnk01 *link;
-    RWnodeGameCubeAtomicAllInOneUnk00 *tie;
+    RWbaworobjUnk04 *tie;
     RWnodeGameCubeWorldSectorAllInOneUnk00 *entry;
     int modelFlags;
     RWbaframeUnk01 *tieStop;
@@ -66,25 +67,25 @@ void *_rxGCAtomicDefaultLightingCallback(void *arg0, RWgcpipeUnk00 *arg1)
     arg1->unk1C = 0;
     arg1->unk24 = 0;
     if ((modelFlags & 0x20) != 0) {
-        if ((void *)0 != ((RWbadeviceUnk06 *)RwEngineInstance)->unk04) {
+        if ((void *)0 != ((RWbadeviceUnk05 *)RwEngineInstance)->unk04) {
             _rwGCLightsGlobalEnable(1, arg1);
-            ((RWbadeviceUnk06 *)RwEngineInstance)->unk0A += 1;
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk0A += 1;
             for (tieLink = subject->unk64.unk00, tieStop = &subject->unk64; tieLink != tieStop;
                  tieLink = tieLink->unk00) {
-                tie = (RWnodeGameCubeAtomicAllInOneUnk00 *)((char *)tieLink - 0xC);
+                tie = (RWbaworobjUnk04 *)((char *)tieLink - GW_OFFSETOF(RWbaworobjUnk04, unk0C));
                 for (link = tie->unk14->unk40.unk00, stop = &tie->unk14->unk40; link != stop; link = link->unk00) {
                     entry = (RWnodeGameCubeWorldSectorAllInOneUnk00 *)link;
                     source = entry->unk08;
                     if (source == 0) {
                         continue;
                     }
-                    if (source->unk3C == ((RWbadeviceUnk06 *)RwEngineInstance)->unk0A) {
+                    if (source->unk3C == ((RWbadeviceUnk05 *)RwEngineInstance)->unk0A) {
                         continue;
                     }
                     if ((source->unk00.unk00[2] & 1) == 0) {
                         continue;
                     }
-                    source->unk3C = ((RWbadeviceUnk06 *)RwEngineInstance)->unk0A;
+                    source->unk3C = ((RWbadeviceUnk05 *)RwEngineInstance)->unk0A;
                     ltm = RwFrameGetLTM(source->unk00.unk04);
                     origin = &ltm->unk30;
                     bounds = RpAtomicGetWorldBoundingSphere(subject);
@@ -155,7 +156,7 @@ static void _rxGCDefaultReinstance(RWbageometUnk00 *arg0, RWvbufferUnk01 *arg1, 
                 arg1->unk04 &= ~1;
                 point = 0;
                 while (point < verts) {
-                    if (((RWgeominstUnk02 *)arg0->unk30)[point].unk03 < 0xFF) {
+                    if (arg0->unk30[point].unk03 < 0xFF) {
                         arg1->unk04 |= 1;
                         break;
                     }
@@ -168,7 +169,7 @@ static void _rxGCDefaultReinstance(RWbageometUnk00 *arg0, RWvbufferUnk01 *arg1, 
                     arg1->unk04 &= ~1;
                 }
             }
-            bytes = _rwGCNVtxFmtInstClr(arg1->unk0C[slot].unk00, (RWgeominstUnk02 *)arg0->unk30, layout->unk0A,
+            bytes = _rwGCNVtxFmtInstClr(arg1->unk0C[slot].unk00, arg0->unk30, layout->unk0A,
                                         arg0->unk14, arg1->unk0C[slot].unk05);
             DCFlushRange(arg1->unk0C[slot].unk00, bytes);
         }

@@ -46,7 +46,7 @@ void _rw2DRenderPrimitiveInit(void)
     } else {
         GXSetViewport(0.0f, 0.0f, _RwDlRenderMode->unk04, _RwDlRenderMode->unk08, 0.0f, 1.0f);
     }
-    active = ((RWbadeviceUnk06 *)RwEngineInstance)->unk00;
+    active = ((RWbadeviceUnk05 *)RwEngineInstance)->unk00;
     frameBuffer = active->unk60;
     projVector[1] = 2.0f / _RwDlRenderMode->unk04;
     projVector[3] = -2.0f / _RwDlRenderMode->unk08;
@@ -60,7 +60,7 @@ void _rw2DRenderPrimitiveInit(void)
 
 static void _rw2DRenderPrimativeTerm(void)
 {
-    RWbacameraUnk04 *active = ((RWbadeviceUnk06 *)RwEngineInstance)->unk00;
+    RWbacameraUnk04 *active = ((RWbadeviceUnk05 *)RwEngineInstance)->unk00;
     RWbarasterUnk00 *frame = active->unk60;
 
     if (frame != frame->unk00) {

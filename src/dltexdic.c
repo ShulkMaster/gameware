@@ -31,8 +31,8 @@ int _rwDlNativeTextureWrite(void *stream, void *texture, int arg2)
     RWdltexdicUnk00 textureHeader;
     RWdltexdicUnk01 rasterHeader;
     RWbarasterUnk00 *raster;
-    RWdltexdicUnk02 *rasterExt;
-    RWdltexdicUnk03 *textureExt;
+    RWdlrasterUnk00 *rasterExt;
+    RWdltexdicUnk02 *textureExt;
 
     _rwDlNativeTextureGetSize(&size, texture, 0);
     size -= 12;
@@ -43,7 +43,7 @@ int _rwDlNativeTextureWrite(void *stream, void *texture, int arg2)
     textureHeader.unk04 = (((((RWbatexturUnk00 *)texture)->unk50 & 0xF000) >> 12) << 12 & 0xF000) |
                           (((unsigned char)((RWbatexturUnk00 *)texture)->unk50 & 0xFF) |
                            (((((RWbatexturUnk00 *)texture)->unk50 & 0xF00) >> 8) << 8 & 0xF00));
-    textureExt = (RWdltexdicUnk03 *)((char *)texture + _RwGameCubeTextureExtOffset);
+    textureExt = (RWdltexdicUnk02 *)((char *)texture + _RwGameCubeTextureExtOffset);
     if (textureExt->unk20 & 0x1000000) {
         textureHeader.unk08 = 0;
         textureHeader.unk0C = 1;
@@ -62,7 +62,7 @@ int _rwDlNativeTextureWrite(void *stream, void *texture, int arg2)
     }
     size -= 0x58;
     raster = ((RWbatexturUnk00 *)texture)->unk00;
-    rasterExt = (RWdltexdicUnk02 *)((char *)raster->unk00 + _RwGameCubeRasterExtOffset);
+    rasterExt = (RWdlrasterUnk00 *)((char *)raster->unk00 + _RwGameCubeRasterExtOffset);
     rasterHeader.unk00 = ((unsigned char)raster->unk23 << 8) | raster->unk20;
     rasterHeader.unk04 = raster->unk0C;
     rasterHeader.unk06 = raster->unk10;
@@ -101,7 +101,7 @@ int _rwDlNativeTextureRead(void *stream, void *textureOut, int arg2)
     RWdltexdicUnk01 rasterInfo;
     RWdltexdicUnk00 textureInfo;
     RWbarasterUnk00 *raster;
-    RWdltexdicUnk02 *ext;
+    RWdlrasterUnk00 *ext;
     unsigned int dataSize;
     RWbatexturUnk00 *texture;
     unsigned int lockedFlag;
@@ -126,7 +126,7 @@ int _rwDlNativeTextureRead(void *stream, void *textureOut, int arg2)
     if (raster == 0) {
         return 0;
     }
-    ext = (RWdltexdicUnk02 *)((char *)raster + _RwGameCubeRasterExtOffset);
+    ext = (RWdlrasterUnk00 *)((char *)raster + _RwGameCubeRasterExtOffset);
     ext->unk0C = rasterInfo.unk0A;
     ext->unk10 = rasterInfo.unk0B;
     ext->unk14 = rasterInfo.unk0C != 0 ? 1 : 0;
@@ -158,7 +158,7 @@ int _rwDlNativeTextureRead(void *stream, void *textureOut, int arg2)
         RwRasterDestroy(raster);
         return 0;
     }
-    (void)(texture->unk50 = (texture->unk50 & ~0xFF) | (unsigned char)((unsigned char)textureInfo.unk04 & 0xFF), texture);
+    (void)(texture->unk50 = (texture->unk50 & ~0xFF) | ((unsigned char)textureInfo.unk04 & 0xFF), texture);
     (void)(texture->unk50 = (texture->unk50 & ~0xF00) | ((textureInfo.unk04 >> 8 & 0xF) << 8 & 0xF00), texture);
     (void)(texture->unk50 = (texture->unk50 & ~0xF000) | ((textureInfo.unk04 >> 12 & 0xF) << 12 & 0xF000), texture);
     RwTextureSetName(texture, textureInfo.unk18);

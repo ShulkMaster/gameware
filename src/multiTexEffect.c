@@ -103,7 +103,7 @@ void *_rpMTEffectInit(void *arg0, int arg1)
 {
     RWbamemoryUnk01 *owner;
 
-    memset(arg0, 0, 0x30);
+    memset(arg0, 0, sizeof(RWmultiTexEffectUnk01));
     ((RWmultiTexEffectUnk01 *)arg0)->unk00 = arg1;
     ((RWmultiTexEffectUnk01 *)arg0)->unk04 = 1;
     ((RWmultiTexEffectUnk01 *)arg0)->unk28.unk04 = 0;
@@ -163,7 +163,7 @@ void RpMTEffectDictDestroy(RWmultiTexEffectUnk02 *arg0)
     walk.anchor = &arg0->unk00;
     walk.node = arg0->unk00.unk00;
     while (walk.node != walk.anchor) {
-        walk.item = (RWmultiTexEffectUnk01 *)((char *)walk.node - 0x28);
+        walk.item = (RWmultiTexEffectUnk01 *)((char *)walk.node - GW_OFFSETOF(RWmultiTexEffectUnk01, unk28));
         walk.node = walk.node->unk00;
         RpMTEffectDictRemoveEffect(walk.item);
     }
@@ -217,7 +217,7 @@ RWmultiTexEffectUnk01 *RpMTEffectDictFindNamedEffect(RWmultiTexEffectUnk02 *arg0
     it.anchor = &arg0->unk00;
     it.node = arg0->unk00.unk00;
     while (it.node != it.anchor) {
-        it.item = (RWmultiTexEffectUnk01 *)((char *)it.node - 0x28);
+        it.item = (RWmultiTexEffectUnk01 *)((char *)it.node - GW_OFFSETOF(RWmultiTexEffectUnk01, unk28));
         if (((RWrwstringUnk00 *)&RwEngineInstance[stkStringTable])->unk24(it.item->unk08, arg1) == 0) {
             return it.item;
         }

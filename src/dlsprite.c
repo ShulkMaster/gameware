@@ -126,8 +126,8 @@ static void _rwDlRasterRenderQuad(RWbarasterUnk00 *arg0, RWbarasterUnk03 *arg1, 
         GXTexCoord2f32(invWidth * (arg0->unk1C + arg0->unk0C), arg0->unk1E * invHeight);
     }
     GXEnd();
-    GXSetCullMode(_RwDlStateCache[3] - 1);
-    _rwDlSetRenderStateSrcDestBlend(_RwDlStateCache[13], _RwDlStateCache[14]);
+    GXSetCullMode(_RwDlStateCache.unk0C - 1);
+    _rwDlSetRenderStateSrcDestBlend(_RwDlStateCache.unk34, _RwDlStateCache.unk38);
     _rwDlSetRenderState(14, savedFog);
     _rwDlSetRenderState(9, savedTexFilter);
     _rwDlSetRenderState(3, savedTexAddrU);
@@ -300,7 +300,7 @@ void _rwDlRasterCamera_ZClearRect(RWbarasterUnk00 *arg0, RWbarasterUnk03 *arg1, 
     GXSetBlendMode(1, 1, 0, 0);
     GXSetCullMode(0);
     _rwDlRenderStateSetZCompLoc(1);
-    if (_RwDlStateCache[4] != 0) {
+    if (_RwDlStateCache.unk10 != 0) {
         _rwDlRenderStateFogEnable(0);
         fogWasEnabled = 1;
     }
@@ -314,9 +314,9 @@ void _rwDlRasterCamera_ZClearRect(RWbarasterUnk00 *arg0, RWbarasterUnk03 *arg1, 
     if (fogWasEnabled) {
         _rwDlRenderStateFogEnable(1);
     }
-    _rwDlSetRenderStateSrcDestBlend(_RwDlStateCache[13], _RwDlStateCache[14]);
-    GXSetZMode(1, _RwDlStateCache[2], _RwDlStateCache[0]);
-    GXSetCullMode(_RwDlStateCache[3] - 1);
+    _rwDlSetRenderStateSrcDestBlend(_RwDlStateCache.unk34, _RwDlStateCache.unk38);
+    GXSetZMode(1, _RwDlStateCache.unk08, _RwDlStateCache.unk00);
+    GXSetCullMode(_RwDlStateCache.unk0C - 1);
     GXSetColorUpdate(1);
 }
 

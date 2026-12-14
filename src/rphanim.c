@@ -7,9 +7,6 @@
 
 void *RwStreamReadInt32(void *arg0, int *arg1, unsigned int arg2);
 void *RwStreamWriteInt32(void *arg0, const int *arg1, unsigned int arg2);
-int RtAnimRegisterInterpolationScheme(const RWrtanimUnk01 *arg0);
-RWrtanimUnk02 *RtAnimInterpolatorCreate(int arg0, int arg1);
-void RtAnimInterpolatorDestroy(RWrtanimUnk02 *arg0);
 
 static unsigned int _rpHAnimHierarchyFreeListBlockSize = 0x80;
 static unsigned int _rpHAnimHierarchyFreeListPreallocBlocks = 1;

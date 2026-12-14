@@ -43,7 +43,7 @@ void *_rxGCDefaultRenderCallback(void *arg0, RWgcpipeUnk00 *arg1)
     first = block->unk0C;
     cmds = (RWibufferUnk00 *)first + block->unk08;
     block->unk00 = (unsigned short)_RwDlTokenCurrent;
-    atomic = (RWbaclumpUnk00 *)arg0;
+    atomic = arg0;
     world = RwFrameGetLTM(((RWbatypehfUnk00 *)atomic)->unk04);
     layout = ((RWvtxfmtUnk01 *)((unsigned char *)atomic->unk18 + _rpDlGeomVtxFmtOffset))->unk00;
     _rwDlVtxFmtSetup(layout, arg1);
@@ -65,11 +65,11 @@ void *_rxGCDefaultRenderCallback(void *arg0, RWgcpipeUnk00 *arg1)
             RWbatexturUnk00 *tex;
             RWbatexturUnk00 *mask;
 
-            if (((RWgcpipeUnk02 *)&spec->unk2C)->unk00 == 0) {
-                if (((RWgcpipeUnk02 *)&spec->unk2C)->unk02 != 0) {
+            if (((RWrpspecularUnk02 *)&spec->unk2C)->unk00 == 0) {
+                if (((RWrpspecularUnk02 *)&spec->unk2C)->unk02 != 0) {
                     changed = 1;
-                    ((RWgcpipeUnk03 *)RwEngineInstance)->unk24(0x14, &saved);
-                    ((RWgcpipeUnk03 *)RwEngineInstance)->unk20(0x14, 1);
+                    ((RWbadeviceUnk05 *)RwEngineInstance)->unk10.unk14(0x14, &saved);
+                    ((RWbadeviceUnk05 *)RwEngineInstance)->unk10.unk10(0x14, (void *)1);
                 }
                 tex = mat->unk00;
                 mask = RpMaterialGetAlphaPassTexture(mat);
@@ -88,7 +88,7 @@ void *_rxGCDefaultRenderCallback(void *arg0, RWgcpipeUnk00 *arg1)
                 }
                 _rxGCTevAlphaPassCleanup(arg1);
                 if (changed != 0) {
-                    ((RWgcpipeUnk03 *)RwEngineInstance)->unk20(0x14, saved);
+                    ((RWbadeviceUnk05 *)RwEngineInstance)->unk10.unk10(0x14, (void *)saved);
                 }
             }
             cmds++;
@@ -100,14 +100,14 @@ void *_rxGCDefaultRenderCallback(void *arg0, RWgcpipeUnk00 *arg1)
             RWbamateriUnk00 *mat = piece->unk08;
             RWrpspecularUnk01 *spec = (RWrpspecularUnk01 *)((unsigned char *)mat + SpecularMaterialOffset);
 
-            if (((RWgcpipeUnk02 *)&spec->unk2C)->unk00 == 0) {
+            if (((RWrpspecularUnk02 *)&spec->unk2C)->unk00 == 0) {
                 int changed = 0;
                 int saved;
 
-                if (((RWgcpipeUnk02 *)&spec->unk2C)->unk02 != 0) {
+                if (((RWrpspecularUnk02 *)&spec->unk2C)->unk02 != 0) {
                     changed = 1;
-                    ((RWgcpipeUnk03 *)RwEngineInstance)->unk24(0x14, &saved);
-                    ((RWgcpipeUnk03 *)RwEngineInstance)->unk20(0x14, 1);
+                    ((RWbadeviceUnk05 *)RwEngineInstance)->unk10.unk14(0x14, &saved);
+                    ((RWbadeviceUnk05 *)RwEngineInstance)->unk10.unk10(0x14, (void *)1);
                 }
                 if (tint != 0) {
                     tint(&arg1->unk0C.unk00, &piece->unk08->unk04.unk00, piece->unk08->unk0C.unk00);
@@ -120,7 +120,7 @@ void *_rxGCDefaultRenderCallback(void *arg0, RWgcpipeUnk00 *arg1)
                     GXCallDisplayList(cmds->unk00, cmds->unk04);
                 }
                 if (changed != 0) {
-                    ((RWgcpipeUnk03 *)RwEngineInstance)->unk20(0x14, saved);
+                    ((RWbadeviceUnk05 *)RwEngineInstance)->unk10.unk10(0x14, (void *)saved);
                 }
             }
             cmds++;

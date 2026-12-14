@@ -149,11 +149,11 @@ static RWmultiTexGcnDataUnk00 *GameCubeMTEffectStreamRead(RWbastreamUnk02 *arg0)
     unsigned int size;
     unsigned int i;
     RWmultiTexGcnDataUnk13 header;
-    RWmultiTexGcnDataUnk14 recordA;
-    RWmultiTexGcnDataUnk15 recordB;
-    RWmultiTexGcnDataUnk16 recordC;
-    RWmultiTexGcnDataUnk17 recordD;
-    RWmultiTexGcnDataUnk18 recordE;
+    RWmultiTexGcnDataUnk08 recordA;
+    RWmultiTexGcnDataUnk14 recordB;
+    RWmultiTexGcnDataUnk10 recordC;
+    RWmultiTexGcnDataUnk11 recordD;
+    RWmultiTexGcnDataUnk12 recordE;
     RWmultiTexGcnDataUnk02 *slotA;
     RWmultiTexGcnDataUnk03 *slotB;
     RWmultiTexGcnDataUnk04 *slotC;
@@ -287,7 +287,7 @@ RWmultiTexGcnDataUnk00 *RpGameCubeMTEffectCreate(unsigned int arg0, unsigned int
     size = ((size + 3) & ~3) + arg4 * sizeof(RWmultiTexGcnDataUnk05);
     size = (size + 3) & ~3;
 
-    effect = (RWmultiTexGcnDataUnk00 *)((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(size, 0x30129);
+    effect = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(size, 0x30129);
     if (effect == 0) {
         RWbaerrUnk01 err;
 

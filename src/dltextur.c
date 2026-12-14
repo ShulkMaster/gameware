@@ -9,17 +9,6 @@ typedef struct RWdltexturUnk00 {
     unsigned int unk20;
 } RWdltexturUnk00;
 
-typedef struct RWdltexturUnk01 {
-    GXTlutObj unk00;
-    int unk0C;
-    unsigned char unk10[0xC];
-    void *unk1C;
-    unsigned char unk20[0xC];
-    GXTexRegion *unk2C;
-    unsigned short unk30;
-    unsigned char unk32;
-} RWdltexturUnk01;
-
 static int _RwDlFilterModeConvTable[7][2] = {
     {0, 0}, {0, 0}, {1, 1}, {2, 0}, {3, 1}, {4, 0}, {5, 1},
 };
@@ -59,7 +48,8 @@ void _rwDlTextureCacheInit(void)
 
 void _rwDlTexturePluginAttach(void)
 {
-    _RwGameCubeTextureExtOffset = RwTextureRegisterPlugin(0x24, 0x40C, _rwDlTextureConst, _rwDlTextureDest, 0);
+    _RwGameCubeTextureExtOffset =
+        RwTextureRegisterPlugin(sizeof(RWdltexturUnk00), 0x40C, _rwDlTextureConst, _rwDlTextureDest, 0);
 }
 
 static void _rwGameCubeTextureSetLOD(RWbatexturUnk00 *arg0, float arg1, int arg2, int arg3, int arg4,
@@ -67,7 +57,7 @@ static void _rwGameCubeTextureSetLOD(RWbatexturUnk00 *arg0, float arg1, int arg2
 {
     RWbarasterUnk00 *raster;
     RWdltexturUnk00 *ext;
-    RWdltexturUnk01 *rasterExt;
+    RWdlrasterUnk00 *rasterExt;
     int format;
     int minFilter;
     int magFilter;
@@ -75,7 +65,7 @@ static void _rwGameCubeTextureSetLOD(RWbatexturUnk00 *arg0, float arg1, int arg2
 
     ext = (RWdltexturUnk00 *)((unsigned char *)arg0 + _RwGameCubeTextureExtOffset);
     raster = arg0->unk00;
-    rasterExt = (RWdltexturUnk01 *)((unsigned char *)raster->unk00 + _RwGameCubeRasterExtOffset);
+    rasterExt = (RWdlrasterUnk00 *)((unsigned char *)raster->unk00 + _RwGameCubeRasterExtOffset);
     format = (unsigned char)raster->unk23 << 8;
     if ((format & 0x6000) != 0) {
         GXBool mipmap;
@@ -121,7 +111,7 @@ static void _rwGameCubeTextureSetLOD(RWbatexturUnk00 *arg0, float arg1, int arg2
 void _rwDlTextureSet(RWbatexturUnk00 *arg0, int arg1)
 {
     RWbarasterUnk00 *raster;
-    RWdltexturUnk01 *rasterExt;
+    RWdlrasterUnk00 *rasterExt;
     RWdltexturUnk00 *ext;
 
     if (arg0 == 0) {
@@ -129,7 +119,7 @@ void _rwDlTextureSet(RWbatexturUnk00 *arg0, int arg1)
         _rwDlTextureSetRaster(arg0, _RwDlRasterWhite, 0);
     }
     raster = arg0->unk00;
-    rasterExt = (RWdltexturUnk01 *)((unsigned char *)raster->unk00 + _RwGameCubeRasterExtOffset);
+    rasterExt = (RWdlrasterUnk00 *)((unsigned char *)raster->unk00 + _RwGameCubeRasterExtOffset);
     ext = (RWdltexturUnk00 *)((unsigned char *)arg0 + _RwGameCubeTextureExtOffset);
     rasterExt->unk30 = (unsigned short)_RwDlTokenCurrent;
     if ((((unsigned char)raster->unk23 << 8) & 0x6000) != 0) {
@@ -143,7 +133,7 @@ void _rwDlTextureSet(RWbatexturUnk00 *arg0, int arg1)
                                      GXGetTexObjEdgeLOD(&ext->unk00), GXGetTexObjMaxAniso(&ext->unk00), arg1);
         }
         if ((ext->unk20 & 0x2000000) == 0) {
-            GXLoadTlut(&rasterExt->unk00, arg1);
+            GXLoadTlut((GXTlutObj *)rasterExt->unk00, arg1);
         }
     } else if ((ext->unk20 & 0x1000000) != 0) {
         _rwGameCubeTextureSetLOD(arg0, 0.0f, 1, 1, 0, 0);

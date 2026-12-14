@@ -64,11 +64,11 @@ void _rwGCLightsGlobalEnable(int arg0, RWgcpipeUnk00 *arg1)
     RWbalightUnk03 *source;
     RWbalightUnk02 *rgb;
 
-    scene = ((RWbadeviceUnk06 *)RwEngineInstance)->unk04;
+    scene = ((RWbadeviceUnk05 *)RwEngineInstance)->unk04;
     link = scene->unk3C.unk00;
     stop = &scene->unk3C;
     while (link != stop) {
-        source = (RWbalightUnk03 *)((unsigned char *)link - 0x34);
+        source = (RWbalightUnk03 *)((unsigned char *)link - GW_OFFSETOF(RWbalightUnk03, unk34));
         if (source != 0) {
             if ((((RWbatypehfUnk00 *)source)->unk00[2] & (unsigned char)arg0) != 0) {
                 if ((int)((RWbatypehfUnk00 *)source)->unk00[1] == 1) {

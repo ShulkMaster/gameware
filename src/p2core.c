@@ -6,10 +6,6 @@
 #include "gameware/version.h"
 #include "gameware/imports.h"
 
-enum {
-    stkSlotsPerNode = 0x20
-};
-
 unsigned int _rxHeapInitialSize = 0x1000;
 unsigned int _rxPipelineMaxNodes = 0x40;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3

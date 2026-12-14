@@ -89,15 +89,15 @@ unsigned short **IndexDataCreateRemapped(RWgeomcondUnk00 *arg0, unsigned short *
     unsigned int at;
     unsigned short **table;
     unsigned int cursor;
-    unsigned int bytes = arg2 * 4;
+    unsigned int bytes = arg2 * sizeof(unsigned short *);
 
     bytes = bytes + arg2 * (arg3 * 2);
     table = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes, 0x3050D);
     if (table == 0) {
         return 0;
     }
-    memset(table, 0, arg2 * 4);
-    cursor = arg2 * 4;
+    memset(table, 0, arg2 * sizeof(unsigned short *));
+    cursor = arg2 * sizeof(unsigned short *);
     for (at = 0; at < arg2; at++) {
         table[at] = (unsigned short *)&((unsigned char *)table)[cursor];
         cursor = cursor + arg3 * 2;
@@ -112,7 +112,7 @@ RWgeomcondUnk01 *VertexDataCreateRemapped(RWgeomcondUnk00 *arg0, RWgeomcondUnk02
                                           unsigned int arg3)
 {
     RWgeomcondUnk01 *table;
-    unsigned int bytes = arg2 * 8;
+    unsigned int bytes = arg2 * sizeof(RWgeomcondUnk01);
     unsigned int cursor;
     unsigned int at;
     unsigned int vertex;
@@ -126,8 +126,8 @@ RWgeomcondUnk01 *VertexDataCreateRemapped(RWgeomcondUnk00 *arg0, RWgeomcondUnk02
     if (table == 0) {
         return 0;
     }
-    memset(table, 0, arg2 * 8);
-    cursor = arg2 * 8;
+    memset(table, 0, arg2 * sizeof(RWgeomcondUnk01));
+    cursor = arg2 * sizeof(RWgeomcondUnk01);
     for (at = 0; at < arg2; at++) {
         table[at].unk00 = &((unsigned char *)table)[cursor];
         cursor = cursor + TypeGetSize(arg1[at].unk04) * arg0[at].unk04;
@@ -163,13 +163,13 @@ RWgeomcondUnk00 *VertexDataCreateMaps(RWgeomcondUnk02 *arg0, unsigned int arg1, 
     unsigned int peerBytes;
 
     cells = arg1 * arg2;
-    bytes = arg1 * 8 + cells * 4;
+    bytes = arg1 * sizeof(RWgeomcondUnk00) + cells * sizeof(int);
     table = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes, 0x3050D);
     if (table == 0) {
         return 0;
     }
-    memset(table, 0, arg1 * 8);
-    cursor = arg1 * 8;
+    memset(table, 0, arg1 * sizeof(RWgeomcondUnk00));
+    cursor = arg1 * sizeof(RWgeomcondUnk00);
     for (at = 0; at < cells; at++) {
         ((int *)&table[arg1])[at] = -1;
     }
