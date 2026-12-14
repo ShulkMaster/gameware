@@ -6,6 +6,10 @@
 #include "gameware/vbuffer.h"
 #include "gameware/imports.h"
 
+enum {
+    stkPsCmpu0Cr2F1F0 = 0x11010000
+};
+
 static void CalcNBTSetup(RWvtxfmtUnk00 *arg0, unsigned char *arg1, unsigned char *arg2, unsigned char *arg3,
                          unsigned int *arg4)
 {
@@ -717,7 +721,7 @@ void CalcNBT(register RWnbtGenUnk00 *arg0)
         ps_merge10 f1, f1, f1
         ps_mul f0, f0, f1
         ps_merge10 f1, f0, f0
-        ps_cmpu0 cr2, f1, f0
+        opword stkPsCmpu0Cr2F1F0
         lbz r4, 0x1D(arg0)
         rotlwi r5, r4, 1
         lwz r6, 0xC(arg0)
