@@ -48,11 +48,11 @@ void *_rxGCSectorDefaultLightingCallback(void *arg0, RWgcpipeUnk00 *arg1)
     arg1->unk0C.unk0C = 1.0f;
     arg1->unk1C = 0;
     arg1->unk24 = 0;
-    flags = ((RWbadeviceUnk06 *)RwEngineInstance)->unk04->unk08;
+    flags = ((RWbadeviceUnk05 *)RwEngineInstance)->unk04->unk08;
     if ((flags & 0x20) != 0) {
-        sector = (RWbasectorUnk01 *)arg0;
+        sector = arg0;
         _rwGCLightsGlobalEnable(2, arg1);
-        ((RWbadeviceUnk06 *)RwEngineInstance)->unk0A += 1;
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk0A += 1;
         link = sector->unk40.unk00;
         stop = &sector->unk40;
         while (link != stop) {
@@ -83,8 +83,8 @@ void *_rxGCSectorDefaultInstanceCallback(void *arg0, RWgcpipeUnk00 *arg1)
     RWbasectorUnk01 *sector;
     RWbaworldUnk00 *world;
 
-    sector = (RWbasectorUnk01 *)arg0;
-    world = ((RWbadeviceUnk06 *)RwEngineInstance)->unk04;
+    sector = arg0;
+    world = ((RWbadeviceUnk05 *)RwEngineInstance)->unk04;
     if ((world->unk08 & 0x02000000) != 0) {
         if (_RwDlPreInstanceOptimize == 1) {
             arg1->unk00 = _rwDlWorldSectorInstanceOptimized(world, sector, sector, &sector->unk34);
@@ -111,7 +111,7 @@ static unsigned int _rxGCWorldSectorAllInOneNode(RWp2coreUnk02 *arg0, RWp2coreUn
     sector = arg1->unk00;
     hooks = arg0->unk14;
     frame.unk28 = hooks;
-    world = ((RWbadeviceUnk06 *)RwEngineInstance)->unk04;
+    world = ((RWbadeviceUnk05 *)RwEngineInstance)->unk04;
     if ((world->unk08 & 0x01000000) == 0) {
         meshCount = sector->unk82;
         if (meshCount == 0) {

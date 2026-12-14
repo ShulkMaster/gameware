@@ -62,7 +62,7 @@ static void SkinFindMaxWeights(RWrpskinUnk00 *arg0, RWrpskinUnk02 *arg1, unsigne
     arg0->unk10 = 1;
     for (v = 0; v < arg2; v++) {
         for (w = arg0->unk10; w < 4; w++) {
-            if (arg1[v].unk00[w] != 0) {
+            if (*(unsigned int *)&arg1[v].unk00[w] != 0) {
                 arg0->unk10 += 1;
                 if (arg0->unk10 == 4) {
                     return;
@@ -86,7 +86,7 @@ static void SkinFindNumUsedBones(RWrpskinUnk00 *arg0, unsigned int *arg1, RWrpsk
     *arg4 = 0;
     for (v = 0; v < arg5; v++) {
         for (w = 0; w < arg0->unk10; w++) {
-            if (arg2[v].unk00[w] != 0) {
+            if (*(unsigned int *)&arg2[v].unk00[w] != 0) {
                 fresh = 1;
                 bone = (unsigned char)(arg1[v] >> (w * 8));
                 for (seen = 0; seen < *arg4; seen++) {

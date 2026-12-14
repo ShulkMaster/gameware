@@ -2,7 +2,6 @@
 #define GAMEWARE_DLRASTER_H
 
 struct RWbarasterUnk00;
-struct GXTexRegion;
 
 typedef struct RWdlrasterUnk00 {
     unsigned char unk00[0xC];
@@ -14,7 +13,10 @@ typedef struct RWdlrasterUnk00 {
     void *unk20;
     unsigned char *unk24;
     unsigned char *unk28;
-    struct GXTexRegion *unk2C;
+    void *unk2C;
+    unsigned short unk30;
+    unsigned char unk32;
+    unsigned char unk33;
 } RWdlrasterUnk00;
 
 extern int _RwGameCubeRasterExtOffset;

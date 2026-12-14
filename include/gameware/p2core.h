@@ -5,6 +5,10 @@
 #include "gameware/p2renderstate.h"
 #include "gameware/p2heap.h"
 
+enum {
+    stkSlotsPerNode = 0x20
+};
+
 typedef struct RWp2coreUnk00 {
     RWbamemoryUnk00 *unk00;
     RWp2renderstateUnk00 unk04;

@@ -223,16 +223,16 @@ static void _rwDlRenderModeSelect(RWdldeviceUnk00 *arg0, int arg1)
     } else {
         switch (VIGetTvFormat()) {
         case 0:
-            _RwDlRenderMode = &GXNtsc480IntDf;
+            _RwDlRenderMode = (RWdldeviceUnk00 *)&GXNtsc480IntDf;
             _RwGameCubeVideoMode = 0;
             break;
         case 1:
         case 5:
-            _RwDlRenderMode = &GXPal528IntDf;
+            _RwDlRenderMode = (RWdldeviceUnk00 *)&GXPal528IntDf;
             _RwGameCubeVideoMode = 1;
             break;
         case 2:
-            _RwDlRenderMode = &GXMpal480IntDf;
+            _RwDlRenderMode = (RWdldeviceUnk00 *)&GXMpal480IntDf;
             _RwGameCubeVideoMode = 2;
             break;
         default: {

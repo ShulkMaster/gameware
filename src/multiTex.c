@@ -22,7 +22,7 @@ RWmultiTexUnk00 _rpMultiTextureModule = { 0, 0 };
 static void *MultiTextureOpen(void *engine, int offset, int size)
 {
     _rpMultiTextureModule.unk04 += 1;
-    (void)_rpMTEffectOpen();
+    _rpMTEffectOpen();
     return engine;
 }
 

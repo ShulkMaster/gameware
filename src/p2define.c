@@ -9,7 +9,6 @@
 #include "gameware/imports.h"
 
 enum {
-    stkSlotsPerNode = 0x20,
     stkMaxClusters = 0x20
 };
 

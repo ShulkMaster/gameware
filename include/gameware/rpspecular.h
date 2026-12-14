@@ -23,6 +23,14 @@ typedef struct RWrpspecularUnk01 {
     unsigned int unk2C;
 } RWrpspecularUnk01;
 
+typedef struct RWrpspecularUnk02 {
+    char unk00 : 1;
+    char unk01 : 1;
+    char unk02 : 1;
+    char unk03 : 1;
+    char unk04 : 1;
+} RWrpspecularUnk02;
+
 extern RWbatexturUnk00 *PhongTextures[3];
 extern float PhongCoefficients[3];
 extern int SpecularGeometryOffset;

@@ -3,11 +3,6 @@
 
 #include "gameware/baimage.h"
 
-typedef struct RWdlconvrtUnk00 {
-    unsigned char unk00[0x33];
-    unsigned char unk33;
-} RWdlconvrtUnk00;
-
 typedef unsigned int (*RWCBDlConvert)(RWbaimageUnk01 *);
 typedef void (*RWCBDlUnconvert)(RWbaimageUnk01 *, unsigned int);
 

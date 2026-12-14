@@ -55,10 +55,7 @@ void _rpDestroyPlatformWorldSectorPipelines(void)
 {
     RpWorldSetDefaultSectorPipeline(0);
     if (((RWp2coreUnk00 *)&RwEngineInstance[_rxPipelineGlobalsOffset])->unk58 != 0) {
-        int destroyed;
-        _rxPipelineDestroy(((RWp2coreUnk00 *)&RwEngineInstance[_rxPipelineGlobalsOffset])->unk58);
-        destroyed = 1;
-        (void)destroyed;
+        (void)(_rxPipelineDestroy(((RWp2coreUnk00 *)&RwEngineInstance[_rxPipelineGlobalsOffset])->unk58), 1);
         ((RWp2coreUnk00 *)&RwEngineInstance[_rxPipelineGlobalsOffset])->unk58 = 0;
     }
 }
@@ -82,10 +79,7 @@ void _rpDestroyPlatformAtomicPipelines(void)
 {
     RpAtomicSetDefaultPipeline(0);
     if (((RWp2coreUnk00 *)&RwEngineInstance[_rxPipelineGlobalsOffset])->unk54 != 0) {
-        int destroyed;
-        _rxPipelineDestroy(((RWp2coreUnk00 *)&RwEngineInstance[_rxPipelineGlobalsOffset])->unk54);
-        destroyed = 1;
-        (void)destroyed;
+        (void)(_rxPipelineDestroy(((RWp2coreUnk00 *)&RwEngineInstance[_rxPipelineGlobalsOffset])->unk54), 1);
         ((RWp2coreUnk00 *)&RwEngineInstance[_rxPipelineGlobalsOffset])->unk54 = 0;
     }
 }

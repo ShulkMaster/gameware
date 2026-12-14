@@ -27,19 +27,9 @@ typedef struct RWdltexdicUnk01 {
 } RWdltexdicUnk01;
 
 typedef struct RWdltexdicUnk02 {
-    unsigned char unk00[0x0C];
-    unsigned int unk0C;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned char unk18[4];
-    void *unk1C;
-    void *unk20;
-} RWdltexdicUnk02;
-
-typedef struct RWdltexdicUnk03 {
     unsigned char unk00[0x20];
     unsigned int unk20;
-} RWdltexdicUnk03;
+} RWdltexdicUnk02;
 
 int _rwDlNativeTextureGetSize(int *arg0, void *arg1, int arg2);
 int _rwDlNativeTextureWrite(void *arg0, void *arg1, int arg2);

@@ -51,14 +51,14 @@ RWbabinfrmUnk00 *_rwFrameListStreamRead(void *arg0, RWbabinfrmUnk00 *arg1)
 #endif
         arg1->unk04 = count;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-        arg1->unk00 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(count * 4, 0x3000E);
+        arg1->unk00 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(count * sizeof(RWbaframeUnk00 *), 0x3000E);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-        arg1->unk00 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(count * 4);
+        arg1->unk00 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(count * sizeof(RWbaframeUnk00 *));
 #endif
         if (arg1->unk00 == 0) {
             allocErr.unk00 = 1;
-            allocErr.unk04 = _rwerror(0x80000013, count * 4);
+            allocErr.unk04 = _rwerror(0x80000013, count * sizeof(RWbaframeUnk00 *));
             RwErrorSet(&allocErr);
             return 0;
         }

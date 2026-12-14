@@ -7,6 +7,7 @@
 #include "gameware/bageomet.h"
 #include "gameware/balight.h"
 #include "gameware/bamateri.h"
+#include "gameware/bamatrix.h"
 #include "gameware/bamemory.h"
 #include "gameware/bamesh.h"
 #include "gameware/bapipew.h"
@@ -63,7 +64,7 @@ static void *WorldObjectOpen(void *arg0, int arg1, int arg2)
         ((RWbaworobjUnk01 *)&RwEngineInstance[worldObjModule.unk00])->unk00 = 0;
         return 0;
     }
-    ((RWbadeviceUnk06 *)RwEngineInstance)->unk08 = 1;
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk08 = 1;
     ((RWbaworobjUnk01 *)&RwEngineInstance[worldObjModule.unk00])->unk08 = 0;
     worldObjModule.unk04 += 1;
     return arg0;
@@ -131,8 +132,8 @@ static RWbacameraUnk04 *WorldCameraBeginUpdate(RWbacameraUnk04 *arg0)
 {
     RWbaworobjUnk03 *ext = (RWbaworobjUnk03 *)((char *)arg0 + cameraExtOffset);
 
-    ((RWbadeviceUnk06 *)RwEngineInstance)->unk04 = ext->unk0C;
-    ((RWbadeviceUnk06 *)RwEngineInstance)->unk08 += 1;
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk04 = ext->unk0C;
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk08 += 1;
     return ext->unk10(arg0);
 }
 
@@ -141,7 +142,7 @@ static RWbacameraUnk04 *WorldCameraEndUpdate(RWbacameraUnk04 *arg0)
     RWbaworobjUnk03 *ext;
 
     ext = (RWbaworobjUnk03 *)((char *)arg0 + cameraExtOffset);
-    ((RWbadeviceUnk06 *)RwEngineInstance)->unk04 = 0;
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk04 = 0;
     return ext->unk14(arg0);
 }
 
@@ -247,7 +248,7 @@ static void AtomicDestroyTies(RWbaclumpUnk00 *arg0)
     head = &arg0->unk64;
     node = arg0->unk64.unk00;
     while (node != head) {
-        tie = (RWbaworobjUnk04 *)((char *)node - 0xC);
+        tie = (RWbaworobjUnk04 *)((char *)node - GW_OFFSETOF(RWbaworobjUnk04, unk0C));
         node = node->unk00;
         _rpTieDestroy(tie);
     }
@@ -336,7 +337,7 @@ static void *WorldInitAtomicExt(void *arg0, int arg1, int arg2)
     RWbaclumpUnk00 *atomic = arg0;
 
     ext->unk00 = 0;
-    atomic->unk60 = ((RWbadeviceUnk06 *)RwEngineInstance)->unk08 - 1;
+    atomic->unk60 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk08 - 1;
     ext->unk04 = atomic->unk10;
     atomic->unk10 = WorldAtomicSync;
     return arg0;
@@ -390,7 +391,7 @@ static void LightDestroyTies(RWbalightUnk03 *arg0)
     link = arg0->unk2C.unk00;
     end = &arg0->unk2C;
     while (link != end) {
-        RWbaworobjUnk04 *tie = (RWbaworobjUnk04 *)((char *)link - 0xC);
+        RWbaworobjUnk04 *tie = (RWbaworobjUnk04 *)((char *)link - GW_OFFSETOF(RWbaworobjUnk04, unk0C));
 
         link = link->unk00;
         _rpLightTieDestroy(tie);

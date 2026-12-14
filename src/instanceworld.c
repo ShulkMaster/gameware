@@ -291,7 +291,7 @@ RWbaresourUnk03 *_rwDlWorldSectorInstanceOptimized(RWbaworldUnk00 *arg0, RWbasec
     }
     arrayBytes = _rwGCNVertexBufferGetSize(attrs, channels.unk00);
     total = total + arrayBytes;
-    block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total + 0x18, 0x3050D);
+    block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total + sizeof(RWbaresourUnk03), 0x3050D);
     block->unk00.unk00 = 0;
     block->unk00.unk04 = 0;
     block->unk0C = arg1;
@@ -515,7 +515,7 @@ RWbaresourUnk03 *_rwDlWorldSectorInstanceFast(RWbaworldUnk00 *arg0, RWbasectorUn
     arrayBytes = _rwGCNVertexBufferGetSize(attrs, feeds.unk00);
     total = total + arrayBytes;
     if ((arg0->unk08 & 0x02000000) != 0) {
-        block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total + 0x18, 0x3050D);
+        block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total + sizeof(RWbaresourUnk03), 0x3050D);
         block->unk00.unk00 = 0;
         block->unk00.unk04 = 0;
         block->unk0C = arg1;

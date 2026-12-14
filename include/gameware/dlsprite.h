@@ -4,8 +4,6 @@
 #include "gameware/baimage.h"
 #include "gameware/baraster.h"
 
-extern int _RwDlStateCache[20];
-
 int _rwDlRasterRender(void *arg0, void *arg1, int arg2);
 int _rwDlRasterRenderFast(void *arg0, void *arg1, int arg2);
 int _rwDlRasterRenderScaled(void *arg0, void *arg1, int arg2);

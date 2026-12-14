@@ -45,11 +45,6 @@ static inline void fn_linkAdd(RWbamemoryUnk01 *arg0, RWbamemoryUnk01 *arg1)
     (void)(arg1->unk00 = arg0->unk00, arg1->unk04 = arg0, arg0->unk00->unk04 = arg1, arg0->unk00 = arg1);
 }
 
-static inline void fn_detach(RWbamemoryUnk00 *arg0)
-{
-    (void)(arg0->unk1C.unk04->unk00 = arg0->unk1C.unk00, arg0->unk1C.unk00->unk04 = arg0->unk1C.unk04);
-}
-
 void _rwFreeListEnable(int arg0)
 {
     FreeListsEnabled = arg0;
@@ -78,7 +73,7 @@ static void _rwFreeListModuleClose(void)
     walk = _freeListList.unk00;
     head = &_freeListList;
     while (walk != head) {
-        list = (RWbamemoryUnk00 *)((unsigned char *)walk - 0x1C);
+        list = (RWbamemoryUnk00 *)((unsigned char *)walk - GW_OFFSETOF(RWbamemoryUnk00, unk1C));
         RwFreeListDestroy(list);
         walk = _freeListList.unk00;
         head = &_freeListList;
@@ -175,7 +170,7 @@ static void _RwFreeListFree(RWbamemoryUnk00 *arg0)
 
 int RwFreeListDestroy(RWbamemoryUnk00 *arg0)
 {
-    fn_detach(arg0);
+    fn_linkRemove(&arg0->unk1C);
     _RwFreeListFree(arg0);
     return 1;
 }
@@ -377,7 +372,7 @@ int RwFreeListPurgeAllFreeLists(void)
     walk = _freeListList.unk00;
     head = &_freeListList;
     while (walk != head) {
-        list = (RWbamemoryUnk00 *)((unsigned char *)walk - 0x1C);
+        list = (RWbamemoryUnk00 *)((unsigned char *)walk - GW_OFFSETOF(RWbamemoryUnk00, unk1C));
         gained = RwFreeListPurge(list);
         if (0 < gained) {
             total += gained;

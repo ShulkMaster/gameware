@@ -35,20 +35,6 @@ typedef struct RWgcpipeUnk01 {
     RWCBAllInOneRender unk0C;
 } RWgcpipeUnk01;
 
-typedef struct RWgcpipeUnk02 {
-    char unk00 : 1;
-    char unk01 : 1;
-    char unk02 : 1;
-    char unk03 : 1;
-    char unk04 : 1;
-} RWgcpipeUnk02;
-
-typedef struct RWgcpipeUnk03 {
-    unsigned char unk00[0x20];
-    int (*unk20)(int, int);
-    int (*unk24)(int, int *);
-} RWgcpipeUnk03;
-
 extern int _RwDlPreInstanceOptimize;
 
 void *_rxGCDefaultRenderCallback(void *arg0, RWgcpipeUnk00 *arg1);

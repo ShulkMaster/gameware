@@ -93,7 +93,7 @@ static void _rxGCChannelMaterialSetup(RWgcpipeUnk00 *arg0, RWbamateriUnk00 *arg1
             gain = 255.0f * arg1->unk0C.unk00;
             light = &arg0->unk0C;
             if ((arg0->unk08 & 0x40) != 0) {
-                RWbamateriUnk01 *base;
+                RWbaimageUnk01 *base;
                 base = &arg1->unk04;
                 tint.r = base->unk00 * (gain * light->unk00);
                 tint.g = base->unk01 * (gain * light->unk04);
@@ -112,7 +112,7 @@ static void _rxGCChannelMaterialSetup(RWgcpipeUnk00 *arg0, RWbamateriUnk00 *arg1
         gain = arg1->unk0C.unk00;
         light = &arg0->unk0C;
         if ((arg0->unk08 & 0x40) != 0) {
-            RWbamateriUnk01 *base;
+            RWbaimageUnk01 *base;
             base = &arg1->unk04;
             tint.r = base->unk00 * (gain * light->unk00);
             tint.g = base->unk01 * (gain * light->unk04);
@@ -359,16 +359,16 @@ void *_rpGCMatFXRenderCallback(void *arg0, RWgcpipeUnk00 *arg1)
     left = arg1->unk04->unk04;
     while (left-- != 0) {
         spec = (RWrpspecularUnk01 *)((unsigned char *)piece->unk08 + SpecularMaterialOffset);
-        if (((RWgcpipeUnk02 *)&spec->unk2C)->unk00 == 0) {
+        if (((RWrpspecularUnk02 *)&spec->unk2C)->unk00 == 0) {
             changed = 0;
-            if (((RWgcpipeUnk02 *)&spec->unk2C)->unk02 != 0) {
+            if (((RWrpspecularUnk02 *)&spec->unk2C)->unk02 != 0) {
                 changed = 1;
-                ((RWgcpipeUnk03 *)RwEngineInstance)->unk24(0x14, &saved);
-                ((RWgcpipeUnk03 *)RwEngineInstance)->unk20(0x14, 1);
+                ((RWbadeviceUnk05 *)RwEngineInstance)->unk10.unk14(0x14, &saved);
+                ((RWbadeviceUnk05 *)RwEngineInstance)->unk10.unk10(0x14, (void *)1);
             }
             _rpDlMatFXMeshRender(piece, cmds, arg0, world, arg1);
             if (changed != 0) {
-                ((RWgcpipeUnk03 *)RwEngineInstance)->unk20(0x14, saved);
+                ((RWbadeviceUnk05 *)RwEngineInstance)->unk10.unk10(0x14, (void *)saved);
             }
         }
         cmds++;

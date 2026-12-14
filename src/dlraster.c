@@ -10,34 +10,18 @@
 #include "gameware/dltoken.h"
 #include "gameware/imports.h"
 
-typedef struct RWdlrasterUnk01 {
-    GXTlutObj unk00;
-    int unk0C;
-    int unk10;
-    int unk14;
-    unsigned char *unk18;
-    unsigned char *unk1C;
-    void *unk20;
-    unsigned char *unk24;
-    unsigned char *unk28;
-    int unk2C;
-    unsigned short unk30;
-    unsigned char unk32;
-    unsigned char unk33;
-} RWdlrasterUnk01;
-
 int _RwGameCubeRasterExtOffset;
 
 void _rwDlRasterPluginAttach(void)
 {
-    _RwGameCubeRasterExtOffset = RwRasterRegisterPlugin(0x34, 0x40C, 0, 0, 0);
+    _RwGameCubeRasterExtOffset = RwRasterRegisterPlugin(sizeof(RWdlrasterUnk00), 0x40C, 0, 0, 0);
 }
 
 static unsigned int DlRasterGetMipLevelSize(RWbarasterUnk00 *arg0, unsigned char arg1)
 {
     unsigned int size = 0;
     RWbarasterUnk00 *base = arg0->unk00;
-    RWdlrasterUnk01 *ext = (RWdlrasterUnk01 *)((char *)base + _RwGameCubeRasterExtOffset);
+    RWdlrasterUnk00 *ext = (RWdlrasterUnk00 *)((char *)base + _RwGameCubeRasterExtOffset);
     unsigned int width;
     unsigned int height;
     RWbaerrUnk01 err;
@@ -149,7 +133,7 @@ static unsigned char DlRasterFindNumMipLevels(RWbarasterUnk00 *arg0)
 
 int _rwDlRasterGetNumMipLevels(int *arg0, RWbarasterUnk00 *arg1, int arg2)
 {
-    RWdlrasterUnk01 *ext = (RWdlrasterUnk01 *)((unsigned char *)arg1->unk00 + _RwGameCubeRasterExtOffset);
+    RWdlrasterUnk00 *ext = (RWdlrasterUnk00 *)((unsigned char *)arg1->unk00 + _RwGameCubeRasterExtOffset);
 
     (void)arg1;
     if (ext->unk32 != 0xFF) {
@@ -392,7 +376,7 @@ int _rwDlRasterLock(void *arg0, void *arg1, int arg2)
     RWbarasterUnk00 *raster = arg1;
     RWbarasterUnk00 *parent = raster->unk00;
     unsigned char level = (arg2 & 0xFF00) >> 8;
-    RWdlrasterUnk01 *ext = (RWdlrasterUnk01 *)((char *)parent + _RwGameCubeRasterExtOffset);
+    RWdlrasterUnk00 *ext = (RWdlrasterUnk00 *)((char *)parent + _RwGameCubeRasterExtOffset);
     unsigned char *levelData;
     int stride;
     int bufferRows;
@@ -500,7 +484,7 @@ int _rwDlRasterUnlock(void *arg0, void *arg1, int arg2)
 {
     RWbarasterUnk00 *raster = arg1;
     RWbarasterUnk00 *base = raster->unk00;
-    RWdlrasterUnk01 *ext = (RWdlrasterUnk01 *)((char *)base + _RwGameCubeRasterExtOffset);
+    RWdlrasterUnk00 *ext = (RWdlrasterUnk00 *)((char *)base + _RwGameCubeRasterExtOffset);
 
     switch (raster->unk20 & 7) {
     case 0:
@@ -552,14 +536,14 @@ int _rwDlRasterLockPalette(void *arg0, void *arg1, int arg2)
     void **palette = arg0;
     RWbarasterUnk00 *raster = arg1;
     RWbaerrUnk01 err;
-    RWdlrasterUnk01 *ext;
+    RWdlrasterUnk00 *ext;
     int format;
 
     switch (raster->unk20 & 7) {
     case 0:
     case 4:
         if (raster == raster->unk00 && raster->unk08 == 0) {
-            ext = (RWdlrasterUnk01 *)((unsigned char *)raster + _RwGameCubeRasterExtOffset);
+            ext = (RWdlrasterUnk00 *)((unsigned char *)raster + _RwGameCubeRasterExtOffset);
             format = (unsigned char)raster->unk23 << 8;
             if (arg2 & 2) {
                 raster->unk22 |= 8;
@@ -585,13 +569,13 @@ int _rwDlRasterUnlockPalette(void *arg0, void *arg1, int arg2)
 {
     RWbarasterUnk00 *raster = arg1;
     RWbaerrUnk01 err;
-    RWdlrasterUnk01 *ext;
+    RWdlrasterUnk00 *ext;
 
     switch (raster->unk20 & 7) {
     case 0:
     case 4:
         if (raster == raster->unk00) {
-            ext = (RWdlrasterUnk01 *)((unsigned char *)raster + _RwGameCubeRasterExtOffset);
+            ext = (RWdlrasterUnk00 *)((unsigned char *)raster + _RwGameCubeRasterExtOffset);
             if (raster->unk22 & 0x10) {
                 DCFlushRange(ext->unk20, (1 << raster->unk14) * 2);
             }
@@ -611,7 +595,7 @@ int _rwDlRasterUnlockPalette(void *arg0, void *arg1, int arg2)
 
 static int DlGetRasterFormat(RWbarasterUnk00 *arg0, int arg1)
 {
-    RWdlrasterUnk01 *ext = (RWdlrasterUnk01 *)((char *)arg0->unk00 + _RwGameCubeRasterExtOffset);
+    RWdlrasterUnk00 *ext = (RWdlrasterUnk00 *)((char *)arg0->unk00 + _RwGameCubeRasterExtOffset);
     unsigned int format = arg1 & 0xFF00;
 
     arg0->unk20 = arg1 & 7;
@@ -846,7 +830,7 @@ static int DlGetRasterFormat(RWbarasterUnk00 *arg0, int arg1)
 
 int _rwDlTextureRasterCreate(RWbarasterUnk00 *arg0, unsigned char arg1)
 {
-    RWdlrasterUnk01 *ext = (RWdlrasterUnk01 *)((unsigned char *)arg0 + _RwGameCubeRasterExtOffset);
+    RWdlrasterUnk00 *ext = (RWdlrasterUnk00 *)((unsigned char *)arg0 + _RwGameCubeRasterExtOffset);
     int pixelBytes;
 
     ext->unk32 = arg1 - 1;
@@ -864,7 +848,7 @@ int _rwDlTextureRasterCreate(RWbarasterUnk00 *arg0, unsigned char arg1)
         }
         ext->unk1C = (unsigned char *)(((unsigned int)ext->unk18 + 0x1F) & ~0x1F);
         ext->unk20 = ext->unk1C + pixelBytes;
-        GXInitTlutObj(&ext->unk00, ext->unk20, ext->unk10, 1 << arg0->unk14);
+        GXInitTlutObj((GXTlutObj *)ext->unk00, ext->unk20, ext->unk10, 1 << arg0->unk14);
     } else {
         RWbaerrUnk01 err;
 
@@ -886,7 +870,7 @@ int _rwDlTextureRasterCreate(RWbarasterUnk00 *arg0, unsigned char arg1)
 int _rwDlRasterCreate(void *arg0, void *arg1, int arg2)
 {
     RWbarasterUnk00 *raster = arg1;
-    RWdlrasterUnk01 *ext = (RWdlrasterUnk01 *)((char *)raster + _RwGameCubeRasterExtOffset);
+    RWdlrasterUnk00 *ext = (RWdlrasterUnk00 *)((char *)raster + _RwGameCubeRasterExtOffset);
     RWbaerrUnk01 surfaceErr;
     RWbaerrUnk01 badFormatErr;
 
@@ -940,7 +924,7 @@ int _rwDlRasterCreate(void *arg0, void *arg1, int arg2)
 
 int _rwDlRasterDestroy(void *arg0, void *arg1, int arg2)
 {
-    RWdlrasterUnk01 *ext;
+    RWdlrasterUnk00 *ext;
     RWbaerrUnk01 err;
     RWbarasterUnk00 *raster = arg1;
 
@@ -950,7 +934,7 @@ int _rwDlRasterDestroy(void *arg0, void *arg1, int arg2)
             case 0:
             case 4:
             case 5:
-                ext = (RWdlrasterUnk01 *)((char *)raster + _RwGameCubeRasterExtOffset);
+                ext = (RWdlrasterUnk00 *)((char *)raster + _RwGameCubeRasterExtOffset);
                 if (ext->unk30 == _RwDlTokenCurrent) {
                     GXSetDrawSync((unsigned short)_RwDlTokenCurrent);
                     _RwDlTokenCurrent = (_RwDlTokenCurrent + 1) % stkTokenLimit;
@@ -979,10 +963,10 @@ int _rwDlRasterDestroy(void *arg0, void *arg1, int arg2)
 
 int _rwDlTextureSetRaster(void *arg0, void *arg1, int arg2)
 {
-    RWdltexdicUnk03 *ext;
+    RWdltexdicUnk02 *ext;
 
     ((RWbatexturUnk00 *)arg0)->unk00 = arg1;
-    ext = (RWdltexdicUnk03 *)((unsigned char *)arg0 + _RwGameCubeTextureExtOffset);
+    ext = (RWdltexdicUnk02 *)((unsigned char *)arg0 + _RwGameCubeTextureExtOffset);
     ext->unk20 = 0x1000000;
     return 1;
 }

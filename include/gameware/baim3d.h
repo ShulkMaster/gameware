@@ -29,11 +29,7 @@ typedef struct RWbaim3dUnk02 {
 
 typedef struct RWbaim3dUnk03 {
     RWp2coreUnk01 *unk00;
-    RWp2coreUnk01 *unk04;
-    RWp2coreUnk01 *unk08;
-    RWp2coreUnk01 *unk0C;
-    RWp2coreUnk01 *unk10;
-    RWp2coreUnk01 *unk14;
+    RWp2coreUnk01 *unk04[5];
     RWp2coreUnk01 *unk18;
 } RWbaim3dUnk03;
 

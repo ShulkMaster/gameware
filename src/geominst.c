@@ -577,14 +577,14 @@ unsigned int _rwGCNVtxFmtInstNBTCmp(void *arg0, signed char *arg1, unsigned int 
     return bytes;
 }
 
-unsigned int _rwGCNVtxFmtInstClr(void *arg0, RWgeominstUnk02 *arg1, unsigned int arg2, int arg3, unsigned int arg4)
+unsigned int _rwGCNVtxFmtInstClr(void *arg0, RWbaimageUnk01 *arg1, unsigned int arg2, int arg3, unsigned int arg4)
 {
     unsigned int bytes;
     unsigned short *rgb565Out;
     unsigned char *rgb8Out;
     unsigned short *rgba4Out;
     unsigned char *rgba6Out;
-    RWgeominstUnk02 *rgba8Out;
+    RWbaimageUnk01 *rgba8Out;
     int rgb565At;
     int rgb8At;
     int rgba4At;

@@ -59,10 +59,8 @@ int _rwVectorSetMultFn(RWCBTransformPoint arg0, RWCBVectorMultPoint arg1, RWCBTr
                        RWCBVectorMultVector arg3);
 #endif
 
-#ifdef GW_PLATFORM_GCN
 float _rwSqrt(float arg0);
 float _rwInvSqrt(float arg0);
-#endif
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 RWbavectorUnk02 *RwV3dTransformPoint(RWbavectorUnk02 *arg0, RWbavectorUnk02 *arg1, RWbavectorUnk03 *arg2);

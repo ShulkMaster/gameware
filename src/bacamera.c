@@ -26,17 +26,7 @@ static unsigned int _rwCameraFreeListPreallocBlocks = 1;
 #endif
 static RWbacameraUnk00 cameraModule;
 
-#ifdef GW_PLATFORM_GCN
-enum {
-    stkFreeListAlign = 4
-};
-#endif
-
 #ifdef GW_PLATFORM_PS2
-enum {
-    stkFreeListAlign = 16
-};
-
 static inline float fn_invSqrt(float arg0)
 {
     float root;
@@ -59,8 +49,8 @@ static RWbacameraUnk04 *CameraUpdateZShiftScale(RWbacameraUnk04 *arg0)
     RWbacameraUnk06 depth;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    lo = ((RWbadeviceUnk06 *)RwEngineInstance)->unk18;
-    hi = ((RWbadeviceUnk06 *)RwEngineInstance)->unk1C;
+    lo = ((RWbadeviceUnk05 *)RwEngineInstance)->unk10.unk08;
+    hi = ((RWbadeviceUnk05 *)RwEngineInstance)->unk10.unk0C;
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
     lo = RwIm2DGetNearScreenZ();
@@ -537,7 +527,7 @@ static RWbacameraUnk04 *CameraEndUpdate(RWbacameraUnk04 *arg0)
 
     slot = ((RWbadeviceUnk02 *)&RwEngineInstance[stkDeviceTable])->unk28;
     if (slot(0, arg0, 0) != 0) {
-        ((RWbadeviceUnk06 *)RwEngineInstance)->unk00 = 0;
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk00 = 0;
         return arg0;
     } else {
         return 0;
@@ -548,7 +538,7 @@ static RWbacameraUnk04 *CameraBeginUpdate(RWbacameraUnk04 *arg0)
 {
     RWCBDeviceTableEntry slot;
 
-    ((RWbadeviceUnk06 *)RwEngineInstance)->unk00 = arg0;
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk00 = arg0;
     _rwFrameSyncDirty();
     slot = ((RWbadeviceUnk02 *)&RwEngineInstance[stkDeviceTable])->unk04;
     if (slot(0, arg0, 0) != 0) {

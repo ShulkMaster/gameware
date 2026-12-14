@@ -1,4 +1,5 @@
 #include "gameware/alphapass.h"
+#include "gameware/babinary.h"
 #include "gameware/babintex.h"
 #include "gameware/badevice.h"
 #include "gameware/bamateri.h"
@@ -107,7 +108,7 @@ static void *AlphaPassMaterialStreamWrite(void *arg0, int arg1, void *arg2, int 
     RWalphapassUnk01 *record;
 
     total = 0;
-    owner = (RWbamateriUnk00 *)arg2;
+    owner = arg2;
     record = (RWalphapassUnk01 *)(((unsigned int)owner + alphaPassPluginOffset + 0xF) & ~0xF);
     entry = RpMaterialGetAlphaPassTexture(owner);
     total += AlphaPassStreamWriteTexture(arg0, entry);
@@ -123,7 +124,7 @@ static void *AlphaPassMaterialStreamRead(void *arg0, int arg1, void *arg2, int a
     RWalphapassUnk01 *record;
     int total;
 
-    owner = (RWbamateriUnk00 *)arg2;
+    owner = arg2;
     record = (RWalphapassUnk01 *)(((unsigned int)owner + alphaPassPluginOffset + 15) & ~15);
     if (record == 0) {
         return 0;

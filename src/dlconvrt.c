@@ -593,11 +593,11 @@ static void _rwDlRasterPalletized4SetFromImage(RWbarasterUnk00 *arg0, RWbaimageU
     unsigned char *dst;
     int col;
     RWbaimageUnk00 *palettized;
-    RWdlconvrtUnk00 *ext;
+    RWdlrasterUnk00 *ext;
     unsigned short *palette;
     RWCBDlConvert convert;
 
-    ext = (RWdlconvrtUnk00 *)((char *)arg0->unk00 + _RwGameCubeRasterExtOffset);
+    ext = (RWdlrasterUnk00 *)((char *)arg0->unk00 + _RwGameCubeRasterExtOffset);
     convert = _rwDlSelectConvertFn(arg0);
     switch (arg1->unk0C) {
     case 4:
@@ -638,7 +638,7 @@ static void _rwDlRasterPalletized4SetFromImage(RWbarasterUnk00 *arg0, RWbaimageU
 
 static void _rwDlRasterPalletized8SetFromImage(RWbarasterUnk00 *arg0, RWbaimageUnk00 *arg1)
 {
-    RWdlconvrtUnk00 *outerExt = (RWdlconvrtUnk00 *)((char *)arg0->unk00 + _RwGameCubeRasterExtOffset);
+    RWdlrasterUnk00 *outerExt = (RWdlrasterUnk00 *)((char *)arg0->unk00 + _RwGameCubeRasterExtOffset);
     RWCBDlConvert convertFn = _rwDlSelectConvertFn(arg0);
 
     switch (arg1->unk0C) {
@@ -649,10 +649,10 @@ static void _rwDlRasterPalletized8SetFromImage(RWbarasterUnk00 *arg0, RWbaimageU
         unsigned char *dst;
         int col;
         int i;
-        RWdlconvrtUnk00 *rasterExt;
+        RWdlrasterUnk00 *rasterExt;
         unsigned short *palette;
 
-        rasterExt = (RWdlconvrtUnk00 *)((char *)arg0->unk00 + _RwGameCubeRasterExtOffset);
+        rasterExt = (RWdlrasterUnk00 *)((char *)arg0->unk00 + _RwGameCubeRasterExtOffset);
         for (row = 0; row < arg0->unk10; row++) {
             src = arg1->unk14 + arg1->unk10 * row;
             dst = arg0->unk04 + arg0->unk18 * row;

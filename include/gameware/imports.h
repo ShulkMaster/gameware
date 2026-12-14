@@ -40,9 +40,9 @@ float fmodf(float arg0, float arg1);
 double sin(double arg0);
 double cos(double arg0);
 
-#ifdef GW_PLATFORM_GCN
 void *__va_arg(RWbaerrUnk02 *arg0, int arg1);
 
+#ifdef GW_PLATFORM_GCN
 extern unsigned char *ImagePixels;
 #endif
 
@@ -73,9 +73,11 @@ void VIFlush(void);
 VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback arg0);
 VIRetraceCallback VISetPostRetraceCallback(VIRetraceCallback arg0);
 
-extern struct RWdldeviceUnk00 GXNtsc480IntDf;
-extern struct RWdldeviceUnk00 GXPal528IntDf;
-extern struct RWdldeviceUnk00 GXMpal480IntDf;
+typedef struct GXRenderModeObj GXRenderModeObj;
+
+extern GXRenderModeObj GXNtsc480IntDf;
+extern GXRenderModeObj GXPal528IntDf;
+extern GXRenderModeObj GXMpal480IntDf;
 
 void SetupAtomicSpecularity(void *arg0);
 void ProcessSpecularity(RWbamateriUnk00 *arg0, RWbatexturUnk00 *arg1, RWbatexturUnk00 *arg2, int arg3);

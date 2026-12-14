@@ -7,32 +7,6 @@
 #include "gameware/dltextur.h"
 #include "gameware/imports.h"
 
-typedef struct RWdlrendstUnk00 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0C;
-    int unk10;
-    int unk14;
-    unsigned int unk18;
-    GXColor unk1C;
-    int unk20;
-    float unk24;
-    float unk28;
-    float unk2C;
-    float unk30;
-    int unk34;
-    int unk38;
-    int unk3C;
-    int unk40;
-    int unk44;
-    int unk48;
-    unsigned char unk4C;
-    unsigned char unk4D;
-    unsigned char unk4E;
-    unsigned char unk4F;
-} RWdlrendstUnk00;
-
 RWdlrendstUnk00 _RwDlStateCache;
 RWbatexturUnk00 *_RwDlTexture;
 RWbarasterUnk00 *_RwDlRasterWhite;
@@ -51,10 +25,10 @@ void _rwDlRenderStateOpen(void)
     _RwDlStateCache.unk10 = 0;
     _RwDlStateCache.unk14 = 1;
     _RwDlStateCache.unk18 = 0;
-    _RwDlStateCache.unk1C.r = 0;
-    _RwDlStateCache.unk1C.g = 0;
-    _RwDlStateCache.unk1C.b = 0;
-    _RwDlStateCache.unk1C.a = 0;
+    _RwDlStateCache.unk1C[0] = 0;
+    _RwDlStateCache.unk1C[1] = 0;
+    _RwDlStateCache.unk1C[2] = 0;
+    _RwDlStateCache.unk1C[3] = 0;
     _RwDlStateCache.unk24 = 5.0f;
     _RwDlStateCache.unk28 = 10.0f;
     _RwDlStateCache.unk2C = 0.05f;
@@ -188,7 +162,7 @@ int _rwDlRenderStateFogEnable(int arg0)
 {
     if (arg0 != 0) {
         if (_RwDlStateCache.unk10 == 0) {
-            RWbacameraUnk04 *camera = ((RWbadeviceUnk06 *)RwEngineInstance)->unk00;
+            RWbacameraUnk04 *camera = ((RWbadeviceUnk05 *)RwEngineInstance)->unk00;
             if (camera != 0) {
                 if (_RwDlStateCache.unk20 == 0) {
                     _RwDlStateCache.unk28 = camera->unk84;
@@ -198,12 +172,12 @@ int _rwDlRenderStateFogEnable(int arg0)
                 _RwDlStateCache.unk30 = camera->unk84;
             }
             GXSetFog(_RwDlFogConvTable[_RwDlStateCache.unk14], _RwDlStateCache.unk24, _RwDlStateCache.unk28,
-                     _RwDlStateCache.unk2C, _RwDlStateCache.unk30, _RwDlStateCache.unk1C);
+                     _RwDlStateCache.unk2C, _RwDlStateCache.unk30, *(GXColor *)_RwDlStateCache.unk1C);
             _RwDlStateCache.unk10 = 1;
         }
     } else {
         if (_RwDlStateCache.unk10 != 0) {
-            GXSetFog(0, 5.0f, 10.0f, 0.05f, 10.0f, _RwDlStateCache.unk1C);
+            GXSetFog(0, 5.0f, 10.0f, 0.05f, 10.0f, *(GXColor *)_RwDlStateCache.unk1C);
             _RwDlStateCache.unk10 = 0;
         }
     }
@@ -213,14 +187,14 @@ int _rwDlRenderStateFogEnable(int arg0)
 static int _rwDlRenderStateFogColor(unsigned int arg0)
 {
     if (arg0 != _RwDlStateCache.unk18) {
-        RWbacameraUnk04 *camera = ((RWbadeviceUnk06 *)RwEngineInstance)->unk00;
+        RWbacameraUnk04 *camera = ((RWbadeviceUnk05 *)RwEngineInstance)->unk00;
 
-        _RwDlStateCache.unk1C.a = (arg0 >> 24) & 0xFF;
-        _RwDlStateCache.unk1C.r = (arg0 >> 16) & 0xFF;
-        _RwDlStateCache.unk1C.g = (arg0 >> 8) & 0xFF;
-        _RwDlStateCache.unk1C.b = arg0 & 0xFF;
+        _RwDlStateCache.unk1C[3] = (arg0 >> 24) & 0xFF;
+        _RwDlStateCache.unk1C[0] = (arg0 >> 16) & 0xFF;
+        _RwDlStateCache.unk1C[1] = (arg0 >> 8) & 0xFF;
+        _RwDlStateCache.unk1C[2] = arg0 & 0xFF;
         GXSetFog(_RwDlFogConvTable[_RwDlStateCache.unk14], camera->unk88, camera->unk84, camera->unk80, camera->unk84,
-                 _RwDlStateCache.unk1C);
+                 *(GXColor *)_RwDlStateCache.unk1C);
         _RwDlStateCache.unk18 = arg0;
     }
     return 1;
@@ -234,9 +208,9 @@ static int _rwDlRenderStateFogType(int arg0)
         if (arg0 != 1) {
             return 0;
         }
-        camera = ((RWbadeviceUnk06 *)RwEngineInstance)->unk00;
+        camera = ((RWbadeviceUnk05 *)RwEngineInstance)->unk00;
         GXSetFog(_RwDlFogConvTable[arg0], camera->unk88, camera->unk84, camera->unk80, camera->unk84,
-                 _RwDlStateCache.unk1C);
+                 *(GXColor *)_RwDlStateCache.unk1C);
         _RwDlStateCache.unk14 = arg0;
     }
     return 1;

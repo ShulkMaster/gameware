@@ -20,7 +20,7 @@
 #include "gameware/imports.h"
 
 enum {
-    stkEngineSize = 0x158
+    stkEngineSize = sizeof(RWbadeviceUnk05)
 };
 
 #ifdef GW_PLATFORM_GCN

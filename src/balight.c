@@ -5,25 +5,13 @@
 #include "gameware/version.h"
 #include "gameware/imports.h"
 
-static RWbatkregUnk00 lightTKList = {0x40, 0x40};
+static RWbatkregUnk00 lightTKList = {sizeof(RWbalightUnk03), sizeof(RWbalightUnk03)};
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 static RWbamemoryUnk00 _rpLightFreeList;
 static unsigned int _rpLightFreeListBlockSize = 0x20;
 static unsigned int _rpLightFreeListPreallocBlocks = 1;
 #endif
 static RWbalightUnk00 lightModule;
-
-#ifdef GW_PLATFORM_GCN
-enum {
-    stkFreeListAlign = 4
-};
-#endif
-
-#ifdef GW_PLATFORM_PS2
-enum {
-    stkFreeListAlign = 16
-};
-#endif
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3 && defined(GW_PLATFORM_GCN)
 static const float stkConeLimit = 1.57079637f;

@@ -620,7 +620,7 @@ static RWbatexturUnk00 *TextureDefaultFind(const char *arg0)
     walk = ((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk00.unk00;
     stop = &((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk00;
     while (walk != stop) {
-        owner = (RWbatexturUnk01 *)((unsigned char *)walk - 0x10);
+        owner = (RWbatexturUnk01 *)((unsigned char *)walk - GW_OFFSETOF(RWbatexturUnk01, unk10));
         hit = RwTexDictionaryFindNamedTexture(owner, arg0);
         if (hit) {
             return hit;
@@ -961,7 +961,7 @@ void *_rwTextureClose(void *arg0, int arg1, int arg2)
         stop = &((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk00;
         pending = walk != stop;
         while (walk != stop) {
-            owner = (RWbatexturUnk01 *)((unsigned char *)walk - 0x10);
+            owner = (RWbatexturUnk01 *)((unsigned char *)walk - GW_OFFSETOF(RWbatexturUnk01, unk10));
             after = walk->unk00;
             if (owner == dummyTexDict) {
                 RwTexDictionaryDestroy(dummyTexDict);

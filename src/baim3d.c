@@ -1,14 +1,10 @@
 #include "gameware/baim3d.h"
 #include "gameware/badevice.h"
 #include "gameware/baerr.h"
+#include "gameware/im3dpipe.h"
 #include "gameware/p2define.h"
 #include "gameware/version.h"
 #include "gameware/imports.h"
-
-int _rwIm3DCreatePlatformTransformPipeline(RWp2coreUnk01 **arg0);
-void _rwIm3DDestroyPlatformTransformPipeline(RWp2coreUnk01 **arg0);
-int _rwIm3DCreatePlatformRenderPipelines(RWp2coreUnk01 **arg0);
-void _rwIm3DDestroyPlatformRenderPipelines(RWp2coreUnk01 **arg0);
 
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
 RWp2coreUnk03 *RxNodeDefinitionGetImmInstance(void);
@@ -80,21 +76,21 @@ int RwIm3DRenderIndexedPrimitive(int arg0, unsigned short *arg1, int arg2)
         job->unk2C = arg2;
         switch (arg0) {
         case 3:
-            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04;
+            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[0];
             job->unk2C = arg2 - arg2 % 3;
             break;
         case 5:
-            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk08;
+            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[1];
             break;
         case 4:
-            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk0C;
+            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[2];
             break;
         case 1:
-            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk10;
+            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[3];
             job->unk2C = arg2 - arg2 % 2;
             break;
         case 2:
-            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk14;
+            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[4];
             break;
         default:
             fault.unk00 = 1;
@@ -131,19 +127,19 @@ int RwIm3DRenderPrimitive(int arg0)
         job->unk2C = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->batch.unk00;
         switch (arg0) {
         case 3:
-            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04;
+            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[0];
             break;
         case 5:
-            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk08;
+            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[1];
             break;
         case 4:
-            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk0C;
+            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[2];
             break;
         case 1:
-            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk10;
+            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[3];
             break;
         case 2:
-            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk14;
+            job->unk20 = ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[4];
             break;
         default:
             fault.unk00 = 1;
@@ -189,19 +185,19 @@ RWp2coreUnk01 *RwIm3DSetRenderPipeline(RWp2coreUnk01 *arg0, int arg1)
     if (arg0 != 0) {
         switch (arg1) {
         case 3:
-            ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04 = arg0;
+            ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[0] = arg0;
             return arg0;
         case 5:
-            ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk08 = arg0;
+            ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[1] = arg0;
             return arg0;
         case 4:
-            ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk0C = arg0;
+            ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[2] = arg0;
             return arg0;
         case 1:
-            ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk10 = arg0;
+            ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[3] = arg0;
             return arg0;
         case 2:
-            ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk14 = arg0;
+            ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[4] = arg0;
             return arg0;
         case 6:
             ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk18 = arg0;
@@ -215,75 +211,75 @@ RWp2coreUnk01 *RwIm3DSetRenderPipeline(RWp2coreUnk01 *arg0, int arg1)
     } else {
         switch (arg1) {
         case 3:
-            if (((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04 != 0) {
-                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04 =
-                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04;
+            if (((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04[0] != 0) {
+                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[0] =
+                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04[0];
             } else {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04 = 0;
+                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[0] = 0;
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04 =
-                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04;
+                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[0] =
+                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04[0];
 #endif
             }
-            return ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04;
+            return ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[0];
         case 5:
-            if (((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk08 != 0) {
-                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk08 =
-                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk08;
+            if (((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04[1] != 0) {
+                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[1] =
+                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04[1];
             } else {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk08 = 0;
+                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[1] = 0;
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk08 =
-                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk08;
+                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[1] =
+                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04[1];
 #endif
             }
-            return ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk08;
+            return ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[1];
         case 4:
-            if (((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk0C != 0) {
-                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk0C =
-                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk0C;
+            if (((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04[2] != 0) {
+                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[2] =
+                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04[2];
             } else {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk0C = 0;
+                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[2] = 0;
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk0C =
-                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk0C;
+                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[2] =
+                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04[2];
 #endif
             }
-            return ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk0C;
+            return ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04[2];
         case 1:
-            if (((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk10 != 0) {
-                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk10 =
-                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk10;
+            if (((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04[3] != 0) {
+                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[3] =
+                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04[3];
             } else {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk10 = 0;
+                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[3] = 0;
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk10 =
-                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk10;
+                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[3] =
+                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04[3];
 #endif
             }
-            return ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk10;
+            return ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04[3];
         case 2:
-            if (((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk14 != 0) {
-                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk14 =
-                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk14;
+            if (((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04[4] != 0) {
+                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[4] =
+                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04[4];
             } else {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk14 = 0;
+                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[4] = 0;
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk14 =
-                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk14;
+                ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[4] =
+                    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04[4];
 #endif
             }
-            return ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk14;
+            return ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04[4];
         case 6:
             if (((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk18 != 0) {
                 ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk18 =
@@ -311,22 +307,22 @@ RWp2coreUnk01 *RwIm3DSetRenderPipeline(RWp2coreUnk01 *arg0, int arg1)
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
 static inline void fn_dropRenderPipes(void)
 {
-    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04 = 0;
-    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk08 = 0;
-    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk0C = 0;
-    if (((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04 != 0) {
-        _rxPipelineDestroy(((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04);
+    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[0] = 0;
+    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[1] = 0;
+    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[2] = 0;
+    if (((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04[0] != 0) {
+        _rxPipelineDestroy(((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04[0]);
     }
-    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04 = 0;
-    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk08 = 0;
-    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk0C = 0;
-    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk10 = 0;
-    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk14 = 0;
-    if (((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk10 != 0) {
-        _rxPipelineDestroy(((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk10);
+    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04[0] = 0;
+    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04[1] = 0;
+    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04[2] = 0;
+    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[3] = 0;
+    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[4] = 0;
+    if (((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04[3] != 0) {
+        _rxPipelineDestroy(((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04[3]);
     }
-    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk10 = 0;
-    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk14 = 0;
+    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04[3] = 0;
+    ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04[4] = 0;
 }
 
 static inline RWp2coreUnk01 *fn_buildTrianglePipe(void)
@@ -391,7 +387,7 @@ static int Im3DCreateGenericRenderPipelines(void)
     RWp2coreUnk01 *tris;
     RWp2coreUnk01 *lines;
 
-    slots = &((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04;
+    slots = &((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->stock.unk04[0];
     slots[0] = 0;
     slots[1] = 0;
     slots[2] = 0;
@@ -407,7 +403,7 @@ static int Im3DCreateGenericRenderPipelines(void)
             slots[2] = tris;
             slots[3] = lines;
             slots[4] = lines;
-            slots = &((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04;
+            slots = &((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->live.unk04[0];
             slots[0] = tris;
             slots[1] = tris;
             slots[2] = tris;
@@ -448,7 +444,7 @@ static inline int fn_buildTransformPipe(void)
 
 void *_rwIm3DClose(void *arg0, int arg1, int arg2)
 {
-    _rwIm3DDestroyPlatformRenderPipelines(&((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04);
+    _rwIm3DDestroyPlatformRenderPipelines(((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04);
     _rwIm3DDestroyPlatformTransformPipeline(&((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk00);
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
     fn_dropRenderPipes();
@@ -483,7 +479,7 @@ void *_rwIm3DOpen(void *arg0, int arg1, int arg2)
     }
     if (good != 0) {
         good = _rwIm3DCreatePlatformRenderPipelines(
-            &((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04);
+            ((RWbaim3dUnk04 *)&RwEngineInstance[_rwIm3DModule.unk00])->preset.unk04);
     }
     if (good != 0) {
         return arg0;

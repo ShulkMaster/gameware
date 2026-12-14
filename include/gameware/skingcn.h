@@ -36,14 +36,6 @@ typedef struct RWskingcnUnk00 {
 } RWskingcnUnk00;
 
 typedef struct RWskingcnUnk01 {
-    char unk00 : 1;
-    char unk01 : 1;
-    char unk02 : 1;
-    char unk03 : 1;
-    char unk04 : 1;
-} RWskingcnUnk01;
-
-typedef struct RWskingcnUnk02 {
     void *unk00;
     void *unk04;
     void *unk08;
@@ -52,7 +44,7 @@ typedef struct RWskingcnUnk02 {
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1C;
-} RWskingcnUnk02;
+} RWskingcnUnk01;
 
 extern RWskingcnUnk00 _rpSkinGlobals;
 
