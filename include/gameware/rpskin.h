@@ -10,7 +10,7 @@
 #include "gameware/rphanim.h"
 
 typedef struct RWrpskinUnk02 {
-    unsigned int unk00[4];
+    float unk00[4];
 } RWrpskinUnk02;
 
 typedef struct RWrpskinUnk00 {

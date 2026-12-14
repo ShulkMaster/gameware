@@ -2,14 +2,8 @@
 #include "gameware/bapipe.h"
 #include "gameware/badevice.h"
 #include "gameware/p2define.h"
+#include "gameware/wrldpipe.h"
 #include "gameware/version.h"
-
-int _rpCreatePlatformMaterialPipelines(void);
-void _rpDestroyPlatformMaterialPipelines(void);
-int _rpCreatePlatformAtomicPipelines(void);
-void _rpDestroyPlatformAtomicPipelines(void);
-int _rpCreatePlatformWorldSectorPipelines(void);
-void _rpDestroyPlatformWorldSectorPipelines(void);
 
 #ifdef GW_PLATFORM_PS2
 int fn_buildIm3DPipes(void);

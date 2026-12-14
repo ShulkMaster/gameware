@@ -199,6 +199,7 @@ int RwStreamFindChunk(void *arg0, unsigned int arg1, unsigned int *arg2, unsigne
 
 void *RwMemLittleEndian32(void *arg0, unsigned int arg1)
 {
+#ifdef GW_PLATFORM_GCN
     unsigned int *word = arg0;
 
     arg1 /= sizeof(word[0]);
@@ -207,11 +208,13 @@ void *RwMemLittleEndian32(void *arg0, unsigned int arg1)
         word++;
         arg1--;
     }
+#endif
     return arg0;
 }
 
 void *RwMemLittleEndian16(void *arg0, unsigned int arg1)
 {
+#ifdef GW_PLATFORM_GCN
     unsigned short *half = arg0;
 
     arg1 /= sizeof(half[0]);
@@ -220,11 +223,13 @@ void *RwMemLittleEndian16(void *arg0, unsigned int arg1)
         half++;
         arg1--;
     }
+#endif
     return arg0;
 }
 
 void *RwMemNative32(void *arg0, unsigned int arg1)
 {
+#ifdef GW_PLATFORM_GCN
     unsigned int *word = arg0;
 
     arg1 /= sizeof(word[0]);
@@ -233,6 +238,7 @@ void *RwMemNative32(void *arg0, unsigned int arg1)
         word++;
         arg1--;
     }
+#endif
     return arg0;
 }
 
@@ -299,9 +305,7 @@ void *RwStreamReadReal(void *arg0, float *arg1, unsigned int arg2)
         RwErrorSet(&err);
         return 0;
     }
-#ifdef GW_PLATFORM_GCN
     RwMemNative32(arg1, arg2);
-#endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
     RwMemFloat32ToReal(arg1, arg2);
 #endif
@@ -321,8 +325,6 @@ void *RwStreamReadInt32(void *arg0, int *arg1, unsigned int arg2)
         RwErrorSet(&err);
         return 0;
     }
-#ifdef GW_PLATFORM_GCN
     RwMemNative32(arg1, arg2);
-#endif
     return arg0;
 }

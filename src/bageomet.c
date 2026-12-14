@@ -11,7 +11,7 @@
 #include "gameware/imports.h"
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-RWbatkregUnk00 geometryTKList = {0x60, 0x60};
+RWbatkregUnk00 geometryTKList = {sizeof(RWbageometUnk00), sizeof(RWbageometUnk00)};
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
 RWbatkregUnk00 geometryTKList = {0x6C, 0x6C};
@@ -427,7 +427,7 @@ RWbageometUnk00 *RpGeometryCreate(int arg0, int arg1, unsigned int arg2)
         cursor = (unsigned char *)made + geometryTKList.unk00;
         if (mode & 8) {
             if (arg0 != 0) {
-                made->unk30 = (unsigned int *)cursor;
+                made->unk30 = (RWbaimageUnk01 *)cursor;
                 cursor += arg0 * 4;
             }
         }
@@ -516,7 +516,7 @@ RWbageometUnk00 *RpGeometryStreamRead(void *arg0)
 {
     unsigned int stamp;
     RWbageometUnk05 rec;
-    RWbamateriUnk02 surface;
+    RWbamateriUnk01 surface;
     RWbageometUnk06 targetRec;
     RWbaerrUnk01 headErr;
     RWbaerrUnk01 listErr;

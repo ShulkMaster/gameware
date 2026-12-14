@@ -23,18 +23,6 @@ static unsigned int _rpAtomicFreeListPreallocBlocks = 1;
 static unsigned int _rpClumpFreeListBlockSize = 0x80;
 static unsigned int _rpClumpFreeListPreallocBlocks = 1;
 
-#ifdef GW_PLATFORM_GCN
-enum {
-    stkFreeListAlign = 4
-};
-#endif
-
-#ifdef GW_PLATFORM_PS2
-enum {
-    stkFreeListAlign = 16
-};
-#endif
-
 static void ClumpTidyDestroyClump(void *arg0, void *arg1)
 {
     RpClumpDestroy(arg0);
@@ -71,7 +59,7 @@ void *_rpWriteAtomicRights(void *stream, int binaryLength, void *object, int off
 
 int _rpSizeAtomicRights(void *object, int offset, int size)
 {
-    RWbaclumpUnk00 *atomic = (RWbaclumpUnk00 *)object;
+    RWbaclumpUnk00 *atomic = object;
 
     if (atomic->unk6C && atomic->unk6C->unk2C) {
         return 8;
@@ -310,7 +298,7 @@ RWbaclumpUnk01 *RpClumpRender(RWbaclumpUnk01 *arg0)
     RWbaframeUnk01 *end = &arg0->unk08;
 
     while (link != end) {
-        RWbaclumpUnk00 *atomic = (RWbaclumpUnk00 *)((char *)link - 0x40);
+        RWbaclumpUnk00 *atomic = (RWbaclumpUnk00 *)((char *)link - GW_OFFSETOF(RWbaclumpUnk00, unk40));
 
         if (((RWbatypehfUnk00 *)atomic)->unk00[2] & 4) {
             RwFrameGetLTM(((RWbatypehfUnk00 *)atomic)->unk04);
@@ -330,7 +318,7 @@ RWbaclumpUnk01 *RpClumpForAllAtomics(RWbaclumpUnk01 *clump, RWCBDestroyClumpAtom
     while (link != terminator) {
         RWbaframeUnk01 *next;
         RWbaclumpUnk00 *atomic;
-        atomic = (RWbaclumpUnk00 *)((unsigned char *)link - 0x40);
+        atomic = (RWbaclumpUnk00 *)((unsigned char *)link - GW_OFFSETOF(RWbaclumpUnk00, unk40));
         next = link->unk00;
         if (callback(atomic, data) == 0) {
             return clump;

@@ -5,22 +5,10 @@
 #include "gameware/version.h"
 
 static RWbaframeUnk02 frameModule;
-RWbatkregUnk00 frameTKList = {0xA4, 0xA4};
+RWbatkregUnk00 frameTKList = {sizeof(RWbaframeUnk00), sizeof(RWbaframeUnk00)};
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 static unsigned int _rwFrameFreeListBlockSize = 0x32;
 static unsigned int _rwFrameFreeListPreallocBlocks = 1;
-#endif
-
-#ifdef GW_PLATFORM_GCN
-enum {
-    stkFreeListAlign = 4
-};
-#endif
-
-#ifdef GW_PLATFORM_PS2
-enum {
-    stkFreeListAlign = 16
-};
 #endif
 
 void *_rwFrameOpen(void *arg0, int arg1, int arg2)
@@ -43,9 +31,9 @@ void *_rwFrameOpen(void *arg0, int arg1, int arg2)
     if (((RWbaframeUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00 == 0) {
         return 0;
     }
-    ((RWbadeviceUnk04 *)RwEngineInstance)->unkBC.unk00 = &((RWbadeviceUnk04 *)RwEngineInstance)->unkBC;
-    tail = &((RWbadeviceUnk04 *)RwEngineInstance)->unkBC;
-    ((RWbadeviceUnk04 *)RwEngineInstance)->unkBC.unk04 = tail;
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unkBC.unk00 = &((RWbadeviceUnk05 *)RwEngineInstance)->unkBC;
+    tail = &((RWbadeviceUnk05 *)RwEngineInstance)->unkBC;
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unkBC.unk04 = tail;
     frameModule.unk04 += 1;
     return arg0;
 }
@@ -200,11 +188,11 @@ RWbaframeUnk00 *RwFrameUpdateObjects(RWbaframeUnk00 *arg0)
     RWbaframeUnk01 *link;
 
     if ((state & 3) == 0) {
-        arg0->unkA0->unk08.unk00 = ((RWbadeviceUnk04 *)RwEngineInstance)->unkBC.unk00;
-        arg0->unkA0->unk08.unk04 = &((RWbadeviceUnk04 *)RwEngineInstance)->unkBC;
-        ((RWbadeviceUnk04 *)RwEngineInstance)->unkBC.unk00->unk04 = &arg0->unkA0->unk08;
+        arg0->unkA0->unk08.unk00 = ((RWbadeviceUnk05 *)RwEngineInstance)->unkBC.unk00;
+        arg0->unkA0->unk08.unk04 = &((RWbadeviceUnk05 *)RwEngineInstance)->unkBC;
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unkBC.unk00->unk04 = &arg0->unkA0->unk08;
         link = &arg0->unkA0->unk08;
-        ((RWbadeviceUnk04 *)RwEngineInstance)->unkBC.unk00 = link;
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unkBC.unk00 = link;
     }
     arg0->unkA0->unk03 = state | 3;
     arg0->unk03 = ((RWbaframeUnk00 *)arg0)->unk03 | 0xC;

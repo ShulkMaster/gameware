@@ -123,15 +123,15 @@ int _rwFrameSyncDirty(void)
     RWbaframeUnk00 *root;
     RWbaframeUnk01 *empty;
 
-    node = ((RWbadeviceUnk04 *)RwEngineInstance)->unkBC.unk00;
-    head = &((RWbadeviceUnk04 *)RwEngineInstance)->unkBC;
+    node = ((RWbadeviceUnk05 *)RwEngineInstance)->unkBC.unk00;
+    head = &((RWbadeviceUnk05 *)RwEngineInstance)->unkBC;
     for (; node != head; node = node->unk00) {
         root = (RWbaframeUnk00 *)((unsigned char *)node - 8);
         FrameSyncHierarchy(root);
     }
-    ((RWbadeviceUnk04 *)RwEngineInstance)->unkBC.unk00 = &((RWbadeviceUnk04 *)RwEngineInstance)->unkBC;
-    empty = &((RWbadeviceUnk04 *)RwEngineInstance)->unkBC;
-    ((RWbadeviceUnk04 *)RwEngineInstance)->unkBC.unk04 = empty;
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unkBC.unk00 = &((RWbadeviceUnk05 *)RwEngineInstance)->unkBC;
+    empty = &((RWbadeviceUnk05 *)RwEngineInstance)->unkBC;
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unkBC.unk04 = empty;
     return 1;
 }
 

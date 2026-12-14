@@ -239,14 +239,14 @@ static RWbameshopUnk02 **TriStripBinEntryArrayCreate(unsigned int arg0, RWbamesh
 
     polys = 0;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    polys = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0 * 4, 0x30502);
-    arg1->unk00 = RwFreeListCreate(0x24, arg0, 4, 0x30502);
-    arg1->unk04 = RwFreeListCreate(0x10, arg0 / 2 + 1, 4, 0x30502);
+    polys = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0 * sizeof(RWbameshopUnk02 *), 0x30502);
+    arg1->unk00 = RwFreeListCreate(sizeof(RWbameshopUnk02), arg0, 4, 0x30502);
+    arg1->unk04 = RwFreeListCreate(sizeof(RWbameshopUnk01), arg0 / 2 + 1, 4, 0x30502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    polys = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0 * 4);
-    arg1->unk00 = RwFreeListCreate(0x24, arg0, 0);
-    arg1->unk04 = RwFreeListCreate(0x10, arg0 / 2 + 1, 0);
+    polys = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0 * sizeof(RWbameshopUnk02 *));
+    arg1->unk00 = RwFreeListCreate(sizeof(RWbameshopUnk02), arg0, 0);
+    arg1->unk04 = RwFreeListCreate(sizeof(RWbameshopUnk01), arg0 / 2 + 1, 0);
 #endif
     for (i = 0; i < arg0; i++) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
@@ -908,10 +908,10 @@ static RWbameshUnk01 *TriStripMeshGenerate(RWbameshUnk03 *arg0, int arg1, int ar
     built = 0;
     groups = 0;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    order = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0->unk04 * 4, 0x10502);
+    order = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0->unk04 * sizeof(RWbameshUnk04 *), 0x10502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    order = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0->unk04 * 4);
+    order = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0->unk04 * sizeof(RWbameshUnk04 *));
 #endif
     if (order == 0) {
         return 0;
@@ -919,7 +919,7 @@ static RWbameshUnk01 *TriStripMeshGenerate(RWbameshUnk03 *arg0, int arg1, int ar
     for (i = 0; i < arg0->unk04; i++) {
         order[i] = arg0->unk08 + i;
     }
-    qsort(order, arg0->unk04, 4, SortPolygons);
+    qsort(order, arg0->unk04, sizeof(RWbameshUnk04 *), SortPolygons);
     groupCount = 1;
     if (arg0->unk04 >= 2) {
         mat = order[0]->unk08;
@@ -931,12 +931,12 @@ static RWbameshUnk01 *TriStripMeshGenerate(RWbameshUnk03 *arg0, int arg1, int ar
         }
     }
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    built = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(groupCount * 4, 0x1010502);
-    groups = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(groupCount * 12, 0x10502);
+    built = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(groupCount * sizeof(RWbameshUnk05 *), 0x1010502);
+    groups = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(groupCount * sizeof(RWbameshUnk05), 0x10502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    built = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(groupCount * 4);
-    groups = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(groupCount * 12);
+    built = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(groupCount * sizeof(RWbameshUnk05 *));
+    groups = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(groupCount * sizeof(RWbameshUnk05));
 #endif
     groupsSeen = groupCount;
     groupCount = 1;
@@ -956,10 +956,10 @@ static RWbameshUnk01 *TriStripMeshGenerate(RWbameshUnk03 *arg0, int arg1, int ar
     }
     groups[groupCount - 1].unk04 = arg0->unk04 - groups[groupCount - 1].unk04;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    ((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04 = RwFreeListCreate(0x10, arg0->unk04 / 10 + 5, 4, 0x10502);
+    ((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04 = RwFreeListCreate(sizeof(RWbameshopUnk04), arg0->unk04 / 10 + 5, 4, 0x10502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    ((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04 = RwFreeListCreate(0x10, arg0->unk04 / 10 + 5, 0);
+    ((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04 = RwFreeListCreate(sizeof(RWbameshopUnk04), arg0->unk04 / 10 + 5, 0);
 #endif
     stripsSeen = 0;
     cursor = order;
@@ -1065,16 +1065,16 @@ RWbameshUnk01 *_rpTriListMeshGenerate(RWbameshUnk03 *arg0, void *arg1)
     RWbaerrUnk01 orderErr;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    order = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0->unk04 * 4, 0x10502);
+    order = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0->unk04 * sizeof(RWbameshUnk04 *), 0x10502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    order = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0->unk04 * 4);
+    order = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0->unk04 * sizeof(RWbameshUnk04 *));
 #endif
     if (order != 0) {
         for (i = 0; i < arg0->unk04; i++) {
             order[i] = arg0->unk08 + i;
         }
-        qsort(order, arg0->unk04, 4, SortPolygons);
+        qsort(order, arg0->unk04, sizeof(RWbameshUnk04 *), SortPolygons);
         count = 1;
         if (arg0->unk04 >= 2) {
             mat = order[0]->unk08;
@@ -1126,7 +1126,7 @@ RWbameshUnk01 *_rpTriListMeshGenerate(RWbameshUnk03 *arg0, void *arg1)
         return head;
     }
     orderErr.unk00 = 2;
-    orderErr.unk04 = _rwerror(0x80000013, arg0->unk04 * 4);
+    orderErr.unk04 = _rwerror(0x80000013, arg0->unk04 * sizeof(RWbameshUnk04 *));
     RwErrorSet(&orderErr);
     return 0;
 }

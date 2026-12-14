@@ -17,7 +17,7 @@
 #include "gameware/imports.h"
 
 static RWbamemoryUnk00 _rpWorldListFreeList;
-RWbatkregUnk00 worldTKList = {0x70, 0x70};
+RWbatkregUnk00 worldTKList = {sizeof(RWbaworldUnk00), sizeof(RWbaworldUnk00)};
 static RWbaworldUnk06 worldModule;
 
 static RWbasectorUnk01 *WorldFindSector(RWbasectorUnk01 *arg0, void *arg1)
@@ -282,8 +282,8 @@ RWbasectorUnk01 *_rpSectorDefaultRenderCallBack(RWbasectorUnk01 *arg0)
     }
     if (arg0->renderPipe != 0) {
         pipe = arg0->renderPipe;
-    } else if (((RWbadeviceUnk06 *)RwEngineInstance)->unk04->renderPipe != 0) {
-        pipe = ((RWbadeviceUnk06 *)RwEngineInstance)->unk04->renderPipe;
+    } else if (((RWbadeviceUnk05 *)RwEngineInstance)->unk04->renderPipe != 0) {
+        pipe = ((RWbadeviceUnk05 *)RwEngineInstance)->unk04->renderPipe;
     } else {
         pipe = ((RWp2coreUnk00 *)&RwEngineInstance[_rxPipelineGlobalsOffset])->unk40;
     }
@@ -541,7 +541,7 @@ RWbaworldUnk00 *RpWorldForAllLights(RWbaworldUnk00 *arg0, RWCBWorldLight arg1, v
         node = arg0->unk3C.unk00;
         head = &arg0->unk3C;
         for (; head != node; node = after) {
-            globalLight = (RWbalightUnk03 *)((char *)node - 0x34);
+            globalLight = (RWbalightUnk03 *)((char *)node - GW_OFFSETOF(RWbalightUnk03, unk34));
             after = node->unk00;
             if (arg1(globalLight, arg2) == 0) {
                 return arg0;
@@ -552,7 +552,7 @@ RWbaworldUnk00 *RpWorldForAllLights(RWbaworldUnk00 *arg0, RWCBWorldLight arg1, v
         node = arg0->unk34.unk00;
         head = &arg0->unk34;
         for (; head != node; node = after) {
-            localLight = (RWbalightUnk03 *)((char *)node - 0x34);
+            localLight = (RWbalightUnk03 *)((char *)node - GW_OFFSETOF(RWbalightUnk03, unk34));
             after = node->unk00;
             if (arg1(localLight, arg2) == 0) {
                 return arg0;

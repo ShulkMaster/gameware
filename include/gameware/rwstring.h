@@ -58,10 +58,6 @@ typedef struct RWrwstringUnk00 {
 #endif
 } RWrwstringUnk00;
 
-enum {
-    stkStringTable = 0xF0
-};
-
 int _rwStringOpen(void);
 void _rwStringClose(void);
 unsigned int _rwStringStreamGetSize(const char *arg0);

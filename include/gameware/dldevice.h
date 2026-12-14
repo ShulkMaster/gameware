@@ -59,7 +59,6 @@ extern int _RwGameCubeVideoMode;
 extern int _RwDlFifoSize;
 extern void *_RwDl_FIFO_XFB;
 extern unsigned char *_RwDlDefaultFifo;
-extern struct GXFifoObj *_RwDlDefaultFifoObj;
 extern unsigned char *_RwGCXFB1;
 extern unsigned char *_RwGCXFB2;
 extern unsigned char *_RwGCXFBCopy;
@@ -72,6 +71,8 @@ int _rwDlCameraClear(void *arg0, void *arg1, int arg2);
 int _rwDlCameraBeginUpdate(void *arg0, void *arg1, int arg2);
 int _rwDlCameraEndUpdate(void *arg0, void *arg1, int arg2);
 int _rwDlRasterShowRaster(void *arg0, void *arg1, int arg2);
+struct RWbarasterUnk00;
+
 void RwGameCubeCameraTextureFlush(struct RWbarasterUnk00 *arg0, int arg1);
 void RwGameCubeGetXFBs(void **arg0, void **arg1);
 

@@ -63,5 +63,8 @@ extern int RtAnimInterpolatorInfoBlockNumEntries;
 extern RWbamemoryUnk00 *RtAnimAnimationFreeList;
 
 int RtAnimInitialize(void);
+int RtAnimRegisterInterpolationScheme(const RWrtanimUnk01 *arg0);
+RWrtanimUnk02 *RtAnimInterpolatorCreate(int arg0, int arg1);
+void RtAnimInterpolatorDestroy(RWrtanimUnk02 *arg0);
 
 #endif

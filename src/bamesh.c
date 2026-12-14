@@ -23,10 +23,10 @@ static int MeshFreeListsCreate(void)
     int made;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    MeshStatic[0] = RwFreeListCreate(0xC, 0x32, 4, 0x40502);
+    MeshStatic[0] = RwFreeListCreate(sizeof(RWbameshUnk03), 0x32, 4, 0x40502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    MeshStatic[0] = RwFreeListCreate(0xC, 0x32, 0);
+    MeshStatic[0] = RwFreeListCreate(sizeof(RWbameshUnk03), 0x32, 0);
 #endif
     made = 0 != MeshStatic[0];
     return made;
