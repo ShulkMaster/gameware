@@ -1,7 +1,7 @@
 #include "gameware/vtools.h"
 
 void _rwGCNVertexBufferFill(RWvtxdescUnk00 *arg0, RWvbufferUnk01 *arg1, RWvtoolsUnk00 *arg2, int arg3,
-                            RWgeominstUnk00 *arg4)
+                            RWbavectorUnk02 *arg4)
 {
     unsigned int element;
     unsigned int entry;

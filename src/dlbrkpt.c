@@ -222,7 +222,7 @@ void MWY_GCN_RW_ActivateGxBreakPtQueue(void)
         if (RwGxBreakPt_Q.unk0C < stkQueueMinimum) {
             RwGxBreakPt_Q.unk0C = stkQueueMinimum;
         }
-        RwGxBreakPt_Q.unk1C = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(
+        RwGxBreakPt_Q.unk1C = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(
             sizeof(RWdlbrkptUnk01) * RwGxBreakPt_Q.unk0C, 0x40411);
         memset(RwGxBreakPt_Q.unk1C, 0, sizeof(RWdlbrkptUnk01) * RwGxBreakPt_Q.unk0C);
         oldBreak = GXSetBreakPtCallback(MWY_GCN_RW_GxBreakPtCallback_General);

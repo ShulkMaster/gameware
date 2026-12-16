@@ -4,7 +4,7 @@
 #include "gameware/vbuffer.h"
 #include "gameware/imports.h"
 
-static RWvtxfmtUnk02 _RpVtxFmtModule;
+static RWbatkregUnk02 _RpVtxFmtModule;
 static RWvtxfmtUnk00 _RpDlVtxFmtDefault;
 int _rpDlWorldVtxFmtOffset;
 int _rpDlGeomVtxFmtOffset;
@@ -106,11 +106,11 @@ int _rpDlVtxFmtPluginAttach(void)
     if (registered < 0) {
         return 0;
     }
-    _rpDlGeomVtxFmtOffset = RpGeometryRegisterPlugin(4, 0x511, _rxDlVertexFmtConst, _rxDlVertexFmtDest, 0);
+    _rpDlGeomVtxFmtOffset = RpGeometryRegisterPlugin(sizeof(RWvtxfmtUnk01), 0x511, _rxDlVertexFmtConst, _rxDlVertexFmtDest, 0);
     if (_rpDlGeomVtxFmtOffset < 0) {
         return 0;
     }
-    _rpDlWorldVtxFmtOffset = RpWorldRegisterPlugin(4, 0x511, _rxDlVertexFmtConst, _rxDlVertexFmtDest, 0);
+    _rpDlWorldVtxFmtOffset = RpWorldRegisterPlugin(sizeof(RWvtxfmtUnk01), 0x511, _rxDlVertexFmtConst, _rxDlVertexFmtDest, 0);
     if (_rpDlWorldVtxFmtOffset < 0) {
         return 0;
     }
@@ -160,7 +160,7 @@ void RpGameCubeVtxFmtInit(RWvtxfmtUnk00 *arg0)
 
 RWvtxfmtUnk00 *RpGameCubeVtxFmtCreate(void)
 {
-    RWvtxfmtUnk00 *made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(0x18, 0x3050D);
+    RWvtxfmtUnk00 *made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(sizeof(RWvtxfmtUnk00), 0x3050D);
 
     RpGameCubeVtxFmtInit(made);
     return made;
@@ -169,7 +169,7 @@ RWvtxfmtUnk00 *RpGameCubeVtxFmtCreate(void)
 void RpGameCubeVtxFmtDestroy(RWvtxfmtUnk00 *arg0)
 {
     if (arg0->unk16 == 1) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0);
     } else {
         arg0->unk16 -= 1;
     }

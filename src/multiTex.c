@@ -11,13 +11,8 @@
 void *RwStreamReadInt32(void *arg0, int *arg1, unsigned int arg2);
 void *RwStreamWriteInt32(void *arg0, const int *arg1, unsigned int arg2);
 
-enum {
-    stkEngineBlockSize = 24,
-    stkRegEntriesSize = 0xa0
-};
-
 RWmultiTexUnk01 RegEntries[10];
-RWmultiTexUnk00 _rpMultiTextureModule = { 0, 0 };
+RWbatkregUnk02 _rpMultiTextureModule = { 0, 0 };
 
 static void *MultiTextureOpen(void *engine, int offset, int size)
 {
@@ -38,8 +33,8 @@ static RWmultiTexUnk02 *MultiTextureCreate(RWmultiTexUnk01 *entry, int effect)
     unsigned int size;
     RWmultiTexUnk02 *made;
 
-    size = entry->unk0C + 0x38;
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(size, 0x103012C);
+    size = entry->unk0C + sizeof(RWmultiTexUnk02);
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(size, 0x103012C);
     if (made == 0) {
         RWbaerrUnk01 err;
 
@@ -52,7 +47,7 @@ static RWmultiTexUnk02 *MultiTextureCreate(RWmultiTexUnk01 *entry, int effect)
     made->unk00 = entry;
     made->unk04 = effect;
     if (entry->unk0C != 0) {
-        made->unk34 = (char *)made + 0x38;
+        made->unk34 = made + 1;
     }
     return made;
 }
@@ -71,12 +66,12 @@ static void MultiTextureDestroy(RWmultiTexUnk02 *arg0)
         RpMTEffectDestroy(arg0->unk30);
         arg0->unk30 = 0;
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0);
 }
 
 static void *MultiTextureConstructor(void *arg0, int arg1, int arg2)
 {
-    int *slot = (int *)((char *)arg0 + arg1);
+    RWmultiTexUnk02 **slot = (RWmultiTexUnk02 **)((char *)arg0 + arg1);
     slot[0] = 0;
     return arg0;
 }
@@ -230,8 +225,8 @@ int _rpMultiTexturePluginAttach(void)
     if (_rpMTEffectSystemInit() == 0) {
         return 0;
     }
-    memset(RegEntries, 0, stkRegEntriesSize);
-    _rpMultiTextureModule.unk00 = RwEngineRegisterPlugin(stkEngineBlockSize, 0x12c, MultiTextureOpen, MultiTextureClose);
+    memset(RegEntries, 0, sizeof(RegEntries));
+    _rpMultiTextureModule.unk00 = RwEngineRegisterPlugin(sizeof(RWmultiTexEffectUnk03), 0x12c, MultiTextureOpen, MultiTextureClose);
     if (_rpMultiTextureModule.unk00 < 0) {
         return 0;
     } else {
@@ -304,13 +299,13 @@ unsigned int RpMultiTextureGetCoords(RWmultiTexUnk02 *multiTex, int index)
     return multiTex->unk28[index];
 }
 
-void *RpMaterialGetMultiTexture(void *arg0, int arg1)
+RWmultiTexUnk02 *RpMaterialGetMultiTexture(RWbamateriUnk00 *arg0, int arg1)
 {
     RWmultiTexUnk01 *entry = &RegEntries[arg1];
-    void **slot;
+    RWmultiTexUnk02 **slot;
 
     if (entry->unk04 != 0) {
-        slot = (void **)((char *)arg0 + entry->unk08);
+        slot = (RWmultiTexUnk02 **)((char *)arg0 + entry->unk08);
         return *slot;
     }
     return 0;

@@ -1,6 +1,7 @@
 #include "gameware/nodeGameCubeWorldSectorAllInOne.h"
 #include "gameware/badevice.h"
 #include "gameware/baworld.h"
+#include "gameware/baworobj.h"
 #include "gameware/baresour.h"
 #include "gameware/gclights.h"
 #include "gameware/instanceworld.h"
@@ -34,12 +35,12 @@ RWp2coreUnk01 *_rpDlSectorPipelineCreate(unsigned int arg0, int arg1, RWCBAllInO
 
 void *_rxGCSectorDefaultLightingCallback(void *arg0, RWgcpipeUnk00 *arg1)
 {
-    RWbaframeUnk01 *link;
+    RWbamemoryUnk01 *link;
     RWbasectorUnk01 *sector;
     RWbalightUnk03 *source;
-    RWnodeGameCubeWorldSectorAllInOneUnk00 *entry;
+    RWbaworobjUnk04 *entry;
     unsigned int flags;
-    RWbaframeUnk01 *stop;
+    RWbamemoryUnk01 *stop;
 
     arg1->unk20 = 0;
     arg1->unk0C.unk00 = 0.0f;
@@ -56,7 +57,7 @@ void *_rxGCSectorDefaultLightingCallback(void *arg0, RWgcpipeUnk00 *arg1)
         link = sector->unk40.unk00;
         stop = &sector->unk40;
         while (link != stop) {
-            entry = (RWnodeGameCubeWorldSectorAllInOneUnk00 *)link;
+            entry = (RWbaworobjUnk04 *)link;
             source = entry->unk08;
             if (source != 0 && (((RWbatypehfUnk00 *)source)->unk00[2] & 2) != 0) {
                 _rwGCLightsLocalEnable(source, arg1);
@@ -178,7 +179,7 @@ RWp2coreUnk03 *RxNodeDefinitionGetGameCubeWorldSectorAllInOne(void)
         {_rxGCWorldSectorAllInOneNode, 0, 0, _rxGCWorldSectorAllInOnePipelineInit},
         {0},
         {0},
-        0x10,
+        sizeof(RWgcpipeUnk01),
     };
 
     return &nodeGameCubeWorldSectorAllInOneCSL;

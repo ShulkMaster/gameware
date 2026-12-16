@@ -112,7 +112,7 @@ void *_rpSkinGeometryNativeRead(void *arg0, RWbageometUnk00 *arg1)
     if (platform != stkSkinPlatform) {
         return 0;
     }
-    skin = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(_rpSkinGlobals.unk18, 0x30116);
+    skin = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(_rpSkinGlobals.unk18, 0x30116);
     memset(skin, 0, sizeof(RWrpskinUnk00));
     if (RwStreamReadInt32(arg0, (int *)&counts, 4) == 0) {
         return 0;
@@ -124,7 +124,7 @@ void *_rpSkinGeometryNativeRead(void *arg0, RWbageometUnk00 *arg1)
     count = arg1->unk14;
     bodyLen -= 8;
     if (skin->unk10 > 1) {
-        skin->unk24 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bodyLen + 5, 0x30116);
+        skin->unk24 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bodyLen + 5, 0x30116);
         skin->unk28 = skin->unk24 + skin->unk10 * count;
         skin->unk28 = (unsigned char *)(((unsigned int)skin->unk28 + 3) & ~3);
         skin->unk0C = skin->unk28 + skin->unk10 * count;
@@ -147,7 +147,7 @@ void *_rpSkinGeometryNativeRead(void *arg0, RWbageometUnk00 *arg1)
             return 0;
         }
     } else {
-        skin->unk24 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bodyLen + 3, 0x30116);
+        skin->unk24 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bodyLen + 3, 0x30116);
         skin->unk0C = skin->unk24;
         skin->unk0C = (unsigned char *)(((unsigned int)skin->unk0C + 3) & ~3);
         skin->unk08 = skin->unk0C + skin->unk00 * 64;
@@ -165,7 +165,7 @@ void *_rpSkinGeometryNativeRead(void *arg0, RWbageometUnk00 *arg1)
     indexSize = skin->unk04;
     matrixSize = skin->unk00 * 64;
     bodyLen = matrixSize + indexSize;
-    skin->unk44 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bodyLen + 15, 0x30116);
+    skin->unk44 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bodyLen + 15, 0x30116);
     skin->unk0C = (unsigned char *)(((unsigned int)skin->unk44 + 15) & ~15);
     skin->unk08 = skin->unk0C + skin->unk00 * 64;
     if (RwStreamRead(arg0, skin->unk08, indexSize) != indexSize) {
@@ -271,11 +271,11 @@ void *_rpSkinGeometryNativeRead(void *arg0, RWbageometUnk00 *arg1)
     if (platform != stkSkinPlatform) {
         return 0;
     }
-    skin = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(_rpSkinGlobals.unk14);
+    skin = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(_rpSkinGlobals.unk14);
     memset(skin, 0, sizeof(RWrpskinUnk00));
     verts = arg1->unk14;
     bodyLen -= 8;
-    skin->unk1C = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bodyLen);
+    skin->unk1C = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bodyLen);
     skin->unk0C = skin->unk1C;
     skin->unk10 = (RWrpskinUnk02 *)(skin->unk0C + verts);
     skin->unk14 = (RWbavectorUnk02 *)(skin->unk10 + verts);

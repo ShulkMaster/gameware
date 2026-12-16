@@ -41,7 +41,7 @@ int _rpMTEffectSystemInit(void);
 int _rpMTEffectRegisterPlatform(int arg0, void *arg1, void *arg2, void *arg3, RWCBMTEffectDestroy arg4);
 int _rpMTEffectOpen(void);
 int _rpMTEffectClose(void);
-void *_rpMTEffectInit(void *arg0, int arg1);
+RWmultiTexEffectUnk01 *_rpMTEffectInit(RWmultiTexEffectUnk01 *arg0, int arg1);
 RWmultiTexEffectUnk02 *RpMTEffectDictCreate(void);
 void RpMTEffectDictDestroy(RWmultiTexEffectUnk02 *arg0);
 RWmultiTexEffectUnk02 *RpMTEffectDictAddEffect(RWmultiTexEffectUnk02 *arg0, RWmultiTexEffectUnk01 *arg1);

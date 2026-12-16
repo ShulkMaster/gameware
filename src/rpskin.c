@@ -115,14 +115,14 @@ static int SkinCreateSkinData(RWrpskinUnk00 *arg0, unsigned int arg1, unsigned i
 
     total = arg3 * 20 + arg1 * 64 + arg2 + 15;
 #ifdef GW_PLATFORM_GCN
-    arg0->unk48 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total, 0x30116);
+    arg0->unk48 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(total, 0x30116);
     if (arg0->unk48 == 0) {
         return 0;
     }
     memset(arg0->unk48, 0, total);
 #endif
 #ifdef GW_PLATFORM_PS2
-    arg0->unk44 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total, 0x30116);
+    arg0->unk44 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(total, 0x30116);
     if (arg0->unk44 == 0) {
         return 0;
     }
@@ -168,7 +168,7 @@ static RWrpskinUnk00 *SkinCreate(unsigned int arg0, unsigned int arg1, unsigned 
     RWrpskinUnk00 *rig;
     unsigned char list[256];
 
-    rig = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(_rpSkinGlobals.unk18, 0x30116);
+    rig = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(_rpSkinGlobals.unk18, 0x30116);
     memset(rig, 0, sizeof(RWrpskinUnk00));
     if (arg3 == 0) {
         SkinFindMaxWeights(rig, arg4, arg0);
@@ -177,7 +177,7 @@ static RWrpskinUnk00 *SkinCreate(unsigned int arg0, unsigned int arg1, unsigned 
         SkinFindNumUsedBones(rig, arg5, arg4, list, &arg2, arg0);
     }
     if (SkinCreateSkinData(rig, arg1, arg2, arg0, list, arg4, arg5, arg6) == 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(_rpSkinGlobals.unk18, rig);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(_rpSkinGlobals.unk18, rig);
         return 0;
     }
     return rig;
@@ -202,7 +202,7 @@ static void *SkinOpen(void *arg0, int arg1, int arg2)
                                                                    _rpSkinFreeListPreallocBlocks, &_rpSkinFreeList,
                                                                    0x40116);
         bytes = 0x400F;
-        _rpSkinGlobals.unk10 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes, 0x40116);
+        _rpSkinGlobals.unk10 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes, 0x40116);
         memset(_rpSkinGlobals.unk10, 0, bytes);
         _rpSkinGlobals.unk0C = (RWbavectorUnk03 *)(((unsigned int)_rpSkinGlobals.unk10 + 15) & ~15);
     }
@@ -219,7 +219,7 @@ static void *SkinClose(void *arg0, int arg1, int arg2)
         gone = _rpSkinPipelinesDestroy();
         RwFreeListDestroy(_rpSkinGlobals.unk18);
         _rpSkinGlobals.unk18 = 0;
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(_rpSkinGlobals.unk10);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(_rpSkinGlobals.unk10);
         _rpSkinGlobals.unk10 = 0;
     }
     return arg0;
@@ -606,16 +606,16 @@ RWrpskinUnk00 *RpSkinDestroy(RWrpskinUnk00 *arg0)
 {
 #ifdef GW_PLATFORM_GCN
     if (arg0->unk48 != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0->unk48);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0->unk48);
     }
 #endif
 #ifdef GW_PLATFORM_PS2
     if (arg0->unk44 != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0->unk44);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0->unk44);
     }
 #endif
     _rpSkinSplitDataDestroy(arg0);
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(_rpSkinGlobals.unk18, arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(_rpSkinGlobals.unk18, arg0);
     arg0 = 0;
     return arg0;
 }

@@ -66,14 +66,14 @@ static int ReconditionVertexIndexData(RWbageometUnk00 *arg0, RWgeomcondUnk01 **a
     }
     *arg1 = VertexDataCreateRemapped(maps, lanes, lane, arg0->unk14);
     if (*arg1 == 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(maps);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(maps);
         return 0;
     }
     pieces = arg0->unk54->unk04;
-    scratch = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(lane * (pieces * sizeof(unsigned short *)), 0x1050D);
+    scratch = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(lane * (pieces * sizeof(unsigned short *)), 0x1050D);
     if (scratch == 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(*arg1);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(maps);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(*arg1);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(maps);
         return 0;
     }
     memset(scratch, 0, lane * (pieces * sizeof(unsigned short *)));
@@ -87,11 +87,11 @@ static int ReconditionVertexIndexData(RWbageometUnk00 *arg0, RWgeomcondUnk01 **a
         }
         set += 1;
     }
-    *arg2 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(pieces * sizeof(unsigned short **), 0x1050D);
+    *arg2 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(pieces * sizeof(unsigned short **), 0x1050D);
     if (*arg2 == 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(scratch);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(*arg1);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(maps);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(scratch);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(*arg1);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(maps);
         return 0;
     }
     set = 0;
@@ -100,14 +100,14 @@ static int ReconditionVertexIndexData(RWbageometUnk00 *arg0, RWgeomcondUnk01 **a
         (*arg2)[set] = IndexDataCreateRemapped(maps, &scratch[set * lane], lane, part->unk04);
         if ((*arg2)[set] == 0) {
             while ((set -= 1) > 0) {
-                ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04((*arg2)[set]);
+                ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04((*arg2)[set]);
             }
             return 0;
         }
         set += 1;
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(scratch);
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(maps);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(scratch);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(maps);
     return 1;
 }
 
@@ -281,7 +281,7 @@ RWbaresourUnk03 *_rwDlGeometryInstanceOptimized(RWbageometUnk00 *arg0, void *arg
     }
     arrayBytes = _rwGCNVertexBufferGetSize(attrs, channels.unk00);
     total += arrayBytes;
-    block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total + sizeof(RWbaresourUnk03), 0x3050D);
+    block = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(total + sizeof(RWbaresourUnk03), 0x3050D);
     block->unk00.unk00 = 0;
     block->unk00.unk04 = 0;
     block->unk0C = arg1;
@@ -347,11 +347,11 @@ RWbaresourUnk03 *_rwDlGeometryInstanceOptimized(RWbageometUnk00 *arg0, void *arg
     GXInvalidateVtxCache();
     piece = 0;
     while (piece < arg0->unk54->unk04) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(renumbered[piece]);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(renumbered[piece]);
         piece += 1;
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(renumbered);
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(lanes);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(renumbered);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(lanes);
     return block;
 }
 
@@ -505,7 +505,7 @@ RWbaresourUnk03 *_rwDlGeometryInstanceFast(RWbageometUnk00 *arg0, void *arg1, RW
     arrayBytes = _rwGCNVertexBufferGetSize(attrs, feeds.unk00);
     total += arrayBytes;
     if ((arg0->unk08 & 0x02000000) != 0) {
-        block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total + sizeof(RWbaresourUnk03), 0x3050D);
+        block = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(total + sizeof(RWbaresourUnk03), 0x3050D);
         block->unk00.unk00 = 0;
         block->unk00.unk04 = 0;
         block->unk0C = arg1;

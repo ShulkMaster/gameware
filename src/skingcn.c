@@ -38,7 +38,7 @@ static void _rpSkinMainResEntryCB(RWbaresourUnk03 *arg0)
     }
     model = arg0->unk0C;
     flags = model->unk08;
-    if (((RWbaclumpUnk00 *)arg0->unk0C)->unk00[0] == 1) {
+    if (((RWbaclumpUnk00 *)arg0->unk0C)->unk00.unk00[0] == 1) {
         ext = (RWrpskinUnk01 *)((unsigned char *)arg0->unk0C + _rpSkinGlobals.unk04);
         block->unk0C[0].unk00 = (unsigned char *)ext->unk04;
         if ((flags & 0x10) != 0) {
@@ -88,7 +88,7 @@ int _rpSkinVertexBuffersUpdate(RWrpskinUnk00 *arg0, RWbaclumpUnk00 *arg1, RWvbuf
                : 0,
            arg3->unk00);
     arg3->unk00->unk14 = _rpSkinMainResEntryCB;
-    if (((RWbaclumpUnk00 *)arg3->unk00->unk0C)->unk00[0] == 1) {
+    if (((RWbaclumpUnk00 *)arg3->unk00->unk0C)->unk00.unk00[0] == 1) {
         ext = (RWrpskinUnk01 *)((unsigned char *)arg3->unk00->unk0C + _rpSkinGlobals.unk04);
         if ((void *)0 == ext->unk04) {
             ext->unk04 = (RWbaresourUnk03 **)arg2->unk0C[0].unk00;
@@ -405,7 +405,7 @@ void *_rpSkinAtomicReinstanceCallBack(void *arg0, RWgcpipeUnk00 *arg1)
     rig = *(RWrpskinUnk00 **)((unsigned char *)model + _rpSkinGlobals.unk08);
     if (rig->unk10 > 1 || rig->unk2C == 3) {
         block = (RWvbufferUnk01 *)&arg1->unk00[1];
-        if (((RWbaclumpUnk00 *)arg1->unk00->unk0C)->unk00[0] == 1) {
+        if (((RWbaclumpUnk00 *)arg1->unk00->unk0C)->unk00.unk00[0] == 1) {
             ext = (RWrpskinUnk01 *)((unsigned char *)arg1->unk00->unk0C + _rpSkinGlobals.unk04);
             posSlot = &ext->unk04;
             nrmSlot = &ext->unk08;
@@ -439,7 +439,7 @@ void *_rpSkinAtomicReinstanceCallBack(void *arg0, RWgcpipeUnk00 *arg1)
         if (_rpSkinVertexBuffersUpdate(rig, inst, block, arg1) == 0) {
             return 0;
         }
-        _rpSkinMatrixBlendUpdate(_rpSkinGlobals.unk0C, rig, RwFrameGetLTM(inst->unk04),
+        _rpSkinMatrixBlendUpdate(_rpSkinGlobals.unk0C, rig, RwFrameGetLTM(inst->unk00.unk04),
                                  *(RWrphanimUnk01 **)((unsigned char *)inst + _rpSkinGlobals.unk04));
         if ((model->unk08 & 0x10) != 0) {
             _rpSkinBlendBodyPN(rig, _rpSkinGlobals.unk0C, *posSlot, *nrmSlot, block->unk0C[0].unk00,
@@ -452,7 +452,7 @@ void *_rpSkinAtomicReinstanceCallBack(void *arg0, RWgcpipeUnk00 *arg1)
                               model->unk14);
         }
     } else {
-        _rpSkinMatrixBlendUpdate(_rpSkinGlobals.unk0C, rig, RwFrameGetLTM(inst->unk04),
+        _rpSkinMatrixBlendUpdate(_rpSkinGlobals.unk0C, rig, RwFrameGetLTM(inst->unk00.unk04),
                                  *(RWrphanimUnk01 **)((unsigned char *)inst + _rpSkinGlobals.unk04));
     }
     return arg0;
@@ -532,7 +532,7 @@ void *_rpSkinRenderCallback(void *arg0, RWgcpipeUnk00 *arg1)
     block = (RWvbufferUnk01 *)&arg1->unk00[1];
     cmds = (RWibufferUnk00 *)(block->unk0C + 1) + (block->unk08 - 1);
     block->unk00 = (unsigned short)_RwDlTokenCurrent;
-    world = RwFrameGetLTM(((RWbaclumpUnk00 *)arg0)->unk04);
+    world = RwFrameGetLTM(((RWbaclumpUnk00 *)arg0)->unk00.unk04);
     _rwDlVtxFmtSetup(((RWvtxfmtUnk01 *)((unsigned char *)((RWbaclumpUnk00 *)arg0)->unk18 + _rpDlGeomVtxFmtOffset))->unk00,
                      arg1);
     rig = RpSkinGeometryGetSkin(((RWbaclumpUnk00 *)arg0)->unk18);
@@ -669,7 +669,7 @@ static RWrpskinUnk00 *_rpSkinCreate(RWrpskinUnk00 *arg0, unsigned int arg1)
     }
     if (arg0->unk10 > 1) {
         bytes = arg1 * (arg0->unk10 * 2) + 3;
-        arg0->unk24 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes, 0x30116);
+        arg0->unk24 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes, 0x30116);
         out = arg0->unk24;
         for (vertex = 0; vertex < arg1; vertex++) {
             sum = 0;
@@ -728,7 +728,7 @@ RWbageometUnk00 *_rpSkinDeinitialize(RWbageometUnk00 *arg0)
 
     rig = *(RWrpskinUnk00 **)((unsigned char *)arg0 + _rpSkinGlobals.unk08);
     if (rig->unk24 != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(rig->unk24);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(rig->unk24);
         rig->unk24 = 0;
         rig->unk28 = 0;
     }

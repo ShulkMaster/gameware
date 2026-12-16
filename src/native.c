@@ -117,7 +117,7 @@ static void *_rpNativeRead(void *arg0, void *arg1, RWbaresourUnk03 **arg2, unsig
         return 0;
     }
     need = sizeof(RWbaresourUnk03) + 0x1F + headBytes + dataBytes;
-    *arg2 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(need, 0x3050D);
+    *arg2 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(need, 0x3050D);
     vbuf = (RWvbufferUnk01 *)(*arg2 + 1);
     if (headBytes != RwStreamRead(arg0, vbuf, headBytes)) {
         return 0;
@@ -351,7 +351,7 @@ RWbageometUnk00 *_rpGeometryNativeRead(void *arg0, RWbageometUnk00 *arg1)
         return 0;
     }
     need = (((sizeof(RWbaresourUnk03) + headBytes + 0x1F) & ~0x1F) + 0x20) + dataBytes;
-    arg1->unk64 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(need);
+    arg1->unk64 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(need);
     head = (RWnativeUnk00 *)(arg1->unk64 + 1);
     if (headBytes != RwStreamRead(arg0, head, headBytes)) {
         return 0;
@@ -536,7 +536,7 @@ RWbasectorUnk01 *_rpWorldSectorNativeRead(void *arg0, RWbasectorUnk01 *arg1)
     }
     RpWorldSectorGetNumVertices(arg1);
     need = (((sizeof(RWbaresourUnk03) + headBytes + 0x1F) & ~0x1F) + 0x20) + dataBytes;
-    arg1->unk34 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(need);
+    arg1->unk34 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(need);
     head = (RWnativeUnk00 *)(arg1->unk34 + 1);
     if (headBytes != RwStreamRead(arg0, head, headBytes)) {
         return 0;

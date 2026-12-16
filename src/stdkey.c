@@ -323,7 +323,7 @@ RWrtanimUnk00 *RpHAnimStdKeyFrameStreamRead(void *arg0, RWrtanimUnk00 *arg1)
     int offset;
 
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    arg1->unk10 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg1->unk04 * sizeof(RWstdkeyUnk00));
+    arg1->unk10 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg1->unk04 * sizeof(RWstdkeyUnk00));
     if (arg1->unk10 == 0) {
         return 0;
     }

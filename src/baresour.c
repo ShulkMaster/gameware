@@ -5,25 +5,25 @@
 #include "gameware/version.h"
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-RWbaresourUnk00 resourcesModule;
+RWbatkregUnk02 resourcesModule;
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-static RWbaresourUnk00 resourcesModule;
+static RWbatkregUnk02 resourcesModule;
 #endif
 
 static RWbaresourUnk02 *ResourcesInit(RWbaresourUnk02 *arg0, unsigned int arg1)
 {
     RWbaerrUnk01 nomem;
     RWbaerrUnk01 noheap;
-    RWbaresourUnk01 *first;
-    RWbaresourUnk01 *second;
+    RWbamemoryUnk01 *first;
+    RWbamemoryUnk01 *second;
 
     if (arg1 != 0) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-        arg0->unk0C = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg1, 0x4040B);
+        arg0->unk0C = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg1, 0x4040B);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-        arg0->unk0C = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg1);
+        arg0->unk0C = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg1);
 #endif
         if (arg0->unk0C == 0) {
             nomem.unk00 = 1;
@@ -32,7 +32,7 @@ static RWbaresourUnk02 *ResourcesInit(RWbaresourUnk02 *arg0, unsigned int arg1)
             return 0;
         }
         if (_rwResHeapInit(arg0->unk0C, arg1) == 0) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0->unk0C);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0->unk0C);
             noheap.unk00 = 1;
             noheap.unk04 = _rwerror(0xC, 0);
             RwErrorSet(&noheap);
@@ -60,7 +60,7 @@ void *_rwResourcesOpen(void *arg0, int arg1, int arg2)
     unsigned int capacity;
 
     resourcesModule.unk00 = arg1;
-    capacity = ((RWbadeviceUnk01 *)&RwEngineInstance[stkEnginePhase])->unk04;
+    capacity = ((RWbadeviceUnk05 *)RwEngineInstance)->unk150.unk04;
     if (ResourcesInit((RWbaresourUnk02 *)&RwEngineInstance[resourcesModule.unk00], capacity) == 0) {
         return 0;
     }
@@ -72,7 +72,7 @@ void *_rwResourcesClose(void *arg0, int arg1, int arg2)
 {
     RwResourcesEmptyArena();
     _rwResHeapClose(((RWbaresourUnk02 *)&RwEngineInstance[resourcesModule.unk00])->unk0C);
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(
         ((RWbaresourUnk02 *)&RwEngineInstance[resourcesModule.unk00])->unk0C);
     ((RWbaresourUnk02 *)&RwEngineInstance[resourcesModule.unk00])->unk0C = 0;
     resourcesModule.unk04 -= 1;
@@ -81,7 +81,7 @@ void *_rwResourcesClose(void *arg0, int arg1, int arg2)
 
 int RwResourcesFreeResEntry(RWbaresourUnk03 *arg0)
 {
-    RWbaresourUnk01 *prior;
+    RWbamemoryUnk01 *prior;
 
     if (arg0->unk14 != 0) {
         arg0->unk14(arg0);
@@ -96,17 +96,17 @@ int RwResourcesFreeResEntry(RWbaresourUnk03 *arg0)
         ((RWbaresourUnk02 *)&RwEngineInstance[resourcesModule.unk00])->unk04 -= arg0->unk08;
         _rwResHeapFree(arg0);
     } else {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0);
     }
     return 1;
 }
 
 void _rwResourcesPurge(void)
 {
-    RWbaresourUnk01 *recent;
-    RWbaresourUnk01 *old;
-    RWbaresourUnk01 *tail;
-    RWbaresourUnk01 *lead;
+    RWbamemoryUnk01 *recent;
+    RWbamemoryUnk01 *old;
+    RWbamemoryUnk01 *tail;
+    RWbamemoryUnk01 *lead;
 
     recent = ((RWbaresourUnk02 *)&RwEngineInstance[resourcesModule.unk00])->unk24;
     old = ((RWbaresourUnk02 *)&RwEngineInstance[resourcesModule.unk00])->unk20;
@@ -135,10 +135,10 @@ void _rwResourcesPurge(void)
 
 RWbaresourUnk03 *RwResourcesAllocateResEntry(void *arg0, RWbaresourUnk03 **arg1, int arg2, RWCBResEntryWaitDone arg3)
 {
-    RWbaresourUnk01 *anchor;
+    RWbamemoryUnk01 *anchor;
     RWbaresourUnk03 *item;
     int full;
-    RWbaresourUnk01 *oldest;
+    RWbamemoryUnk01 *oldest;
     RWbaerrUnk01 exhausted;
 
     for (full = 0; !full;) {
@@ -188,7 +188,7 @@ RWbaresourUnk03 *RwResourcesAllocateResEntry(void *arg0, RWbaresourUnk03 **arg1,
 int RwResourcesSetArenaSize(unsigned int arg0)
 {
     if (resourcesModule.unk04 == 0) {
-        ((RWbadeviceUnk01 *)&RwEngineInstance[stkEnginePhase])->unk04 = arg0;
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk150.unk04 = arg0;
         return 1;
     } else {
         RWbaresourUnk02 *block;
@@ -199,12 +199,12 @@ int RwResourcesSetArenaSize(unsigned int arg0)
         block->unk00 = arg0;
         RwResourcesEmptyArena();
         _rwResHeapClose(block->unk0C);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(block->unk0C);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(block->unk0C);
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-        block->unk0C = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0, 0x3040B);
+        block->unk0C = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg0, 0x3040B);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-        block->unk0C = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0);
+        block->unk0C = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg0);
 #endif
         if (block->unk0C == 0) {
             block->unk00 = 0;
@@ -214,7 +214,7 @@ int RwResourcesSetArenaSize(unsigned int arg0)
             return 0;
         }
         if (_rwResHeapInit(block->unk0C, arg0) == 0) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(block->unk0C);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(block->unk0C);
             noheap.unk00 = 1;
             noheap.unk04 = _rwerror(0xC, 0);
             RwErrorSet(&noheap);
@@ -227,7 +227,7 @@ int RwResourcesSetArenaSize(unsigned int arg0)
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
 void RwResourcesUseResEntry(RWbaresourUnk03 *arg0)
 {
-    RWbaresourUnk01 *prior;
+    RWbamemoryUnk01 *prior;
 
     if (arg0->unk00.unk00 == 0) {
         return;
@@ -244,9 +244,9 @@ void RwResourcesUseResEntry(RWbaresourUnk03 *arg0)
 
 int RwResourcesEmptyArena(void)
 {
-    RWbaresourUnk01 *walk;
-    RWbaresourUnk01 *stop;
-    RWbaresourUnk01 *victim;
+    RWbamemoryUnk01 *walk;
+    RWbamemoryUnk01 *stop;
+    RWbamemoryUnk01 *victim;
 
     ((RWbaresourUnk02 *)&RwEngineInstance[resourcesModule.unk00])->unk10.unk04->unk00 =
         ((RWbaresourUnk02 *)&RwEngineInstance[resourcesModule.unk00])->unk18.unk00;

@@ -40,7 +40,7 @@ static void rwDestroyEntry(void *arg0, void *arg1)
         node->unk38->unk10 = 0;
         node->unk38->unk14 = 0;
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(arg1, node);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(arg1, node);
 }
 
 int _rwPluginRegistryClose(void)
@@ -55,7 +55,7 @@ int _rwPluginRegistryClose(void)
     if (toolkitRegEntries != 0) {
         RwFreeListForAllUsed(toolkitRegEntries, rwDestroyEntry, toolkitRegEntries);
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-        if (((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10 != _rwFreeListAllocReal) {
+        if (((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10 != _rwFreeListAllocReal) {
             for (slot = 0; slot < numRegToolkits; slot++) {
                 node = toolkitNonFLRegList[slot]->unk10;
                 owner = 0;
@@ -64,7 +64,7 @@ int _rwPluginRegistryClose(void)
                 }
                 for (; node != 0; node = after) {
                     after = node->unk30;
-                    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(0, node);
+                    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(0, node);
                 }
                 if (owner != 0) {
                     if (owner->unk10 != 0) {
@@ -75,7 +75,7 @@ int _rwPluginRegistryClose(void)
                 }
             }
             if (toolkitNonFLRegList != 0) {
-                ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(toolkitNonFLRegList);
+                ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(toolkitNonFLRegList);
                 toolkitNonFLRegList = 0;
             }
         }
@@ -136,14 +136,14 @@ int _rwPluginRegistryAddPlugin(RWbatkregUnk00 *arg0, int arg1, unsigned int arg2
         return -1;
     }
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    if (((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10 != _rwFreeListAllocReal) {
+    if (((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10 != _rwFreeListAllocReal) {
         for (slot = 0; slot < numRegToolkits; slot++) {
             if (arg0 == toolkitNonFLRegList[slot]) {
                 break;
             }
         }
         if (numRegToolkits == slot) {
-            grown = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(
+            grown = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(
                 (numRegToolkits + 1) * sizeof(RWbatkregUnk00 *), 0x40000);
             copied = 0;
             if (toolkitNonFLRegList != 0) {
@@ -151,7 +151,7 @@ int _rwPluginRegistryAddPlugin(RWbatkregUnk00 *arg0, int arg1, unsigned int arg2
                     grown[copied] = toolkitNonFLRegList[copied];
                     copied++;
                 }
-                ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(toolkitNonFLRegList);
+                ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(toolkitNonFLRegList);
                 toolkitNonFLRegList = 0;
             }
             grown[copied] = arg0;
@@ -179,10 +179,10 @@ int _rwPluginRegistryAddPlugin(RWbatkregUnk00 *arg0, int arg1, unsigned int arg2
         }
     }
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    node = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(toolkitRegEntries, 0x40000);
+    node = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(toolkitRegEntries, 0x40000);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    node = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(toolkitRegEntries);
+    node = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(toolkitRegEntries);
 #endif
     if (node != 0) {
         node->unk00 = arg0->unk00;

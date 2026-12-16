@@ -186,10 +186,10 @@ static char *StringStreamRead(char *arg0, void *arg1, unsigned int arg2)
 
     if (arg0 == 0) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-        arg0 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg2, 0x30002);
+        arg0 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg2, 0x30002);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-        arg0 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg2);
+        arg0 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg2);
 #endif
         if (arg0 == 0) {
             err.unk00 = 1;
@@ -227,10 +227,10 @@ static char *UnicodeStringStreamRead(char *arg0, void *arg1, unsigned int arg2)
     owned = 0;
     if (arg0 == 0) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-        arg0 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg2, 0x30002);
+        arg0 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg2, 0x30002);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-        arg0 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg2);
+        arg0 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg2);
 #endif
         if (arg0 == 0) {
             err.unk00 = 1;
@@ -245,7 +245,7 @@ static char *UnicodeStringStreamRead(char *arg0, void *arg1, unsigned int arg2)
         step = arg2 > sizeof(staging) ? sizeof(staging) : arg2;
         if (step != RwStreamRead(arg1, staging, step)) {
             if (owned != 0) {
-                ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0);
+                ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0);
             }
             return 0;
         }

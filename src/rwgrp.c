@@ -4,7 +4,7 @@
 static unsigned int _rwChunkGroupFListBlockSize = 16;
 static unsigned int _rwChunkGroupFListPreallocBlocks = 1;
 static RWbamemoryUnk00 _rwChunkGroupFList;
-static RWrwgrpUnk00 chunkGroupModule;
+static RWbatkregUnk02 chunkGroupModule;
 
 void *_rwChunkGroupOpen(void *arg0, int arg1, int arg2)
 {

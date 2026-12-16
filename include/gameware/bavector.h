@@ -2,17 +2,18 @@
 #define GAMEWARE_BAVECTOR_H
 
 #include "gameware/version.h"
-
-typedef struct RWbavectorUnk00 {
-    int unk00;
-    int unk04;
-} RWbavectorUnk00;
+#include "gameware/batkreg.h"
 
 typedef struct RWbavectorUnk02 {
     float unk00;
     float unk04;
     float unk08;
 } RWbavectorUnk02;
+
+typedef struct RWbavectorUnk04 {
+    RWbavectorUnk02 unk00;
+    float unk0C;
+} RWbavectorUnk04;
 
 typedef struct RWbavectorUnk03 {
     RWbavectorUnk02 unk00;

@@ -42,16 +42,16 @@ RWp2coreUnk01 *_rpDlAtomicPipelineCreate(int arg0, int arg1, RWCBAllInOneInstanc
 void *_rxGCAtomicDefaultLightingCallback(void *arg0, RWgcpipeUnk00 *arg1)
 {
     RWbalightUnk03 *source;
-    RWbacameraUnk05 *bounds;
+    RWbavectorUnk04 *bounds;
     RWbaclumpUnk00 *subject;
     RWbavectorUnk02 *origin;
-    RWbaframeUnk01 *tieLink;
-    RWbaframeUnk01 *link;
+    RWbamemoryUnk01 *tieLink;
+    RWbamemoryUnk01 *link;
     RWbaworobjUnk04 *tie;
-    RWnodeGameCubeWorldSectorAllInOneUnk00 *entry;
+    RWbaworobjUnk04 *entry;
     int modelFlags;
-    RWbaframeUnk01 *tieStop;
-    RWbaframeUnk01 *stop;
+    RWbamemoryUnk01 *tieStop;
+    RWbamemoryUnk01 *stop;
     RWbavectorUnk03 *ltm;
     RWbavectorUnk02 delta;
     float distSq;
@@ -74,7 +74,7 @@ void *_rxGCAtomicDefaultLightingCallback(void *arg0, RWgcpipeUnk00 *arg1)
                  tieLink = tieLink->unk00) {
                 tie = (RWbaworobjUnk04 *)((char *)tieLink - GW_OFFSETOF(RWbaworobjUnk04, unk0C));
                 for (link = tie->unk14->unk40.unk00, stop = &tie->unk14->unk40; link != stop; link = link->unk00) {
-                    entry = (RWnodeGameCubeWorldSectorAllInOneUnk00 *)link;
+                    entry = (RWbaworobjUnk04 *)link;
                     source = entry->unk08;
                     if (source == 0) {
                         continue;
@@ -136,7 +136,7 @@ static void _rxGCDefaultReinstance(RWbageometUnk00 *arg0, RWvbufferUnk01 *arg1, 
     }
     if ((traits & 2) != 0) {
         if ((dirty & 2) != 0) {
-            bytes = _rwGCNVtxFmtInstPos3D(arg1->unk0C[slot].unk00, (RWgeominstUnk00 *)arg0->unk5C->unk14, layout->unk00,
+            bytes = _rwGCNVtxFmtInstPos3D(arg1->unk0C[slot].unk00, (RWbavectorUnk02 *)arg0->unk5C->unk14, layout->unk00,
                                           (float)(1 << layout->unk0C), arg0->unk14, arg1->unk0C[slot].unk05, 0);
             DCFlushRange(arg1->unk0C[slot].unk00, bytes);
         }
@@ -144,7 +144,7 @@ static void _rxGCDefaultReinstance(RWbageometUnk00 *arg0, RWvbufferUnk01 *arg1, 
     }
     if ((traits & 0x10) != 0) {
         if ((dirty & 4) != 0) {
-            bytes = _rwGCNVtxFmtInstNrm(arg1->unk0C[slot].unk00, (RWgeominstUnk00 *)arg0->unk5C->unk18, layout->unk01,
+            bytes = _rwGCNVtxFmtInstNrm(arg1->unk0C[slot].unk00, (RWbavectorUnk02 *)arg0->unk5C->unk18, layout->unk01,
                                         arg0->unk14, arg1->unk0C[slot].unk05);
             DCFlushRange(arg1->unk0C[slot].unk00, bytes);
         }
@@ -179,7 +179,7 @@ static void _rxGCDefaultReinstance(RWbageometUnk00 *arg0, RWvbufferUnk01 *arg1, 
         set = 0;
         while (set < arg0->unk1C) {
             if (((0x10 << set) & dirty) != 0) {
-                bytes = _rwGCNVtxFmtInstTex(arg1->unk0C[slot].unk00, (RWgeominstUnk01 *)arg0->unk34[set],
+                bytes = _rwGCNVtxFmtInstTex(arg1->unk0C[slot].unk00, (RWgeominstUnk00 *)arg0->unk34[set],
                                             layout->unk02[set], (float)(1 << layout->unk0E[set]), arg0->unk14,
                                             arg1->unk0C[slot].unk05);
                 DCFlushRange(arg1->unk0C[slot].unk00, bytes);
@@ -215,10 +215,10 @@ void *_rxGCAtomicDefaultReinstanceCallback(void *arg0, RWgcpipeUnk00 *arg1)
         _rxGCDefaultReinstance(model, block, arg1->unk28);
         model->unk0C = 0;
     }
-    if (model->unk18 != 1 && (subject->unk4C & 1) != 0) {
+    if (model->unk18 != 1 && (subject->unk4C.unk00 & 1) != 0) {
         fn_waitBlockDone(block);
-        _rxGCInstanceMorphUpdate(model, block, (RWbaclumpUnk06 *)&subject->unk4C);
-        subject->unk4C &= ~1;
+        _rxGCInstanceMorphUpdate(model, block, &subject->unk4C);
+        subject->unk4C.unk00 &= ~1;
     }
     return arg0;
 }
@@ -360,7 +360,7 @@ RWp2coreUnk03 *RxNodeDefinitionGetGameCubeAtomicAllInOne(void)
         {_rxGCAtomicAllInOneNode, 0, 0, _rxGCAtomicAllInOnePipelineInit},
         {0},
         {0},
-        0x10,
+        sizeof(RWgcpipeUnk01),
     };
 
     return &nodeGameCubeAtomicAllInOneCSL;

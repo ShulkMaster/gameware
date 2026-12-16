@@ -3,6 +3,7 @@
 
 #include "gameware/baframe.h"
 #include "gameware/baimage.h"
+#include "gameware/balight.h"
 #include "gameware/batextur.h"
 
 typedef struct RWrpspecularUnk00 {
@@ -11,7 +12,7 @@ typedef struct RWrpspecularUnk00 {
 } RWrpspecularUnk00;
 
 typedef struct RWrpspecularUnk01 {
-    void *unk00;
+    RWbalightUnk03 *unk00;
     RWbaframeUnk00 *unk04;
     RWbatexturUnk00 *unk08;
     void *unk0C;

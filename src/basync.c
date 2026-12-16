@@ -32,8 +32,8 @@ static void FrameSyncHierarchyRecurse(RWbaframeUnk00 *arg0, int arg1)
             RwFrameForAllObjects(arg0, SyncObject, 0);
 #endif
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            RWbaframeUnk01 *node = arg0->unk90.unk00;
-            RWbaframeUnk01 *head = &arg0->unk90;
+            RWbamemoryUnk01 *node = arg0->unk90.unk00;
+            RWbamemoryUnk01 *head = &arg0->unk90;
             void *holder;
 
             for (; node != head; node = node->unk00) {
@@ -55,8 +55,8 @@ static void FrameSyncHierarchyRecurseNoLTM(RWbaframeUnk00 *arg0)
             RwFrameForAllObjects(arg0, SyncObject, 0);
 #endif
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            RWbaframeUnk01 *node = arg0->unk90.unk00;
-            RWbaframeUnk01 *head = &arg0->unk90;
+            RWbamemoryUnk01 *node = arg0->unk90.unk00;
+            RWbamemoryUnk01 *head = &arg0->unk90;
             void *holder;
 
             for (; node != head; node = node->unk00) {
@@ -84,8 +84,8 @@ static void FrameSyncHierarchy(RWbaframeUnk00 *arg0)
             RwFrameForAllObjects(arg0, SyncObject, 0);
 #endif
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            RWbaframeUnk01 *node = arg0->unk90.unk00;
-            RWbaframeUnk01 *head = &arg0->unk90;
+            RWbamemoryUnk01 *node = arg0->unk90.unk00;
+            RWbamemoryUnk01 *head = &arg0->unk90;
             void *holder;
 
             for (; node != head; node = node->unk00) {
@@ -101,8 +101,8 @@ static void FrameSyncHierarchy(RWbaframeUnk00 *arg0)
             RwFrameForAllObjects(arg0, SyncObject, 0);
 #endif
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            RWbaframeUnk01 *node = arg0->unk90.unk00;
-            RWbaframeUnk01 *head = &arg0->unk90;
+            RWbamemoryUnk01 *node = arg0->unk90.unk00;
+            RWbamemoryUnk01 *head = &arg0->unk90;
             void *holder;
 
             for (; node != head; node = node->unk00) {
@@ -118,10 +118,10 @@ static void FrameSyncHierarchy(RWbaframeUnk00 *arg0)
 
 int _rwFrameSyncDirty(void)
 {
-    RWbaframeUnk01 *node;
-    RWbaframeUnk01 *head;
+    RWbamemoryUnk01 *node;
+    RWbamemoryUnk01 *head;
     RWbaframeUnk00 *root;
-    RWbaframeUnk01 *empty;
+    RWbamemoryUnk01 *empty;
 
     node = ((RWbadeviceUnk05 *)RwEngineInstance)->unkBC.unk00;
     head = &((RWbadeviceUnk05 *)RwEngineInstance)->unkBC;

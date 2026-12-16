@@ -322,12 +322,12 @@ static int _rwDlSystem(int arg0, void *arg1, void *arg2, int arg3)
                 (unsigned short)((((unsigned short)_RwDlRenderMode->unk04) + 15) & ~15) * _RwDlRenderMode->unk08 * 2;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            _RwDl_FIFO_XFB = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                                 ->unk00.unk00(_RwDlFifoSize + xfbSize * 2 + 0x1F, 0x40411);
+            _RwDl_FIFO_XFB = ((RWbadeviceUnk05 *)RwEngineInstance)
+                                 ->unk134.unk00.unk00(_RwDlFifoSize + xfbSize * 2 + 0x1F, 0x40411);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-            _RwDl_FIFO_XFB = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                                 ->unk00.unk00(_RwDlFifoSize + xfbSize * 2 + 0x1F);
+            _RwDl_FIFO_XFB = ((RWbadeviceUnk05 *)RwEngineInstance)
+                                 ->unk134.unk00.unk00(_RwDlFifoSize + xfbSize * 2 + 0x1F);
 #endif
             _RwDlDefaultFifo = (unsigned char *)(((unsigned int)_RwDl_FIFO_XFB + 0x1F) & ~0x1F);
             DCInvalidateRange(_RwDlDefaultFifo, _RwDlFifoSize);
@@ -340,7 +340,7 @@ static int _rwDlSystem(int arg0, void *arg1, void *arg2, int arg3)
     }
     case 1:
         GXFlush();
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(_RwDl_FIFO_XFB);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(_RwDl_FIFO_XFB);
         _RwGCXFB1 = 0;
         _RwGCXFB2 = 0;
         _RwGCXFBDisp = 0;

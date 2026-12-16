@@ -1,7 +1,8 @@
 #ifndef GAMEWARE_MULTITEXGCNDATA_H
 #define GAMEWARE_MULTITEXGCNDATA_H
 
-#include "gameware/bamemory.h"
+#include "gameware/baimage.h"
+#include "gameware/multiTexEffect.h"
 
 typedef struct RWmultiTexGcnDataUnk02 {
     int unk00;
@@ -89,10 +90,7 @@ typedef struct RWmultiTexGcnDataUnk01 {
 } RWmultiTexGcnDataUnk01;
 
 typedef struct RWmultiTexGcnDataUnk00 {
-    int unk00;
-    unsigned int unk04;
-    char unk08[0x20];
-    RWbamemoryUnk01 unk28;
+    RWmultiTexEffectUnk01 unk00;
     RWmultiTexGcnDataUnk01 unk30;
 } RWmultiTexGcnDataUnk00;
 
@@ -126,13 +124,6 @@ typedef struct RWmultiTexGcnDataUnk09 {
     unsigned char unk00[0x18];
     unsigned int unk18;
 } RWmultiTexGcnDataUnk09;
-
-typedef struct RWmultiTexGcnDataUnk10 {
-    unsigned char unk00;
-    unsigned char unk01;
-    unsigned char unk02;
-    unsigned char unk03;
-} RWmultiTexGcnDataUnk10;
 
 typedef struct RWmultiTexGcnDataUnk11 {
     unsigned char unk00;

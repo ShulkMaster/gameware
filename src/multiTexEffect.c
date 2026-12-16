@@ -13,7 +13,7 @@ static RWmultiTexEffectUnk02 *DummyDict;
 
 int _rpMTEffectSystemInit(void)
 {
-    memset(EffectRegEntries, 0, 0xC8);
+    memset(EffectRegEntries, 0, sizeof(EffectRegEntries));
     return 1;
 }
 
@@ -50,10 +50,10 @@ int _rpMTEffectOpen(void)
     slots = 0x100;
     size = slots * 2 + 0x20;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    table = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(size, 0x4012C);
+    table = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(size, 0x4012C);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    table = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(size);
+    table = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(size);
 #endif
     if (table == 0) {
         RpMTEffectDictDestroy(((RWmultiTexEffectUnk03 *)&RwEngineInstance[_rpMultiTextureModule.unk00])->unk08);
@@ -79,7 +79,7 @@ int _rpMTEffectClose(void)
     int hasDicts;
 
     if (((RWmultiTexEffectUnk03 *)&RwEngineInstance[_rpMultiTextureModule.unk00])->unk10) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(((RWmultiTexEffectUnk03 *)&RwEngineInstance[_rpMultiTextureModule.unk00])->unk10);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(((RWmultiTexEffectUnk03 *)&RwEngineInstance[_rpMultiTextureModule.unk00])->unk10);
         ((RWmultiTexEffectUnk03 *)&RwEngineInstance[_rpMultiTextureModule.unk00])->unk10 = 0;
         ((RWmultiTexEffectUnk03 *)&RwEngineInstance[_rpMultiTextureModule.unk00])->unk14 = 0;
         ((RWmultiTexEffectUnk03 *)&RwEngineInstance[_rpMultiTextureModule.unk00])->unk0C = 0;
@@ -87,7 +87,7 @@ int _rpMTEffectClose(void)
     iter.anchor = &((RWmultiTexEffectUnk03 *)&RwEngineInstance[_rpMultiTextureModule.unk00])->unk00;
     iter.node = ((RWmultiTexEffectUnk03 *)&RwEngineInstance[_rpMultiTextureModule.unk00])->unk00.unk00;
     while (iter.node != iter.anchor) {
-        holder = (RWmultiTexEffectUnk02 *)((char *)iter.node - 8);
+        holder = (RWmultiTexEffectUnk02 *)((char *)iter.node - GW_OFFSETOF(RWmultiTexEffectUnk02, unk08));
         if (holder == DummyDict) {
             RpMTEffectDictDestroy(DummyDict);
             DummyDict = 0;
@@ -99,16 +99,16 @@ int _rpMTEffectClose(void)
     return 1;
 }
 
-void *_rpMTEffectInit(void *arg0, int arg1)
+RWmultiTexEffectUnk01 *_rpMTEffectInit(RWmultiTexEffectUnk01 *arg0, int arg1)
 {
     RWbamemoryUnk01 *owner;
 
     memset(arg0, 0, sizeof(RWmultiTexEffectUnk01));
-    ((RWmultiTexEffectUnk01 *)arg0)->unk00 = arg1;
-    ((RWmultiTexEffectUnk01 *)arg0)->unk04 = 1;
-    ((RWmultiTexEffectUnk01 *)arg0)->unk28.unk04 = 0;
+    arg0->unk00 = arg1;
+    arg0->unk04 = 1;
+    arg0->unk28.unk04 = 0;
     owner = 0;
-    ((RWmultiTexEffectUnk01 *)arg0)->unk28.unk00 = owner;
+    arg0->unk28.unk00 = owner;
     if (arg1 != 0 && ((RWmultiTexEffectUnk03 *)&RwEngineInstance[_rpMultiTextureModule.unk00])->unk08 != 0) {
         RpMTEffectDictAddEffect(((RWmultiTexEffectUnk03 *)&RwEngineInstance[_rpMultiTextureModule.unk00])->unk08, arg0);
     }
@@ -125,10 +125,10 @@ RWmultiTexEffectUnk02 *RpMTEffectDictCreate(void)
 
     size = sizeof(RWmultiTexEffectUnk02);
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    fresh = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(size, 0x3012C);
+    fresh = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(size, 0x3012C);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    fresh = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(size);
+    fresh = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(size);
 #endif
     if (fresh == 0) {
         allocErr.unk00 = 0x120;
@@ -170,7 +170,7 @@ void RpMTEffectDictDestroy(RWmultiTexEffectUnk02 *arg0)
     arg0->unk08.unk04->unk00 = arg0->unk08.unk00;
     prev = arg0->unk08.unk04;
     arg0->unk08.unk00->unk04 = prev;
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0);
 }
 
 RWmultiTexEffectUnk02 *RpMTEffectDictAddEffect(RWmultiTexEffectUnk02 *arg0, RWmultiTexEffectUnk01 *arg1)
@@ -228,15 +228,15 @@ RWmultiTexEffectUnk01 *RpMTEffectDictFindNamedEffect(RWmultiTexEffectUnk02 *arg0
 
 RWmultiTexEffectUnk01 *RpMTEffectCreateDummy(void)
 {
-    int size = 0x30;
+    int size = sizeof(RWmultiTexEffectUnk01);
     RWbaerrUnk01 allocErr;
     RWmultiTexEffectUnk01 *dummy;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    dummy = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(size, 0x3012C);
+    dummy = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(size, 0x3012C);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    dummy = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(size);
+    dummy = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(size);
 #endif
     if (dummy == 0) {
         allocErr.unk00 = 0x120;
@@ -264,7 +264,7 @@ void RpMTEffectDestroy(RWmultiTexEffectUnk01 *arg0)
             return;
         }
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0);
 }
 
 RWmultiTexEffectUnk01 *RpMTEffectStreamRead(RWbastreamUnk02 *arg0)
@@ -312,7 +312,7 @@ RWmultiTexEffectUnk01 *RpMTEffectFind(char *arg0)
         it.anchor = &((RWmultiTexEffectUnk03 *)&RwEngineInstance[_rpMultiTextureModule.unk00])->unk00;
         it.node = ((RWmultiTexEffectUnk03 *)&RwEngineInstance[_rpMultiTextureModule.unk00])->unk00.unk00;
         while (it.node != it.anchor) {
-            RWmultiTexEffectUnk02 *holder = (RWmultiTexEffectUnk02 *)((char *)it.node - 8);
+            RWmultiTexEffectUnk02 *holder = (RWmultiTexEffectUnk02 *)((char *)it.node - GW_OFFSETOF(RWmultiTexEffectUnk02, unk08));
             result = RpMTEffectDictFindNamedEffect(holder, arg0);
             if (result != 0) {
                 break;

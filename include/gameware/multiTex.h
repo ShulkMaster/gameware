@@ -1,13 +1,10 @@
 #ifndef GAMEWARE_MULTITEX_H
 #define GAMEWARE_MULTITEX_H
 
+#include "gameware/bamateri.h"
 #include "gameware/batextur.h"
 #include "gameware/multiTexEffect.h"
-
-typedef struct RWmultiTexUnk00 {
-    int unk00;
-    int unk04;
-} RWmultiTexUnk00;
+#include "gameware/batkreg.h"
 
 typedef struct RWmultiTexUnk01 {
     int unk00;
@@ -25,7 +22,7 @@ typedef struct RWmultiTexUnk02 {
     void *unk34;
 } RWmultiTexUnk02;
 
-extern RWmultiTexUnk00 _rpMultiTextureModule;
+extern RWbatkregUnk02 _rpMultiTextureModule;
 
 int _rpMultiTexturePluginAttach(void);
 int _rpMaterialRegisterMultiTexturePlugin(int arg0, int arg1, int arg2);
@@ -35,6 +32,6 @@ RWmultiTexUnk02 *RpMultiTextureSetTexture(RWmultiTexUnk02 *arg0, int arg1, RWbat
 RWbatexturUnk00 *RpMultiTextureGetTexture(RWmultiTexUnk02 *arg0, int arg1);
 void RpMultiTextureSetCoords(RWmultiTexUnk02 *arg0, int arg1, int arg2);
 unsigned int RpMultiTextureGetCoords(RWmultiTexUnk02 *arg0, int arg1);
-void *RpMaterialGetMultiTexture(void *arg0, int arg1);
+RWmultiTexUnk02 *RpMaterialGetMultiTexture(RWbamateriUnk00 *arg0, int arg1);
 
 #endif

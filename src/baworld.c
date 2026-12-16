@@ -18,7 +18,7 @@
 
 static RWbamemoryUnk00 _rpWorldListFreeList;
 RWbatkregUnk00 worldTKList = {sizeof(RWbaworldUnk00), sizeof(RWbaworldUnk00)};
-static RWbaworldUnk06 worldModule;
+static RWbatkregUnk02 worldModule;
 
 static RWbasectorUnk01 *WorldFindSector(RWbasectorUnk01 *arg0, void *arg1)
 {
@@ -54,9 +54,9 @@ static RWbaworldUnk00 *WorldBuildMeshAtomicSector(RWbaworldUnk00 *arg0, RWbamesh
 
     count = arg0->unk10.unk04;
     if (count != 0) {
-        texs = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(count * 4, 0x10006);
-        rasters = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(count * 4, 0x10507);
-        pipes = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(count * 4, 0x10507);
+        texs = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(count * 4, 0x10006);
+        rasters = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(count * 4, 0x10507);
+        pipes = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(count * 4, 0x10507);
         for (tri = 0; tri < arg2->unk84; tri++) {
             pipe = 0;
             tex = 0;
@@ -98,9 +98,9 @@ static RWbaworldUnk00 *WorldBuildMeshAtomicSector(RWbaworldUnk00 *arg0, RWbamesh
             _rpBuildMeshAddTriangle(arg1, faceMat, face->unk00, face->unk02, face->unk04, face->unk06, texAt, rasAt,
                                     pipeAt);
         }
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(texs);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(rasters);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(pipes);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(texs);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(rasters);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(pipes);
     }
     if (arg0->unk08 & 1) {
         mesh = _rpMeshOptimise(arg1, 1);
@@ -119,9 +119,9 @@ static RWbaworldUnk00 *WorldBuildMeshAtomicSector(RWbaworldUnk00 *arg0, RWbamesh
 void _rpWorldSectorDeinstanceAll(RWbaworldUnk02 *arg0)
 {
     RWbasectorUnk01 *sector;
-    RWbaframeUnk01 *link;
+    RWbamemoryUnk01 *link;
     RWbaworldUnk02 *plane;
-    RWbaframeUnk01 *end;
+    RWbamemoryUnk01 *end;
 
     switch (arg0->unk00) {
     case -1:
@@ -169,9 +169,9 @@ void _rpWorldSectorDestroyRecurse(RWbaworldUnk02 *arg0)
 {
     RWbasectorUnk01 *atomicSector;
     RWbaworldUnk02 *plane;
-    RWbaframeUnk01 *cur;
+    RWbamemoryUnk01 *cur;
     int i;
-    RWbaframeUnk01 *head;
+    RWbamemoryUnk01 *head;
 
     switch (arg0->unk00) {
     case -1:
@@ -197,24 +197,24 @@ void _rpWorldSectorDestroyRecurse(RWbaworldUnk02 *arg0)
         }
         _rwPluginRegistryDeInitObject(&sectorTKList, atomicSector);
         if (atomicSector->unk08 != 0) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(atomicSector->unk08);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(atomicSector->unk08);
             atomicSector->unk08 = 0;
         }
         if (atomicSector->unk0C != 0) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(atomicSector->unk0C);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(atomicSector->unk0C);
             atomicSector->unk0C = 0;
         }
         if (atomicSector->unk30 != 0) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(atomicSector->unk30);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(atomicSector->unk30);
             atomicSector->unk30 = 0;
         }
         if (atomicSector->unk04 != 0) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(atomicSector->unk04);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(atomicSector->unk04);
             atomicSector->unk04 = 0;
         }
         for (i = 0; i < 8; i++) {
             if (atomicSector->unk10[i] != 0) {
-                ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(atomicSector->unk10[i]);
+                ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(atomicSector->unk10[i]);
                 atomicSector->unk10[i] = 0;
             }
         }
@@ -222,10 +222,10 @@ void _rpWorldSectorDestroyRecurse(RWbaworldUnk02 *arg0)
             _rpMeshDestroy(atomicSector->unk78);
             atomicSector->unk78 = 0;
         }
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(atomicSector);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(atomicSector);
         break;
     case -2:
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0);
         break;
     default:
         plane = arg0;
@@ -237,7 +237,7 @@ void _rpWorldSectorDestroyRecurse(RWbaworldUnk02 *arg0)
             _rpWorldSectorDestroyRecurse(plane->unk0C);
         }
         plane->unk0C = 0;
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(plane);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(plane);
         break;
     }
 }
@@ -296,9 +296,9 @@ RWbasectorUnk01 *_rpSectorDefaultRenderCallBack(RWbasectorUnk01 *arg0)
 void _rpWorldRegisterWorld(RWbaworldUnk00 *arg0, int arg1)
 {
     RWbaworldUnk03 *entry;
-    RWbaframeUnk01 *link;
+    RWbamemoryUnk01 *link;
 
-    entry = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(
+    entry = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(
         ((RWbaworldUnk04 *)&RwEngineInstance[worldModule.unk00])->unk00, 0x40507);
     if (entry != 0) {
         entry->unk00 = arg0;
@@ -313,19 +313,19 @@ void _rpWorldRegisterWorld(RWbaworldUnk00 *arg0, int arg1)
 
 void _rpWorldUnregisterWorld(RWbaworldUnk00 *arg0)
 {
-    RWbaframeUnk01 *link = ((RWbaworldUnk04 *)&RwEngineInstance[worldModule.unk00])->unk04.unk00;
-    RWbaframeUnk01 *tail = &((RWbaworldUnk04 *)&RwEngineInstance[worldModule.unk00])->unk04;
+    RWbamemoryUnk01 *link = ((RWbaworldUnk04 *)&RwEngineInstance[worldModule.unk00])->unk04.unk00;
+    RWbamemoryUnk01 *tail = &((RWbaworldUnk04 *)&RwEngineInstance[worldModule.unk00])->unk04;
 
     for (; link != tail; link = link->unk00) {
         RWbaworldUnk03 *entry = (RWbaworldUnk03 *)((char *)link - 8);
 
         if (entry->unk00 == arg0) {
-            RWbaframeUnk01 *prev;
+            RWbamemoryUnk01 *prev;
 
             entry->unk08.unk04->unk00 = entry->unk08.unk00;
             prev = entry->unk08.unk04;
             entry->unk08.unk00->unk04 = prev;
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(
                 ((RWbaworldUnk04 *)&RwEngineInstance[worldModule.unk00])->unk00, entry);
             break;
         }
@@ -402,8 +402,8 @@ RWbaworldUnk00 *RpWorldUnlock(RWbaworldUnk00 *arg0)
 
 RWbaworldUnk00 *RpWorldSectorGetWorld(RWbasectorUnk01 *arg0)
 {
-    RWbaframeUnk01 *link;
-    RWbaframeUnk01 *end;
+    RWbamemoryUnk01 *link;
+    RWbamemoryUnk01 *end;
     RWbaworldUnk05 search;
     RWbaworldUnk03 *entry;
     char *worldEnd;
@@ -441,13 +441,13 @@ int RpWorldDestroy(RWbaworldUnk00 *arg0)
             _rpWorldSectorDeinstanceAll(arg0->unk1C);
         }
         _rwPluginRegistryDeInitObject(&worldTKList, arg0);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0);
     } else {
         if (arg0->unk1C != 0) {
             _rpWorldSectorDestroyRecurse(arg0->unk1C);
         }
         _rwPluginRegistryDeInitObject(&worldTKList, arg0);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0);
     }
     return 1;
 }
@@ -467,7 +467,7 @@ RWbaworldUnk00 *RpWorldCreate(RWbaworldUnk01 *arg0)
     RWbaerrUnk01 worldErr;
     RWbaerrUnk01 sectorErr;
 
-    world = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(worldTKList.unk00, 0x3000B);
+    world = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(worldTKList.unk00, 0x3000B);
     if (world == 0) {
         worldErr.unk00 = 2;
         worldErr.unk04 = _rwerror(0x80000013, worldTKList.unk00);
@@ -482,12 +482,12 @@ RWbaworldUnk00 *RpWorldCreate(RWbaworldUnk01 *arg0)
     _rpMaterialListInitialize(&world->unk10);
     (void)(world->unk0C = 2, world);
     (void)(world->unk08 = 0, world);
-    sector = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(sectorTKList.unk00, 0x3000B);
+    sector = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(sectorTKList.unk00, 0x3000B);
     if (sector == 0) {
         sectorErr.unk00 = 2;
         sectorErr.unk04 = _rwerror(0x80000013, 4);
         RwErrorSet(&sectorErr);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(world);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(world);
         return 0;
     }
     sector->unk00 = -1;
@@ -531,9 +531,9 @@ RWbaworldUnk00 *RpWorldCreate(RWbaworldUnk01 *arg0)
 
 RWbaworldUnk00 *RpWorldForAllLights(RWbaworldUnk00 *arg0, RWCBWorldLight arg1, void *arg2)
 {
-    RWbaframeUnk01 *node;
-    RWbaframeUnk01 *head;
-    RWbaframeUnk01 *after;
+    RWbamemoryUnk01 *node;
+    RWbamemoryUnk01 *head;
+    RWbamemoryUnk01 *after;
     RWbalightUnk03 *globalLight;
     RWbalightUnk03 *localLight;
 

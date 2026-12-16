@@ -10,7 +10,7 @@
 
 RWbatkregUnk00 textureTKList = {sizeof(RWbatexturUnk00), sizeof(RWbatexturUnk00)};
 RWbatkregUnk00 texDictTKList = {sizeof(RWbatexturUnk01), sizeof(RWbatexturUnk01)};
-static RWbatexturUnk03 textureModule;
+static RWbatkregUnk02 textureModule;
 static RWbatexturUnk01 *dummyTexDict;
 
 static char CalculateIndexCharacter(unsigned char arg0)
@@ -575,8 +575,8 @@ static int TextureAnnihilate(RWbatexturUnk00 *arg0)
         arg0->unk00 = 0;
     }
     arg0->unk54 = arg0->unk54 - 1;
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-        ->unk14(((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk08, arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)
+        ->unk134.unk14(((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk08, arg0);
     return 1;
 }
 
@@ -667,7 +667,7 @@ int RwTextureGetAutoMipmapping(void)
 RWbatexturUnk00 *RwTextureSetRaster(RWbatexturUnk00 *arg0, RWbarasterUnk00 *arg1)
 {
     if (arg1 != 0) {
-        if (((RWbadeviceUnk02 *)&RwEngineInstance[stkDeviceTable])->unk20(arg0, arg1, 0) != 0) {
+        if (((RWbadeviceUnk05 *)RwEngineInstance)->unk48.unk20(arg0, arg1, 0) != 0) {
             return arg0;
         } else {
             return 0;
@@ -691,8 +691,8 @@ RWbatexturUnk01 *RwTexDictionaryCreate(void)
     RWbamemoryUnk01 *entry;
     RWbamemoryUnk01 *own;
 
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-               ->unk10(((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk0C, 0x30016);
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)
+               ->unk134.unk10(((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk0C, 0x30016);
     if (made == 0) {
         return 0;
     }
@@ -722,8 +722,8 @@ int RwTexDictionaryDestroy(RWbatexturUnk01 *arg0)
     arg0->unk10.unk04->unk00 = arg0->unk10.unk00;
     back = arg0->unk10.unk04;
     arg0->unk10.unk00->unk04 = back;
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-        ->unk14(((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk0C, arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)
+        ->unk134.unk14(((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk0C, arg0);
     return 1;
 }
 
@@ -751,8 +751,8 @@ RWbatexturUnk00 *RwTextureCreate(RWbarasterUnk00 *arg0)
 {
     RWbatexturUnk00 *made;
 
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-               ->unk10(((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk08, 0x30006);
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)
+               ->unk134.unk10(((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk08, 0x30006);
     if (made != 0) {
         made->unk04 = 0;
         made->unk10[0] = 0;
@@ -950,8 +950,8 @@ void *_rwTextureClose(void *arg0, int arg1, int arg2)
     RWbamemoryUnk01 *after;
 
     if (((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk24 != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-            ->unk00.unk04(((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk24);
+        ((RWbadeviceUnk05 *)RwEngineInstance)
+            ->unk134.unk00.unk04(((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk24);
         ((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk24 = 0;
         ((RWbatexturUnk02 *)&RwEngineInstance[textureModule.unk00])->unk28 = 0;
     }

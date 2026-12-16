@@ -1,7 +1,7 @@
 #include "gameware/basector.h"
 
 RWbatkregUnk00 sectorTKList = {sizeof(RWbasectorUnk01), sizeof(RWbasectorUnk01)};
-static RWbasectorUnk00 sectorModule;
+static RWbatkregUnk02 sectorModule;
 
 void *_rpSectorOpen(void *arg0, int arg1, int arg2)
 {

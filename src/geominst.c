@@ -149,8 +149,8 @@ unsigned int rwGCNTexGetSize(RWvtxdescUnk00 *arg0, unsigned char arg1)
     return bytes;
 }
 
-unsigned int _rwGCNVtxFmtInstPos3D(void *arg0, RWgeominstUnk00 *arg1, unsigned int arg2, float arg3, int arg4, unsigned int arg5,
-                                   RWgeominstUnk00 *arg6)
+unsigned int _rwGCNVtxFmtInstPos3D(void *arg0, RWbavectorUnk02 *arg1, unsigned int arg2, float arg3, int arg4, unsigned int arg5,
+                                   RWbavectorUnk02 *arg6)
 {
     unsigned int bytes;
     float baseX;
@@ -160,7 +160,7 @@ unsigned int _rwGCNVtxFmtInstPos3D(void *arg0, RWgeominstUnk00 *arg1, unsigned i
     signed char *s8Out;
     unsigned short *u16Out;
     short *s16Out;
-    RWgeominstUnk00 *f32Out;
+    RWbavectorUnk02 *f32Out;
     int u8At;
     int s8At;
     int u16At;
@@ -269,10 +269,10 @@ unsigned int _rwGCNVtxFmtInstPos3D(void *arg0, RWgeominstUnk00 *arg1, unsigned i
     return bytes;
 }
 
-unsigned int _rwGCNVtxFmtInstNrm(void *arg0, RWgeominstUnk00 *arg1, unsigned int arg2, int arg3, unsigned int arg4)
+unsigned int _rwGCNVtxFmtInstNrm(void *arg0, RWbavectorUnk02 *arg1, unsigned int arg2, int arg3, unsigned int arg4)
 {
     short *s16Out;
-    RWgeominstUnk00 *f32Out;
+    RWbavectorUnk02 *f32Out;
     signed char *s8Out;
     unsigned int bytes;
     float s8Scale;
@@ -343,7 +343,7 @@ unsigned int _rwGCNVtxFmtInstNrm(void *arg0, RWgeominstUnk00 *arg1, unsigned int
 unsigned int _rwGCNVtxFmtInstNrmCmp(void *arg0, signed char *arg1, unsigned int arg2, int arg3, unsigned int arg4)
 {
     short *s16Out;
-    RWgeominstUnk00 *f32Out;
+    RWbavectorUnk02 *f32Out;
     signed char *s8Out;
     unsigned int bytes;
     float s8Scale;
@@ -351,9 +351,9 @@ unsigned int _rwGCNVtxFmtInstNrmCmp(void *arg0, signed char *arg1, unsigned int 
     int s8At;
     int s16At;
     int f32At;
-    RWgeominstUnk00 s8Unpacked;
-    RWgeominstUnk00 s16Unpacked;
-    RWgeominstUnk00 f32Unpacked;
+    RWbavectorUnk02 s8Unpacked;
+    RWbavectorUnk02 s16Unpacked;
+    RWbavectorUnk02 f32Unpacked;
 
     bytes = 0;
     switch (arg2) {
@@ -423,10 +423,10 @@ unsigned int _rwGCNVtxFmtInstNrmCmp(void *arg0, signed char *arg1, unsigned int 
     return bytes;
 }
 
-unsigned int _rwGCNVtxFmtInstNBT(void *arg0, RWgeominstUnk00 *arg1, unsigned int arg2, int arg3, unsigned int arg4)
+unsigned int _rwGCNVtxFmtInstNBT(void *arg0, RWbavectorUnk02 *arg1, unsigned int arg2, int arg3, unsigned int arg4)
 {
     short *s16Out;
-    RWgeominstUnk00 *f32Out;
+    RWbavectorUnk02 *f32Out;
     signed char *s8Out;
     unsigned int bytes;
     float s8Scale;
@@ -497,7 +497,7 @@ unsigned int _rwGCNVtxFmtInstNBT(void *arg0, RWgeominstUnk00 *arg1, unsigned int
 unsigned int _rwGCNVtxFmtInstNBTCmp(void *arg0, signed char *arg1, unsigned int arg2, int arg3, unsigned int arg4)
 {
     short *s16Out;
-    RWgeominstUnk00 *f32Out;
+    RWbavectorUnk02 *f32Out;
     signed char *s8Out;
     unsigned int bytes;
     float s8Scale;
@@ -505,9 +505,9 @@ unsigned int _rwGCNVtxFmtInstNBTCmp(void *arg0, signed char *arg1, unsigned int 
     int s8At;
     int s16At;
     int f32At;
-    RWgeominstUnk00 s8Unpacked;
-    RWgeominstUnk00 s16Unpacked;
-    RWgeominstUnk00 f32Unpacked;
+    RWbavectorUnk02 s8Unpacked;
+    RWbavectorUnk02 s16Unpacked;
+    RWbavectorUnk02 f32Unpacked;
 
     bytes = 0;
     switch (arg2) {
@@ -675,11 +675,11 @@ unsigned int _rwGCNVtxFmtInstClr(void *arg0, RWbaimageUnk01 *arg1, unsigned int 
     return bytes;
 }
 
-unsigned int _rwGCNVtxFmtInstTex(void *arg0, RWgeominstUnk01 *arg1, unsigned int arg2, float arg3, int arg4, unsigned int arg5)
+unsigned int _rwGCNVtxFmtInstTex(void *arg0, RWgeominstUnk00 *arg1, unsigned int arg2, float arg3, int arg4, unsigned int arg5)
 {
     unsigned short *u16Out;
     short *s16Out;
-    RWgeominstUnk01 *f32Out;
+    RWgeominstUnk00 *f32Out;
     unsigned int bytes;
     unsigned char *u8Out;
     signed char *s8Out;

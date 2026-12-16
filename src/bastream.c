@@ -10,7 +10,7 @@ typedef struct RWbastreamUnk07 {
     FILE *unk00;
 } RWbastreamUnk07;
 
-static RWbastreamUnk00 streamModule;
+static RWbatkregUnk02 streamModule;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 static unsigned int _rwStreamFreeListBlockSize = 0x10;
 static unsigned int _rwStreamFreeListPreallocBlocks = 1;
@@ -21,15 +21,15 @@ void *_rwStreamModuleOpen(void *arg0, int arg1, int arg2)
 {
     streamModule.unk00 = arg1;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    ((RWbastreamUnk01 *)&RwEngineInstance[streamModule.unk00])->unk00 = RwFreeListCreateAndPreallocateSpace(
+    ((RWbamemoryUnk03 *)&RwEngineInstance[streamModule.unk00])->unk00 = RwFreeListCreateAndPreallocateSpace(
         sizeof(RWbastreamUnk02), _rwStreamFreeListBlockSize, 4, _rwStreamFreeListPreallocBlocks, &_rwStreamFreeList,
         0x40404);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    ((RWbastreamUnk01 *)&RwEngineInstance[streamModule.unk00])->unk00 =
+    ((RWbamemoryUnk03 *)&RwEngineInstance[streamModule.unk00])->unk00 =
         RwFreeListCreate(sizeof(RWbastreamUnk02), 10, 0);
 #endif
-    if (((RWbastreamUnk01 *)&RwEngineInstance[streamModule.unk00])->unk00 == 0) {
+    if (((RWbamemoryUnk03 *)&RwEngineInstance[streamModule.unk00])->unk00 == 0) {
         return 0;
     }
     streamModule.unk04 += 1;
@@ -38,8 +38,8 @@ void *_rwStreamModuleOpen(void *arg0, int arg1, int arg2)
 
 void *_rwStreamModuleClose(void *arg0, int arg1, int arg2)
 {
-    if (((RWbastreamUnk01 *)&RwEngineInstance[streamModule.unk00])->unk00 != 0) {
-        RwFreeListDestroy(((RWbastreamUnk01 *)&RwEngineInstance[streamModule.unk00])->unk00);
+    if (((RWbamemoryUnk03 *)&RwEngineInstance[streamModule.unk00])->unk00 != 0) {
+        RwFreeListDestroy(((RWbamemoryUnk03 *)&RwEngineInstance[streamModule.unk00])->unk00);
     }
     streamModule.unk04 -= 1;
     return arg0;
@@ -256,10 +256,10 @@ RWbastreamUnk02 *RwStreamWrite(RWbastreamUnk02 *arg0, const void *arg1, unsigned
 
         if (span->unk08 == 0) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            span->unk08 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(0x200, 0x30404);
+            span->unk08 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(0x200, 0x30404);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-            span->unk08 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(0x200);
+            span->unk08 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(0x200);
 #endif
             if (span->unk08 == 0) {
                 RWbaerrUnk01 err;
@@ -281,10 +281,10 @@ RWbastreamUnk02 *RwStreamWrite(RWbastreamUnk02 *arg0, const void *arg1, unsigned
                 size = arg2 + span->unk04;
             }
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            grown = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk08(span->unk08, size, 0x1030404);
+            grown = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk08(span->unk08, size, 0x1030404);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-            grown = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk08(span->unk08, size);
+            grown = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk08(span->unk08, size);
 #endif
             if (grown == 0) {
                 RWbaerrUnk01 err;
@@ -411,8 +411,8 @@ int RwStreamClose(RWbastreamUnk02 *arg0, void *arg1)
     }
     }
     if (arg0->unk20 != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(
-            ((RWbastreamUnk01 *)&RwEngineInstance[streamModule.unk00])->unk00, arg0);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(
+            ((RWbamemoryUnk03 *)&RwEngineInstance[streamModule.unk00])->unk00, arg0);
     }
     return result;
 }
@@ -422,16 +422,16 @@ RWbastreamUnk02 *RwStreamOpen(int arg0, int arg1, void *arg2)
     RWbastreamUnk02 *entry;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    entry = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(
-        ((RWbastreamUnk01 *)&RwEngineInstance[streamModule.unk00])->unk00, 0x30404);
+    entry = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(
+        ((RWbamemoryUnk03 *)&RwEngineInstance[streamModule.unk00])->unk00, 0x30404);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    entry = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(
-        ((RWbastreamUnk01 *)&RwEngineInstance[streamModule.unk00])->unk00);
+    entry = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(
+        ((RWbamemoryUnk03 *)&RwEngineInstance[streamModule.unk00])->unk00);
 #endif
     if (_rwStreamInitialize(entry, 1, arg0, arg1, arg2) == 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(
-            ((RWbastreamUnk01 *)&RwEngineInstance[streamModule.unk00])->unk00, entry);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(
+            ((RWbamemoryUnk03 *)&RwEngineInstance[streamModule.unk00])->unk00, entry);
         entry = 0;
     }
     return entry;
