@@ -2,7 +2,7 @@
 #include "gameware/badevice.h"
 #include "gameware/version.h"
 
-static RWbaerrUnk00 errorModule;
+static RWbatkregUnk02 errorModule;
 
 void *_rwErrorOpen(void *arg0, int arg1, int arg2)
 {

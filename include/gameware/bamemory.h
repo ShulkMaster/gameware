@@ -18,6 +18,10 @@ typedef struct RWbamemoryUnk00 {
     RWbamemoryUnk01 unk1C;
 } RWbamemoryUnk00;
 
+typedef struct RWbamemoryUnk03 {
+    RWbamemoryUnk00 *unk00;
+} RWbamemoryUnk03;
+
 #ifdef GW_PLATFORM_GCN
 enum {
     stkFreeListAlign = 4

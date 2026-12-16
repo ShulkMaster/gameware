@@ -1,10 +1,7 @@
 #ifndef GAMEWARE_BAERR_H
 #define GAMEWARE_BAERR_H
 
-typedef struct RWbaerrUnk00 {
-    int unk00;
-    int unk04;
-} RWbaerrUnk00;
+#include "gameware/batkreg.h"
 
 typedef struct RWbaerrUnk01 {
     int unk00;

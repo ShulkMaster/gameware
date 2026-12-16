@@ -20,7 +20,7 @@ RWp2coreUnk03 *RxNodeDefinitionGetClipLine(void);
 RWp2coreUnk03 *RxNodeDefinitionGetSubmitLine(void);
 #endif
 
-RWbaim3dUnk00 _rwIm3DModule;
+RWbatkregUnk02 _rwIm3DModule;
 RWbaim3dUnk04 *_rwIm3DGlobals;
 
 void *RwIm3DTransform(void *arg0, unsigned int arg1, RWbavectorUnk03 *arg2, int arg3)

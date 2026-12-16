@@ -4,11 +4,7 @@
 #include "gameware/bamateri.h"
 #include "gameware/batextur.h"
 #include "gameware/gcpipe.h"
-
-typedef struct RWalphapassUnk00 {
-    int unk00;
-    int unk04;
-} RWalphapassUnk00;
+#include "gameware/batkreg.h"
 
 typedef struct RWalphapassUnk01 {
     RWbatexturUnk00 *unk00;

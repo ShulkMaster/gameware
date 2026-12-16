@@ -59,10 +59,6 @@ typedef struct RWbadeviceUnk02 {
     RWCBDeviceTableEntry unk70;
 } RWbadeviceUnk02;
 
-typedef struct RWbadeviceUnk03 {
-    unsigned short unk00;
-} RWbadeviceUnk03;
-
 struct RWdl2drendUnk00;
 
 typedef int (*RWCBRwDlSystem)(int, void *, void *, int);
@@ -97,7 +93,7 @@ typedef struct RWbadeviceUnk05 {
     unsigned char unk0C[4];
     RWbadeviceUnk07 unk10;
     RWbadeviceUnk02 unk48;
-    RWbaframeUnk01 unkBC;
+    RWbamemoryUnk01 unkBC;
     RWCBEngineFunc unkC4[11];
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
     RWCBEngineFunc unkF0[17];
@@ -111,12 +107,8 @@ typedef struct RWbadeviceUnk05 {
 } RWbadeviceUnk05;
 
 enum {
-    stkEngineLightPass = GW_OFFSETOF(RWbadeviceUnk05, unk0A),
-    stkDeviceTable = GW_OFFSETOF(RWbadeviceUnk05, unk48),
     stkFileTable = GW_OFFSETOF(RWbadeviceUnk05, unkC4),
-    stkStringTable = GW_OFFSETOF(RWbadeviceUnk05, unkF0),
-    stkEngineMemory = GW_OFFSETOF(RWbadeviceUnk05, unk134),
-    stkEnginePhase = GW_OFFSETOF(RWbadeviceUnk05, unk150)
+    stkStringTable = GW_OFFSETOF(RWbadeviceUnk05, unkF0)
 };
 
 int RwEngineInit(RWbamemoryUnk02 *arg0, unsigned int arg1, unsigned int arg2);

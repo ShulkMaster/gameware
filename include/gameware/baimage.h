@@ -2,6 +2,7 @@
 #define GAMEWARE_BAIMAGE_H
 
 #include "gameware/bamemory.h"
+#include "gameware/batkreg.h"
 
 typedef struct RWbaimageUnk01 {
     unsigned char unk00;
@@ -19,11 +20,6 @@ typedef struct RWbaimageUnk00 {
     unsigned char *unk14;
     RWbaimageUnk01 *unk18;
 } RWbaimageUnk00;
-
-typedef struct RWbaimageUnk02 {
-    int unk00;
-    int unk04;
-} RWbaimageUnk02;
 
 typedef RWbaimageUnk00 *(*RWCBImageLoader)(char *);
 typedef char *(*RWCBNameVisitor)(char *, void *);

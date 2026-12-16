@@ -3,11 +3,7 @@
 
 #include "gameware/bamemory.h"
 #include "gameware/bavector.h"
-
-typedef struct RWbamatrixUnk00 {
-    int unk00;
-    int unk04;
-} RWbamatrixUnk00;
+#include "gameware/batkreg.h"
 
 typedef struct RWbamatrixUnk01 {
     float unk00;

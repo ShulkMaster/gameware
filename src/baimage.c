@@ -14,7 +14,7 @@ static unsigned int _rwImageFreeListPreallocBlocks = 1;
 static unsigned int _rwImageFormatFreeListPreallocBlocks = 1;
 static RWbamemoryUnk00 _rwImageFreeList;
 static RWbamemoryUnk00 _rwImageFormatFreeList;
-static RWbaimageUnk02 imageModule;
+static RWbatkregUnk02 imageModule;
 
 void *_rwImageOpen(void *arg0, int arg1, int arg2)
 {
@@ -494,7 +494,7 @@ RWbaimageUnk01 *RwRGBASetFromPixel(RWbaimageUnk01 *arg0, int arg1, int arg2)
     int packed;
 
     packed = arg1;
-    ((RWbadeviceUnk02 *)&RwEngineInstance[stkDeviceTable])->unk0C(arg0, &packed, arg2);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk48.unk0C(arg0, &packed, arg2);
     return arg0;
 }
 

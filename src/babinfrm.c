@@ -21,7 +21,7 @@ int RwFrameRegisterPluginStream(unsigned int arg0, RWCBStreamRead arg1, RWCBStre
 RWbabinfrmUnk00 *_rwFrameListDeinitialize(RWbabinfrmUnk00 *arg0)
 {
     if (arg0->unk04 != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0->unk00);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0->unk00);
     }
     return arg0;
 }
@@ -51,10 +51,10 @@ RWbabinfrmUnk00 *_rwFrameListStreamRead(void *arg0, RWbabinfrmUnk00 *arg1)
 #endif
         arg1->unk04 = count;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-        arg1->unk00 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(count * sizeof(RWbaframeUnk00 *), 0x3000E);
+        arg1->unk00 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(count * sizeof(RWbaframeUnk00 *), 0x3000E);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-        arg1->unk00 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(count * sizeof(RWbaframeUnk00 *));
+        arg1->unk00 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(count * sizeof(RWbaframeUnk00 *));
 #endif
         if (arg1->unk00 == 0) {
             allocErr.unk00 = 1;
@@ -65,7 +65,7 @@ RWbabinfrmUnk00 *_rwFrameListStreamRead(void *arg0, RWbabinfrmUnk00 *arg1)
         slot = 0;
         while (slot < count) {
             if (RwStreamRead(arg0, &rec, 0x38) != 0x38) {
-                ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg1->unk00);
+                ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg1->unk00);
                 return 0;
             }
 #ifdef GW_PLATFORM_GCN
@@ -79,7 +79,7 @@ RWbabinfrmUnk00 *_rwFrameListStreamRead(void *arg0, RWbabinfrmUnk00 *arg1)
 #endif
             made = RwFrameCreate();
             if (made == 0) {
-                ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg1->unk00);
+                ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg1->unk00);
                 return 0;
             }
             xform = &made->unk10;
@@ -120,7 +120,7 @@ RWbabinfrmUnk00 *_rwFrameListStreamRead(void *arg0, RWbabinfrmUnk00 *arg1)
         if (_rwPluginRegistryReadDataChunks(&frameTKList, arg0, entry) == 0) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
             RwFrameDestroyHierarchy(*arg1->unk00);
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg1->unk00);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg1->unk00);
 #endif
             return 0;
         }

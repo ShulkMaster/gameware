@@ -9,15 +9,6 @@
 #include "gameware/bavector.h"
 #include "gameware/version.h"
 
-typedef struct RWbacameraUnk00 {
-    int unk00;
-    int unk04;
-} RWbacameraUnk00;
-
-typedef struct RWbacameraUnk01 {
-    RWbamemoryUnk00 *unk00;
-} RWbacameraUnk01;
-
 typedef struct RWbacameraUnk02 {
     float unk00;
     float unk04;
@@ -67,11 +58,6 @@ typedef struct RWbacameraUnk04 {
 #endif
 } RWbacameraUnk04;
 
-typedef struct RWbacameraUnk05 {
-    RWbavectorUnk02 unk00;
-    float unk0C;
-} RWbacameraUnk05;
-
 typedef struct RWbacameraUnk06 {
     float unk00;
 } RWbacameraUnk06;
@@ -84,7 +70,7 @@ RWbacameraUnk04 *RwCameraEndUpdate(RWbacameraUnk04 *arg0);
 RWbacameraUnk04 *RwCameraBeginUpdate(RWbacameraUnk04 *arg0);
 RWbacameraUnk04 *RwCameraSetNearClipPlane(RWbacameraUnk04 *arg0, float arg1);
 RWbacameraUnk04 *RwCameraSetFarClipPlane(RWbacameraUnk04 *arg0, float arg1);
-int RwCameraFrustumTestSphere(RWbacameraUnk04 *arg0, RWbacameraUnk05 *arg1);
+int RwCameraFrustumTestSphere(RWbacameraUnk04 *arg0, RWbavectorUnk04 *arg1);
 RWbacameraUnk04 *RwCameraClear(RWbacameraUnk04 *arg0, void *arg1, int arg2);
 RWbacameraUnk04 *RwCameraShowRaster(RWbacameraUnk04 *arg0, void *arg1, int arg2);
 RWbacameraUnk04 *RwCameraSetProjection(RWbacameraUnk04 *arg0, int arg1);

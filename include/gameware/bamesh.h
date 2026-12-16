@@ -5,11 +5,7 @@
 #include "gameware/bamateri.h"
 #include "gameware/bamatlst.h"
 #include "gameware/bamemory.h"
-
-typedef struct RWbameshUnk00 {
-    int unk00;
-    int unk04;
-} RWbameshUnk00;
+#include "gameware/batkreg.h"
 
 typedef struct RWbameshUnk01 {
     unsigned int unk00;
@@ -60,7 +56,7 @@ typedef struct RWbameshUnk06 {
 
 typedef RWbameshUnk05 *(*RWCBSortPolygonsInTriListMesh)(RWbameshUnk05 *, RWbameshUnk01 *, void *);
 
-extern RWbameshUnk00 meshModule;
+extern RWbatkregUnk02 meshModule;
 
 void _rpMeshHeaderDestroy(RWbameshUnk01 *arg0);
 RWbameshUnk01 *_rpMeshHeaderCreate(unsigned int arg0);

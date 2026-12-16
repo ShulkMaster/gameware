@@ -11,7 +11,7 @@
 
 unsigned int alphaPassPluginOffset = -1;
 
-static RWalphapassUnk00 AlphaPassModule;
+static RWbatkregUnk02 AlphaPassModule;
 
 static void *AlphaPassOpen(void *arg0, int arg1, int arg2)
 {
@@ -156,7 +156,7 @@ static int AlphaPassMaterialStreamGetSize(void *arg0, int arg1, int arg2)
 
 int RpMatGCAlphaPassAttach(void)
 {
-    int materialSize = 0x17;
+    int materialSize = sizeof(RWalphapassUnk01) + 15;
     int registered;
 
     registered = RwEngineRegisterPlugin(0, 0xE3, AlphaPassOpen, AlphaPassClose);
