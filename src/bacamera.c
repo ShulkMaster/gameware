@@ -24,7 +24,7 @@ static RWbamemoryUnk00 _rwCameraFreeList;
 static unsigned int _rwCameraFreeListBlockSize = 4;
 static unsigned int _rwCameraFreeListPreallocBlocks = 1;
 #endif
-static RWbacameraUnk00 cameraModule;
+static RWbatkregUnk02 cameraModule;
 
 #ifdef GW_PLATFORM_PS2
 static inline float fn_invSqrt(float arg0)
@@ -525,7 +525,7 @@ static RWbacameraUnk04 *CameraEndUpdate(RWbacameraUnk04 *arg0)
 {
     RWCBDeviceTableEntry slot;
 
-    slot = ((RWbadeviceUnk02 *)&RwEngineInstance[stkDeviceTable])->unk28;
+    slot = ((RWbadeviceUnk05 *)RwEngineInstance)->unk48.unk28;
     if (slot(0, arg0, 0) != 0) {
         ((RWbadeviceUnk05 *)RwEngineInstance)->unk00 = 0;
         return arg0;
@@ -540,7 +540,7 @@ static RWbacameraUnk04 *CameraBeginUpdate(RWbacameraUnk04 *arg0)
 
     ((RWbadeviceUnk05 *)RwEngineInstance)->unk00 = arg0;
     _rwFrameSyncDirty();
-    slot = ((RWbadeviceUnk02 *)&RwEngineInstance[stkDeviceTable])->unk04;
+    slot = ((RWbadeviceUnk05 *)RwEngineInstance)->unk48.unk04;
     if (slot(0, arg0, 0) != 0) {
         _rwPipeInitForCamera(arg0);
         return arg0;
@@ -551,9 +551,9 @@ static RWbacameraUnk04 *CameraBeginUpdate(RWbacameraUnk04 *arg0)
 
 void *_rwCameraClose(void *arg0, int arg1, int arg2)
 {
-    if (((RWbacameraUnk01 *)&RwEngineInstance[cameraModule.unk00])->unk00 != 0) {
-        RwFreeListDestroy(((RWbacameraUnk01 *)&RwEngineInstance[cameraModule.unk00])->unk00);
-        ((RWbacameraUnk01 *)&RwEngineInstance[cameraModule.unk00])->unk00 = 0;
+    if (((RWbamemoryUnk03 *)&RwEngineInstance[cameraModule.unk00])->unk00 != 0) {
+        RwFreeListDestroy(((RWbamemoryUnk03 *)&RwEngineInstance[cameraModule.unk00])->unk00);
+        ((RWbamemoryUnk03 *)&RwEngineInstance[cameraModule.unk00])->unk00 = 0;
     }
     cameraModule.unk04 -= 1;
     return arg0;
@@ -563,15 +563,15 @@ void *_rwCameraOpen(void *arg0, int arg1, int arg2)
 {
     cameraModule.unk00 = arg1;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    ((RWbacameraUnk01 *)&RwEngineInstance[cameraModule.unk00])->unk00 =
+    ((RWbamemoryUnk03 *)&RwEngineInstance[cameraModule.unk00])->unk00 =
         RwFreeListCreateAndPreallocateSpace(cameraTKList.unk00, _rwCameraFreeListBlockSize, stkFreeListAlign,
                                             _rwCameraFreeListPreallocBlocks, &_rwCameraFreeList, 0x40005);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    ((RWbacameraUnk01 *)&RwEngineInstance[cameraModule.unk00])->unk00 =
+    ((RWbamemoryUnk03 *)&RwEngineInstance[cameraModule.unk00])->unk00 =
         RwFreeListCreate(cameraTKList.unk00, 4, stkFreeListAlign);
 #endif
-    if (((RWbacameraUnk01 *)&RwEngineInstance[cameraModule.unk00])->unk00 == 0) {
+    if (((RWbamemoryUnk03 *)&RwEngineInstance[cameraModule.unk00])->unk00 == 0) {
         return 0;
     }
     cameraModule.unk04 += 1;
@@ -618,7 +618,7 @@ RWbacameraUnk04 *RwCameraSetFarClipPlane(RWbacameraUnk04 *arg0, float arg1)
     return arg0;
 }
 
-int RwCameraFrustumTestSphere(RWbacameraUnk04 *arg0, RWbacameraUnk05 *arg1)
+int RwCameraFrustumTestSphere(RWbacameraUnk04 *arg0, RWbavectorUnk04 *arg1)
 {
     RWbacameraUnk03 *face;
     int count;
@@ -652,7 +652,7 @@ RWbacameraUnk04 *RwCameraClear(RWbacameraUnk04 *arg0, void *arg1, int arg2)
 {
     RWCBDeviceTableEntry slot;
 
-    slot = ((RWbadeviceUnk02 *)&RwEngineInstance[stkDeviceTable])->unk54;
+    slot = ((RWbadeviceUnk05 *)RwEngineInstance)->unk48.unk54;
     if (slot(arg0, arg1, arg2) != 0) {
         return arg0;
     } else {
@@ -718,20 +718,20 @@ int RwCameraDestroy(RWbacameraUnk04 *arg0)
 {
     _rwPluginRegistryDeInitObject(&cameraTKList, arg0);
     _rwObjectHasFrameReleaseFrame(arg0);
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(
-        ((RWbacameraUnk01 *)&RwEngineInstance[cameraModule.unk00])->unk00, arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(
+        ((RWbamemoryUnk03 *)&RwEngineInstance[cameraModule.unk00])->unk00, arg0);
     return 1;
 }
 
 RWbacameraUnk04 *RwCameraCreate(void)
 {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    RWbacameraUnk04 *created = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(
-        ((RWbacameraUnk01 *)&RwEngineInstance[cameraModule.unk00])->unk00, 0x30005);
+    RWbacameraUnk04 *created = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(
+        ((RWbamemoryUnk03 *)&RwEngineInstance[cameraModule.unk00])->unk00, 0x30005);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    RWbacameraUnk04 *created = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(
-        ((RWbacameraUnk01 *)&RwEngineInstance[cameraModule.unk00])->unk00);
+    RWbacameraUnk04 *created = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(
+        ((RWbamemoryUnk03 *)&RwEngineInstance[cameraModule.unk00])->unk00);
 #endif
 
     if (created == 0) {

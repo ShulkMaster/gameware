@@ -166,7 +166,7 @@ static void *SpecularGeometryDestructor(void *arg0, int arg1, int arg2)
 
     ext = (RWrpspecularUnk00 *)((unsigned char *)arg0 + SpecularGeometryOffset);
     if (ext->unk00 != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(ext->unk00);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(ext->unk00);
     }
     return arg0;
 }
@@ -179,7 +179,7 @@ static void *SpecularGeometryCopy(void *arg0, void *arg1, int arg2, int arg3)
     to = (RWrpspecularUnk00 *)((unsigned char *)arg0 + SpecularGeometryOffset);
     from = (RWrpspecularUnk00 *)((unsigned char *)arg1 + SpecularGeometryOffset);
     if (to->unk00 != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(to->unk00);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(to->unk00);
     }
     to->unk00 = from->unk00;
     to->unk04 = from->unk04;
@@ -283,12 +283,12 @@ int RpSpecularPluginAttach(void)
     if (RwEngineRegisterPlugin(0, 0xFF, SpecularOpen, SpecularClose) < 0) {
         return 0;
     }
-    SpecularGeometryOffset = RpGeometryRegisterPlugin(8, 0x1FF, SpecularGeometryConstructor,
+    SpecularGeometryOffset = RpGeometryRegisterPlugin(sizeof(RWrpspecularUnk00), 0x1FF, SpecularGeometryConstructor,
                                                       SpecularGeometryDestructor, SpecularGeometryCopy);
     if (SpecularGeometryOffset < 0) {
         return 0;
     }
-    SpecularMaterialOffset = RpMaterialRegisterPlugin(0x30, 0x1FF, SpecularMaterialConstructor,
+    SpecularMaterialOffset = RpMaterialRegisterPlugin(sizeof(RWrpspecularUnk01), 0x1FF, SpecularMaterialConstructor,
                                                       SpecularMaterialDestructor, SpecularMaterialCopy);
     if (SpecularMaterialOffset < 0) {
         return 0;

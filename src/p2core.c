@@ -63,7 +63,7 @@ int _rxPipelineOpen(void)
 static inline void fn_dropNodeData(RWp2coreUnk02 *arg0)
 {
     if (arg0->unk20 != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0->unk20);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0->unk20);
         arg0->unk20 = 0;
         arg0->unk24 = 0;
     }
@@ -72,7 +72,7 @@ static inline void fn_dropNodeData(RWp2coreUnk02 *arg0)
 static inline void fn_dropNodeDef(RWp2coreUnk02 *arg0)
 {
     if (arg0->unk00->unk38 != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0->unk00);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0->unk00);
         arg0->unk00 = 0;
     }
 }
@@ -207,12 +207,12 @@ RWp2coreUnk01 *RxPipelineCreate(void)
     RWp2coreUnk01 *made;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-               ->unk10(((RWp2coreUnk00 *)&RwEngineInstance[_rxPipelineGlobalsOffset])->unk00, 0x30409);
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)
+               ->unk134.unk10(((RWp2coreUnk00 *)&RwEngineInstance[_rxPipelineGlobalsOffset])->unk00, 0x30409);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-               ->unk10(((RWp2coreUnk00 *)&RwEngineInstance[_rxPipelineGlobalsOffset])->unk00);
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)
+               ->unk134.unk10(((RWp2coreUnk00 *)&RwEngineInstance[_rxPipelineGlobalsOffset])->unk00);
 #endif
     if (made != 0) {
         memset(made, 0, sizeof(*made));
@@ -245,11 +245,11 @@ void _rxPipelineDestroy(RWp2coreUnk01 *arg0)
     }
     arg0->unk08 = 0;
     if (arg0->unk20 != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0->unk20);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0->unk20);
         arg0->unk20 = 0;
         arg0->unk24 = 0;
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-        ->unk14(((RWp2coreUnk00 *)&RwEngineInstance[_rxPipelineGlobalsOffset])->unk00, arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)
+        ->unk134.unk14(((RWp2coreUnk00 *)&RwEngineInstance[_rxPipelineGlobalsOffset])->unk00, arg0);
     arg0 = 0;
 }

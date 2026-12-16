@@ -19,7 +19,7 @@ static RWbamemoryUnk00 _rpMaterialFreeList;
 static unsigned int _rpMaterialFreeListBlockSize = 0x100;
 static unsigned int _rpMaterialFreeListPreallocBlocks = 1;
 #endif
-static RWbamateriUnk02 materialModule;
+static RWbatkregUnk02 materialModule;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 static unsigned int lastSeenRightsPluginId;
 static int lastSeenExtraData;
@@ -76,14 +76,14 @@ void *_rpMaterialOpen(void *arg0, int arg1, int arg2)
 {
     materialModule.unk00 = arg1;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    ((RWbamateriUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00 =
+    ((RWbamemoryUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00 =
         RwFreeListCreateAndPreallocateSpace(materialTKList.unk00, _rpMaterialFreeListBlockSize, 4,
                                             _rpMaterialFreeListPreallocBlocks, &_rpMaterialFreeList, 0x40007);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    ((RWbamateriUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00 = RwFreeListCreate(materialTKList.unk00, 20, 0);
+    ((RWbamemoryUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00 = RwFreeListCreate(materialTKList.unk00, 20, 0);
 #endif
-    if (((RWbamateriUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00 == 0) {
+    if (((RWbamemoryUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00 == 0) {
         return 0;
     }
     materialModule.unk04 += 1;
@@ -92,9 +92,9 @@ void *_rpMaterialOpen(void *arg0, int arg1, int arg2)
 
 void *_rpMaterialClose(void *arg0, int arg1, int arg2)
 {
-    if (((RWbamateriUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00 != 0) {
-        RwFreeListDestroy(((RWbamateriUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00);
-        ((RWbamateriUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00 = 0;
+    if (((RWbamemoryUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00 != 0) {
+        RwFreeListDestroy(((RWbamemoryUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00);
+        ((RWbamemoryUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00 = 0;
     }
     materialModule.unk04 -= 1;
     return arg0;
@@ -106,12 +106,12 @@ RWbamateriUnk00 *RpMaterialCreate(void)
     RWbaimageUnk01 white;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(
-        ((RWbamateriUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00, 0x30007);
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(
+        ((RWbamemoryUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00, 0x30007);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(
-        ((RWbamateriUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00);
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(
+        ((RWbamemoryUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00);
 #endif
     if (made == 0) {
         return 0;
@@ -144,8 +144,8 @@ int RpMaterialDestroy(RWbamateriUnk00 *arg0)
     if (arg0->unk18 == 1) {
         _rwPluginRegistryDeInitObject(&materialTKList, arg0);
         RpMaterialSetTexture(arg0, 0);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(
-            ((RWbamateriUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00, arg0);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(
+            ((RWbamemoryUnk03 *)&RwEngineInstance[materialModule.unk00])->unk00, arg0);
     } else {
         arg0->unk18 -= 1;
     }

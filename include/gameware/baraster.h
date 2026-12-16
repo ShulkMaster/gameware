@@ -24,11 +24,6 @@ typedef struct RWbarasterUnk00 {
     unsigned char unk30[4];
 } RWbarasterUnk00;
 
-typedef struct RWbarasterUnk01 {
-    int unk00;
-    int unk04;
-} RWbarasterUnk01;
-
 typedef struct RWbarasterUnk02 {
     RWbarasterUnk00 *unk00;
     unsigned char unk04[0x24];

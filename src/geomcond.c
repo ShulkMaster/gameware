@@ -92,7 +92,7 @@ unsigned short **IndexDataCreateRemapped(RWgeomcondUnk00 *arg0, unsigned short *
     unsigned int bytes = arg2 * sizeof(unsigned short *);
 
     bytes = bytes + arg2 * (arg3 * 2);
-    table = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes, 0x3050D);
+    table = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes, 0x3050D);
     if (table == 0) {
         return 0;
     }
@@ -122,7 +122,7 @@ RWgeomcondUnk01 *VertexDataCreateRemapped(RWgeomcondUnk00 *arg0, RWgeomcondUnk02
     for (at = 0; at < arg2; at++) {
         bytes = bytes + TypeGetSize(arg1[at].unk04) * arg0[at].unk04;
     }
-    table = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes, 0x3050D);
+    table = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes, 0x3050D);
     if (table == 0) {
         return 0;
     }
@@ -164,7 +164,7 @@ RWgeomcondUnk00 *VertexDataCreateMaps(RWgeomcondUnk02 *arg0, unsigned int arg1, 
 
     cells = arg1 * arg2;
     bytes = arg1 * sizeof(RWgeomcondUnk00) + cells * sizeof(int);
-    table = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes, 0x3050D);
+    table = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes, 0x3050D);
     if (table == 0) {
         return 0;
     }

@@ -7,7 +7,7 @@
 
 static inline void fn_presetVector(RWp2renderstateUnk00 *arg0)
 {
-    RWp2renderstateUnk01 solid = {{0xFF, 0xFF, 0xFF, 0xFF}};
+    RWbaimageUnk01 solid = {0xFF, 0xFF, 0xFF, 0xFF};
 
     arg0->unk00 = 7;
     arg0->unk04 = 2;
@@ -31,7 +31,7 @@ RWp2renderstateUnk00 *RxRenderStateVectorSetDefaultRenderStateVector(RWp2renders
     RWbaerrUnk01 missing;
 
     if (arg0 != 0) {
-        if (((RWbadeviceUnk01 *)&RwEngineInstance[stkEnginePhase])->unk00 == 3) {
+        if (((RWbadeviceUnk05 *)RwEngineInstance)->unk150.unk00 == 3) {
             *arg0 = ((RWp2coreUnk00 *)&RwEngineInstance[_rxPipelineGlobalsOffset])->unk04;
         } else if (arg0 != &((RWp2coreUnk00 *)&RwEngineInstance[_rxPipelineGlobalsOffset])->unk04) {
             mismatch.unk00 = 1;

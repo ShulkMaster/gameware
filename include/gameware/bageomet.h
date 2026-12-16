@@ -7,18 +7,12 @@
 #include "gameware/bamesh.h"
 #include "gameware/baresour.h"
 #include "gameware/batkreg.h"
+#include "gameware/bavector.h"
 #include "gameware/version.h"
-
-typedef struct RWbageometUnk02 {
-    float unk00;
-    float unk04;
-    float unk08;
-    float unk0C;
-} RWbageometUnk02;
 
 typedef struct RWbageometUnk01 {
     struct RWbageometUnk00 *unk00;
-    RWbageometUnk02 unk04;
+    RWbavectorUnk04 unk04;
     float *unk14;
     float *unk18;
 } RWbageometUnk01;
@@ -62,11 +56,6 @@ typedef struct RWbageometUnk00 {
 #endif
 } RWbageometUnk00;
 
-typedef struct RWbageometUnk04 {
-    int unk00;
-    int unk04;
-} RWbageometUnk04;
-
 typedef struct RWbageometUnk05 {
     int unk00;
     int unk04;
@@ -75,7 +64,7 @@ typedef struct RWbageometUnk05 {
 } RWbageometUnk05;
 
 typedef struct RWbageometUnk06 {
-    RWbageometUnk02 unk00;
+    RWbavectorUnk04 unk00;
     int unk10;
     int unk14;
 } RWbageometUnk06;

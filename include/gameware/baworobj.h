@@ -7,11 +7,7 @@
 #include "gameware/balight.h"
 #include "gameware/bamemory.h"
 #include "gameware/baworld.h"
-
-typedef struct RWbaworobjUnk00 {
-    int unk00;
-    int unk04;
-} RWbaworobjUnk00;
+#include "gameware/batkreg.h"
 
 typedef struct RWbaworobjUnk01 {
     RWbamemoryUnk00 *unk00;
@@ -34,9 +30,9 @@ typedef struct RWbaworobjUnk03 {
 } RWbaworobjUnk03;
 
 typedef struct RWbaworobjUnk04 {
-    RWbaframeUnk01 unk00;
+    RWbamemoryUnk01 unk00;
     void *unk08;
-    RWbaframeUnk01 unk0C;
+    RWbamemoryUnk01 unk0C;
     RWbasectorUnk01 *unk14;
 } RWbaworobjUnk04;
 

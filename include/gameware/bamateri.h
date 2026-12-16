@@ -22,15 +22,6 @@ typedef struct RWbamateriUnk00 {
     short unk18;
 } RWbamateriUnk00;
 
-typedef struct RWbamateriUnk02 {
-    int unk00;
-    int unk04;
-} RWbamateriUnk02;
-
-typedef struct RWbamateriUnk03 {
-    RWbamemoryUnk00 *unk00;
-} RWbamateriUnk03;
-
 typedef struct RWbamateriUnk04 {
     unsigned char unk00[4];
     RWbaimageUnk01 unk04;

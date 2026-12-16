@@ -32,7 +32,7 @@ static RWmultiTexGcnDataUnk00 *GameCubeMTEffectStreamWrite(RWmultiTexGcnDataUnk0
     RWmultiTexGcnDataUnk07 head;
     RWmultiTexGcnDataUnk08 out1;
     RWmultiTexGcnDataUnk09 out2;
-    RWmultiTexGcnDataUnk10 out3;
+    RWbaimageUnk01 out3;
     RWmultiTexGcnDataUnk11 out4;
     RWmultiTexGcnDataUnk12 out5;
 
@@ -151,7 +151,7 @@ static RWmultiTexGcnDataUnk00 *GameCubeMTEffectStreamRead(RWbastreamUnk02 *arg0)
     RWmultiTexGcnDataUnk13 header;
     RWmultiTexGcnDataUnk08 recordA;
     RWmultiTexGcnDataUnk14 recordB;
-    RWmultiTexGcnDataUnk10 recordC;
+    RWbaimageUnk01 recordC;
     RWmultiTexGcnDataUnk11 recordD;
     RWmultiTexGcnDataUnk12 recordE;
     RWmultiTexGcnDataUnk02 *slotA;
@@ -179,7 +179,7 @@ static RWmultiTexGcnDataUnk00 *GameCubeMTEffectStreamRead(RWbastreamUnk02 *arg0)
         slotA = &config->unk44[i];
         size = sizeof(recordA);
         if (size != RwStreamRead(arg0, &recordA, size)) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(effect);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(effect);
             return 0;
         }
         slotA->unk00 = recordA.unk00;
@@ -195,7 +195,7 @@ static RWmultiTexGcnDataUnk00 *GameCubeMTEffectStreamRead(RWbastreamUnk02 *arg0)
         slotB = &config->unk50[i];
         size = sizeof(recordB);
         if (size != RwStreamRead(arg0, &recordB, size)) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(effect);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(effect);
             return 0;
         }
         slotB->unk00 = recordB.unk00;
@@ -232,7 +232,7 @@ static RWmultiTexGcnDataUnk00 *GameCubeMTEffectStreamRead(RWbastreamUnk02 *arg0)
     for (i = 0; i < config->unk0B; i++) {
         slotC = &config->unk40[i];
         if (RwStreamRead(arg0, &recordC, 4) != 4 || RwStreamReadReal(arg0, slotC->unk0C, 0x30) == 0) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(effect);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(effect);
             return 0;
         }
         slotC->unk00 = recordC.unk00;
@@ -242,7 +242,7 @@ static RWmultiTexGcnDataUnk00 *GameCubeMTEffectStreamRead(RWbastreamUnk02 *arg0)
     for (i = 0; i < config->unk0D; i++) {
         slotD = &config->unk48[i];
         if (RwStreamRead(arg0, &recordD, 4) != 4 || RwStreamReadReal(arg0, slotD->unk0C, 0x18) == 0) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(effect);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(effect);
             return 0;
         }
         slotD->unk00 = recordD.unk00;
@@ -253,7 +253,7 @@ static RWmultiTexGcnDataUnk00 *GameCubeMTEffectStreamRead(RWbastreamUnk02 *arg0)
     for (i = 0; i < config->unk0C; i++) {
         slotE = &config->unk4C[i];
         if (RwStreamRead(arg0, &recordE, 8) != 8) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(effect);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(effect);
             return 0;
         }
         slotE->unk00 = recordE.unk00;
@@ -287,7 +287,7 @@ RWmultiTexGcnDataUnk00 *RpGameCubeMTEffectCreate(unsigned int arg0, unsigned int
     size = ((size + 3) & ~3) + arg4 * sizeof(RWmultiTexGcnDataUnk05);
     size = (size + 3) & ~3;
 
-    effect = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(size, 0x30129);
+    effect = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(size, 0x30129);
     if (effect == 0) {
         RWbaerrUnk01 err;
 
@@ -297,7 +297,7 @@ RWmultiTexGcnDataUnk00 *RpGameCubeMTEffectCreate(unsigned int arg0, unsigned int
         return 0;
     }
     memset(effect, 0, size);
-    _rpMTEffectInit(effect, 6);
+    _rpMTEffectInit(&effect->unk00, 6);
     config = &effect->unk30;
     config->unk05 = arg0;
     config->unk04 = arg1;

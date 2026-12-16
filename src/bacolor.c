@@ -1,6 +1,6 @@
 #include "gameware/bacolor.h"
 
-static RWbacolorUnk00 colorModule;
+static RWbatkregUnk02 colorModule;
 
 void *_rwColorOpen(void *arg0, int arg1, int arg2)
 {

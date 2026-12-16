@@ -395,7 +395,7 @@ int _rwDlRasterLock(void *arg0, void *arg1, int arg2)
         if ((arg2 & 8) == 0) {
             bufferRows = parent->unk10 >> level;
             bufferRows = bufferRows == 0 ? 1 : bufferRows;
-            ext->unk28 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(stride * bufferRows, 0x30411);
+            ext->unk28 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(stride * bufferRows, 0x30411);
             if (ext->unk28 == 0) {
                 return 0;
             }
@@ -502,7 +502,7 @@ int _rwDlRasterUnlock(void *arg0, void *arg1, int arg2)
             raster->unk10 = raster->unk2C;
         }
         if ((raster->unk22 & 0x20) == 0) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(ext->unk28);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(ext->unk28);
             ext->unk28 = 0;
         }
         raster->unk18 = 0;
@@ -839,7 +839,7 @@ int _rwDlTextureRasterCreate(RWbarasterUnk00 *arg0, unsigned char arg1)
         int paletteBytes = (1 << arg0->unk14) * 2;
         RWbaerrUnk01 err;
 
-        ext->unk18 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(pixelBytes + paletteBytes + 0x1F, 0x30411);
+        ext->unk18 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(pixelBytes + paletteBytes + 0x1F, 0x30411);
         if (ext->unk18 == 0) {
             err.unk00 = 1;
             err.unk04 = _rwerror(0x80000013, pixelBytes + paletteBytes + 0x1F);
@@ -852,7 +852,7 @@ int _rwDlTextureRasterCreate(RWbarasterUnk00 *arg0, unsigned char arg1)
     } else {
         RWbaerrUnk01 err;
 
-        ext->unk18 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(pixelBytes + 0x1F, 0x30411);
+        ext->unk18 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(pixelBytes + 0x1F, 0x30411);
         if (ext->unk18 == 0) {
             err.unk00 = 1;
             err.unk04 = _rwerror(0x80000013, pixelBytes + 0x1F);
@@ -944,7 +944,7 @@ int _rwDlRasterDestroy(void *arg0, void *arg1, int arg2)
                 if (_RwDlTexture != 0 && raster == _RwDlTexture->unk00) {
                     _rwDlTextureSetRaster(_RwDlTexture, 0, 0);
                 }
-                ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(ext->unk18);
+                ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(ext->unk18);
                 break;
             case 1:
             case 2:

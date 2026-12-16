@@ -8,7 +8,7 @@ void *RwStreamReadInt32(void *arg0, int *arg1, unsigned int arg2);
 void *RwStreamWriteInt32(void *arg0, const int *arg1, unsigned int arg2);
 
 static RWbamemoryUnk00 *MeshStatic[1] = { 0 };
-RWbameshUnk00 meshModule;
+RWbatkregUnk02 meshModule;
 
 static void MeshFreeListsDestroy(void)
 {
@@ -34,7 +34,7 @@ static int MeshFreeListsCreate(void)
 
 void _rpMeshHeaderDestroy(RWbameshUnk01 *arg0)
 {
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0);
     arg0 = 0;
 }
 
@@ -43,10 +43,10 @@ RWbameshUnk01 *_rpMeshHeaderCreate(unsigned int arg0)
     RWbameshUnk01 *made;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0, 0x30502);
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg0, 0x30502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0);
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg0);
 #endif
     return made;
 }
@@ -93,23 +93,23 @@ RWbameshUnk03 *_rpBuildMeshCreate(unsigned int arg0)
     RWbaerrUnk01 meshErr;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    built = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(MeshStatic[0], 0x30502);
+    built = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(MeshStatic[0], 0x30502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    built = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(MeshStatic[0]);
+    built = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(MeshStatic[0]);
 #endif
     if (built != 0) {
         built->unk04 = 0;
         if (arg0 != 0) {
             span = arg0 * sizeof(RWbameshUnk04);
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            built->unk08 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(span, 0x1030502);
+            built->unk08 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(span, 0x1030502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-            built->unk08 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(span);
+            built->unk08 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(span);
 #endif
             if (built->unk08 == 0) {
-                ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(MeshStatic[0], built);
+                ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(MeshStatic[0], built);
                 bufErr.unk00 = 2;
                 bufErr.unk04 = _rwerror(0x80000013, span);
                 RwErrorSet(&bufErr);
@@ -131,10 +131,10 @@ RWbameshUnk03 *_rpBuildMeshCreate(unsigned int arg0)
 int _rpBuildMeshDestroy(RWbameshUnk03 *arg0)
 {
     if (arg0->unk08 != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0->unk08);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0->unk08);
         arg0->unk08 = 0;
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(MeshStatic[0], arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(MeshStatic[0], arg0);
     arg0 = 0;
     return 1;
 }
@@ -164,18 +164,18 @@ RWbameshUnk03 *_rpBuildMeshAddTriangle(RWbameshUnk03 *arg0, RWbamateriUnk00 *arg
         span = (arg0->unk04 + 1) * sizeof(RWbameshUnk04);
         if (arg0->unk04 != 0) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            grown = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk08(arg0->unk08, span,
+            grown = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk08(arg0->unk08, span,
                                                                                          0x1030502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-            grown = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk08(arg0->unk08, span);
+            grown = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk08(arg0->unk08, span);
 #endif
         } else {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            grown = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(span, 0x1030502);
+            grown = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(span, 0x1030502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-            grown = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(span);
+            grown = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(span);
 #endif
         }
         if (grown == 0) {

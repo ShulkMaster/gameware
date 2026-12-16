@@ -5,7 +5,7 @@
 #include "gameware/version.h"
 #include "gameware/imports.h"
 
-static RWbamatrixUnk00 matrixModule;
+static RWbatkregUnk02 matrixModule;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 static unsigned int _rwMatrixFreeListBlockSize = 0x100;
 static unsigned int _rwMatrixFreeListPreallocBlocks = 1;

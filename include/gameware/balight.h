@@ -5,15 +5,6 @@
 #include "gameware/batypehf.h"
 #include "gameware/bamemory.h"
 
-typedef struct RWbalightUnk00 {
-    int unk00;
-    int unk04;
-} RWbalightUnk00;
-
-typedef struct RWbalightUnk01 {
-    RWbamemoryUnk00 *unk00;
-} RWbalightUnk01;
-
 typedef struct RWbalightUnk02 {
     float unk00;
     float unk04;
@@ -26,8 +17,8 @@ typedef struct RWbalightUnk03 {
     float unk14;
     RWbalightUnk02 unk18;
     float unk28;
-    RWbaframeUnk01 unk2C;
-    RWbaframeUnk01 unk34;
+    RWbamemoryUnk01 unk2C;
+    RWbamemoryUnk01 unk34;
     unsigned short unk3C;
 } RWbalightUnk03;
 

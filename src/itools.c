@@ -199,7 +199,7 @@ static void WriteHeaders(unsigned short *arg0, unsigned int arg1, int arg2, unsi
 }
 
 void _rwGCNDisplayListFill(RWvtxdescUnk00 *arg0, RWibufferUnk00 *arg1, RWitoolsUnk00 *arg2, unsigned int arg3, int arg4,
-                           unsigned int arg5, int arg6, unsigned char arg7, RWgeominstUnk00 *arg8)
+                           unsigned int arg5, int arg6, unsigned char arg7, RWbavectorUnk02 *arg8)
 {
     float texScale;
     unsigned int texFormat;

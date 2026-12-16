@@ -15,7 +15,7 @@ RWrpskinUnk00 *_rpSkinSplitDataCreate(RWrpskinUnk00 *arg0, int arg1, unsigned in
 
     _rpSkinSplitDataDestroy(arg0);
     bytes = arg2 + arg3 * 2 + arg4 * 2;
-    part->unk0C = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes, 0x30116);
+    part->unk0C = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes, 0x30116);
     if (part->unk0C == 0) {
         return 0;
     }
@@ -33,7 +33,7 @@ int _rpSkinSplitDataDestroy(RWrpskinUnk00 *arg0)
     RWbsplitUnk00 *part = &arg0->split;
 
     if (part->unk0C != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(part->unk0C);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(part->unk0C);
     }
     part->unk00 = 0;
     part->unk04 = 0;
@@ -90,7 +90,7 @@ void *_rpSkinSplitDataStreamRead(void *arg0, RWrpskinUnk00 *arg1)
         }
         bytes = arg1->unk00 + part->unk04 * 2 + part->unk08 * 2;
         if (RwStreamRead(arg0, part->unk0C, bytes) == 0) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(part);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(part);
             return 0;
         }
     }

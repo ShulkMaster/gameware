@@ -14,8 +14,8 @@ typedef RWbasectorUnk01 *(*RWCBWorldFindSector)(RWbasectorUnk01 *arg0, void *arg
 typedef RWbalightUnk03 *(*RWCBWorldLight)(RWbalightUnk03 *arg0, void *arg1);
 
 typedef struct RWbaworldUnk01 {
-    RWgeominstUnk00 unk00;
-    RWgeominstUnk00 unk0C;
+    RWbavectorUnk02 unk00;
+    RWbavectorUnk02 unk0C;
 } RWbaworldUnk01;
 
 typedef struct RWbaworldUnk02 {
@@ -36,12 +36,12 @@ typedef struct RWbaworldUnk00 {
     RWbaworldUnk02 *unk1C;
     int unk20;
     int unk24;
-    RWbaframeUnk01 *unk28;
-    RWbaframeUnk01 unk2C;
-    RWbaframeUnk01 unk34;
-    RWbaframeUnk01 unk3C;
+    RWbamemoryUnk01 *unk28;
+    RWbamemoryUnk01 unk2C;
+    RWbamemoryUnk01 unk34;
+    RWbamemoryUnk01 unk3C;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    RWgeominstUnk00 unk44;
+    RWbavectorUnk02 unk44;
     RWbaworldUnk01 unk50;
     RWCBRpSectorDefaultRenderCallBack unk68;
 #endif
@@ -54,23 +54,18 @@ typedef struct RWbaworldUnk00 {
 typedef struct RWbaworldUnk03 {
     RWbaworldUnk00 *unk00;
     unsigned int unk04;
-    RWbaframeUnk01 unk08;
+    RWbamemoryUnk01 unk08;
 } RWbaworldUnk03;
 
 typedef struct RWbaworldUnk04 {
     RWbamemoryUnk00 *unk00;
-    RWbaframeUnk01 unk04;
+    RWbamemoryUnk01 unk04;
 } RWbaworldUnk04;
 
 typedef struct RWbaworldUnk05 {
     RWbasectorUnk01 *unk00;
     int unk04;
 } RWbaworldUnk05;
-
-typedef struct RWbaworldUnk06 {
-    int unk00;
-    int unk04;
-} RWbaworldUnk06;
 
 extern RWbatkregUnk00 worldTKList;
 

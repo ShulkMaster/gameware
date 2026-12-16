@@ -65,7 +65,7 @@ static void *MatFXOpen(void *arg0, int arg1, int arg2)
 {
     if (MatFXInfo.unk04 == 0) {
         MatFXInfo.unk08 = RwFreeListCreateAndPreallocateSpace(
-            0x34, _rpMatFXMaterialDataFreeListBlockSize, 4, _rpMatFXMaterialDataFreeListPreallocBlocks,
+            sizeof(RWrpmatfxUnk01), _rpMatFXMaterialDataFreeListBlockSize, 4, _rpMatFXMaterialDataFreeListPreallocBlocks,
             &_rpMatFXMaterialDataFreeList, 0x40120);
         if (MatFXInfo.unk08 == 0) {
             arg0 = 0;
@@ -141,7 +141,7 @@ static void *MatFXMaterialDestructor(void *arg0, int arg1, int arg2)
 
     if (data != 0) {
         MatFXMaterialDataClean(data);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(MatFXInfo.unk08, data);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(MatFXInfo.unk08, data);
         *(RWrpmatfxUnk01 **)((char *)arg0 + MatFXMaterialDataOffset) = 0;
     }
     return arg0;
@@ -152,7 +152,7 @@ static RWrpmatfxUnk01 *MatFXMaterialGetData(RWbamateriUnk00 *arg0)
     RWrpmatfxUnk01 *data = *(RWrpmatfxUnk01 **)((char *)arg0 + MatFXMaterialDataOffset);
 
     if (data == 0) {
-        data = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(MatFXInfo.unk08, 0x30120);
+        data = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(MatFXInfo.unk08, 0x30120);
         if (data == 0) {
             return 0;
         }

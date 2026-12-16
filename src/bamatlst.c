@@ -20,7 +20,7 @@ RWbamatlstUnk00 *_rpMaterialListDeinitialize(RWbamatlstUnk00 *arg0)
             entries[pos] = 0;
             pos++;
         }
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(entries);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(entries);
         entries = 0;
         arg0->unk00 = entries;
     }
@@ -45,10 +45,10 @@ RWbamateriUnk00 **_rpMaterialListAlloc(int arg0)
     made = 0;
     bytes = arg0 * 4;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes, 0x1030008);
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes, 0x1030008);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes);
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes);
 #endif
     return made;
 }
@@ -68,18 +68,18 @@ RWbamatlstUnk00 *_rpMaterialListSetSize(RWbamatlstUnk00 *arg0, int arg1)
         bytes = arg1 * 4;
         if (arg0->unk00 != 0) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            grown = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk08(arg0->unk00, bytes,
+            grown = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk08(arg0->unk00, bytes,
                                                                                           0x1030008);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-            grown = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk08(arg0->unk00, bytes);
+            grown = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk08(arg0->unk00, bytes);
 #endif
         } else {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            grown = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes, 0x1030008);
+            grown = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes, 0x1030008);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-            grown = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes);
+            grown = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes);
 #endif
         }
         if (grown == 0) {
@@ -117,10 +117,10 @@ int _rpMaterialListAppendMaterial(RWbamatlstUnk00 *arg0, RWbamateriUnk00 *arg1)
         bytes = want * 4;
         if (arg0->unk00 != 0) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            slot = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk08(arg0->unk00, bytes, 0x1030008);
+            slot = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk08(arg0->unk00, bytes, 0x1030008);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-            slot = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk08(arg0->unk00, bytes);
+            slot = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk08(arg0->unk00, bytes);
 #endif
         } else {
             slot = _rpMaterialListAlloc(want);
@@ -186,14 +186,14 @@ RWbamatlstUnk00 *_rpMaterialListStreamRead(void *arg0, RWbamatlstUnk00 *arg1)
             return 0;
         }
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-        ids = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(listed * 4, 0x10501);
+        ids = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(listed * 4, 0x10501);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-        ids = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(listed * 4);
+        ids = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(listed * 4);
 #endif
         ok = 0 != RwStreamReadInt32(arg0, ids, listed * 4);
         if (ok == 0) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(ids);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(ids);
             _rpMaterialListDeinitialize(arg1);
             return 0;
         }
@@ -201,13 +201,13 @@ RWbamatlstUnk00 *_rpMaterialListStreamRead(void *arg0, RWbamatlstUnk00 *arg1)
         while (idx < listed) {
             if (ids[idx] < 0) {
                 if (RwStreamFindChunk(arg0, 7, 0, &stamp) == 0) {
-                    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(ids);
+                    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(ids);
                     _rpMaterialListDeinitialize(arg1);
                     return 0;
                 }
                 if (stamp >= stkStreamOldest && stamp <= stkStreamNewest) {
                     if ((mat = RpMaterialStreamRead(arg0)) == 0) {
-                        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(ids);
+                        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(ids);
                         _rpMaterialListDeinitialize(arg1);
                         return 0;
                     }
@@ -215,7 +215,7 @@ RWbamatlstUnk00 *_rpMaterialListStreamRead(void *arg0, RWbamatlstUnk00 *arg1)
                     itemErr.unk00 = 2;
                     itemErr.unk04 = _rwerror(0x80000004);
                     RwErrorSet(&itemErr);
-                    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(ids);
+                    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(ids);
                     _rpMaterialListDeinitialize(arg1);
                     return 0;
                 }
@@ -232,7 +232,7 @@ RWbamatlstUnk00 *_rpMaterialListStreamRead(void *arg0, RWbamatlstUnk00 *arg1)
             RpMaterialDestroy(mat);
             idx++;
         }
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(ids);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(ids);
         return arg1;
     }
     listErr.unk00 = 2;

@@ -3,6 +3,7 @@
 
 #include "gameware/bageomet.h"
 #include "gameware/gcpipe.h"
+#include "gameware/batkreg.h"
 
 typedef struct RWvtxfmtUnk00 {
     unsigned char unk00;
@@ -19,11 +20,6 @@ typedef struct RWvtxfmtUnk00 {
 typedef struct RWvtxfmtUnk01 {
     RWvtxfmtUnk00 *unk00;
 } RWvtxfmtUnk01;
-
-typedef struct RWvtxfmtUnk02 {
-    int unk00;
-    int unk04;
-} RWvtxfmtUnk02;
 
 extern int _rpDlGeomVtxFmtOffset;
 extern int _rpDlWorldVtxFmtOffset;

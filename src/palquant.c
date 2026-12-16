@@ -215,7 +215,7 @@ static RWpalquantUnk02 *AllocateToLeaf(RWpalquantUnk04 *arg0, RWpalquantUnk02 *a
         return arg1;
     }
     if (arg1->unk1C[arg2 & 0xF] == 0) {
-        made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(arg0->unk4004, 0x30411);
+        made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(arg0->unk4004, 0x30411);
         arg1->unk1C[arg2 & 0xF] = made;
         InitBranch(made->unk1C);
         if (arg3 == 1) {
@@ -777,7 +777,7 @@ int RwPalQuantInit(RWpalquantUnk04 *arg0)
         splice[entry] = spread;
     }
     arg0->unk4004 = RwFreeListCreate(sizeof(RWpalquantUnk02), 0x400, 4, 0x30411);
-    arg0->unk4000 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(arg0->unk4004, 0x30411);
+    arg0->unk4000 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(arg0->unk4004, 0x30411);
     InitBranch(arg0->unk4000->unk1C);
     return 1;
 }
@@ -794,7 +794,7 @@ static void DeleteOctTree(RWpalquantUnk04 *arg0, RWpalquantUnk02 *arg1, int arg2
             DeleteOctTree(arg0, arg1->unk1C[slot], arg2 - 1);
         }
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(arg0->unk4004, arg1);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(arg0->unk4004, arg1);
 }
 
 void RwPalQuantTerm(RWpalquantUnk04 *arg0)

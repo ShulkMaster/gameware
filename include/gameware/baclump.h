@@ -14,6 +14,15 @@
 typedef struct RWbaclumpUnk00 RWbaclumpUnk00;
 typedef struct RWbaclumpUnk01 RWbaclumpUnk01;
 
+typedef struct RWbaclumpUnk06 {
+    int unk00;
+    short unk04;
+    short unk06;
+    float unk08;
+    float unk0C;
+    float unk10;
+} RWbaclumpUnk06;
+
 typedef RWbaclumpUnk00 *(*RWCBAtomicDefaultRenderCallBack)(RWbaclumpUnk00 *);
 typedef RWbaclumpUnk01 *(*RWCBClumpCallBack)(RWbaclumpUnk01 *, void *);
 typedef RWbaclumpUnk00 *(*RWCBDestroyClumpAtomic)(RWbaclumpUnk00 *, void *);
@@ -21,37 +30,28 @@ typedef RWbalightUnk03 *(*RWCBDestroyClumpLight)(RWbalightUnk03 *, void *);
 typedef RWbacameraUnk04 *(*RWCBDestroyClumpCamera)(RWbacameraUnk04 *, void *);
 
 struct RWbaclumpUnk00 {
-    unsigned char unk00[3];
-    unsigned char unk03;
-    RWbaframeUnk00 *unk04;
-    RWbaframeUnk01 unk08;
-    RWCBSync unk10;
+    RWbatypehfUnk00 unk00;
     RWbaresourUnk03 *unk14;
     RWbageometUnk00 *unk18;
-    RWbageometUnk02 unk1C;
-    RWbacameraUnk05 unk2C;
+    RWbavectorUnk04 unk1C;
+    RWbavectorUnk04 unk2C;
     RWbaclumpUnk01 *unk3C;
-    RWbaframeUnk01 unk40;
+    RWbamemoryUnk01 unk40;
     RWCBAtomicDefaultRenderCallBack unk48;
-    int unk4C;
-    short unk50;
-    short unk52;
-    float unk54;
-    float unk58;
-    float unk5C;
+    RWbaclumpUnk06 unk4C;
     unsigned short unk60;
     unsigned char unk62[2];
-    RWbaframeUnk01 unk64;
+    RWbamemoryUnk01 unk64;
     RWp2coreUnk01 *unk6C;
 };
 
 struct RWbaclumpUnk01 {
     unsigned char unk00[4];
     RWbaframeUnk00 *unk04;
-    RWbaframeUnk01 unk08;
-    RWbaframeUnk01 unk10;
-    RWbaframeUnk01 unk18;
-    RWbaframeUnk01 unk20;
+    RWbamemoryUnk01 unk08;
+    RWbamemoryUnk01 unk10;
+    RWbamemoryUnk01 unk18;
+    RWbamemoryUnk01 unk20;
     RWCBClumpCallBack unk28;
 };
 
@@ -62,27 +62,13 @@ typedef struct RWbaclumpUnk02 {
 
 typedef struct RWbaclumpUnk03 {
     RWbaclumpUnk01 *unk00;
-    RWbaframeUnk01 unk04;
+    RWbamemoryUnk01 unk04;
 } RWbaclumpUnk03;
-
-typedef struct RWbaclumpUnk04 {
-    int unk00;
-    int unk04;
-} RWbaclumpUnk04;
 
 typedef struct RWbaclumpUnk05 {
     RWbamemoryUnk00 *unk00;
     RWbamemoryUnk00 *unk04;
 } RWbaclumpUnk05;
-
-typedef struct RWbaclumpUnk06 {
-    int unk00;
-    short unk04;
-    short unk06;
-    unsigned char unk08[4];
-    float unk0C;
-    float unk10;
-} RWbaclumpUnk06;
 
 extern RWbatkregUnk00 atomicTKList;
 extern RWbatkregUnk00 clumpTKList;
@@ -121,6 +107,6 @@ int RpAtomicRegisterPluginStream(unsigned int arg0, RWCBStreamRead arg1, RWCBStr
 int RpAtomicSetStreamAlwaysCallBack(unsigned int arg0, RWCBSkinAtomicAlways arg1);
 int RpAtomicSetStreamRightsCallBack(unsigned int arg0, RWCBSkinAtomicRights arg1);
 int RpAtomicGetPluginOffset(unsigned int arg0);
-RWbacameraUnk05 *RpAtomicGetWorldBoundingSphere(RWbaclumpUnk00 *arg0);
+RWbavectorUnk04 *RpAtomicGetWorldBoundingSphere(RWbaclumpUnk00 *arg0);
 
 #endif

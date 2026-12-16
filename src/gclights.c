@@ -25,7 +25,7 @@ static void _rpGCHWLightingApplyDirectionalLight(RWbalightUnk03 *arg0, int arg1)
     GXColor shade;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    RwV3dTransformVector(&facing, &RwFrameGetLTM(((RWbatypehfUnk00 *)arg0)->unk04)->unk20, &_RwDlInvCamLTM);
+    RwV3dTransformVector(&facing, &RwFrameGetLTM(arg0->unk00.unk04)->unk20, &_RwDlInvCamLTM);
     falloff = (RWgclightsUnk00 *)((unsigned char *)arg0 + _RwDlLightExtOffset);
     if (falloff->unk00 == 0) {
         GXInitLightAttn(&_RwGCLightObjs[arg1], 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f);
@@ -34,7 +34,7 @@ static void _rpGCHWLightingApplyDirectionalLight(RWbalightUnk03 *arg0, int arg1)
     }
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    RwV3dTransformVectors(&facing, &RwFrameGetLTM(((RWbatypehfUnk00 *)arg0)->unk04)->unk20, 1, &_RwDlInvCamLTM);
+    RwV3dTransformVectors(&facing, &RwFrameGetLTM(arg0->unk00.unk04)->unk20, 1, &_RwDlInvCamLTM);
 #endif
     GXInitLightPos(&_RwGCLightObjs[arg1], -1048576.0f * -facing.unk00, -1048576.0f * facing.unk04, -1048576.0f * -facing.unk08);
     rgb = &arg0->unk18;
@@ -59,8 +59,8 @@ static void _rpGCHWLightingApplyDirectionalLight(RWbalightUnk03 *arg0, int arg1)
 void _rwGCLightsGlobalEnable(int arg0, RWgcpipeUnk00 *arg1)
 {
     RWbaworldUnk00 *scene;
-    RWbaframeUnk01 *link;
-    RWbaframeUnk01 *stop;
+    RWbamemoryUnk01 *link;
+    RWbamemoryUnk01 *stop;
     RWbalightUnk03 *source;
     RWbalightUnk02 *rgb;
 
@@ -114,11 +114,11 @@ void _rwGCLightsLocalEnable(RWbalightUnk03 *arg0, RWgcpipeUnk00 *arg1)
     shade.b = 255.0f * rgb->unk08;
     shade.a = 0;
     GXInitLightColor(&_RwGCLightObjs[arg1->unk24], shade);
-    mtx = RwFrameGetLTM(((RWbatypehfUnk00 *)arg0)->unk04);
+    mtx = RwFrameGetLTM(arg0->unk00.unk04);
     RwV3dTransformPoint(&place, &mtx->unk30, &_RwDlInvCamLTM);
     GXInitLightPos(&_RwGCLightObjs[arg1->unk24], -place.unk00, place.unk04, -place.unk08);
     falloff = (RWgclightsUnk00 *)((unsigned char *)arg0 + _RwDlLightExtOffset);
-    switch (((RWbatypehfUnk00 *)arg0)->unk00[1]) {
+    switch (arg0->unk00.unk00[1]) {
     case 1:
     case 2:
         break;
@@ -168,11 +168,11 @@ void _rwGCLightsLocalEnable(RWbalightUnk03 *arg0, RWgcpipeUnk00 *arg1)
     shade.b = 255.0f * rgb->unk08;
     shade.a = 0xFF;
     GXInitLightColor(&_RwGCLightObjs[arg1->unk28], shade);
-    mtx = RwFrameGetLTM(((RWbatypehfUnk00 *)arg0)->unk04);
+    mtx = RwFrameGetLTM(arg0->unk00.unk04);
     RwV3dTransformPoints(&place, &mtx->unk30, 1, &_RwDlInvCamLTM);
     GXInitLightPos(&_RwGCLightObjs[arg1->unk28], -place.unk00, place.unk04, -place.unk08);
     GXInitLightDistAttn(&_RwGCLightObjs[arg1->unk28], 0.5f * arg0->unk14, 0.5f, 2);
-    switch (((RWbatypehfUnk00 *)arg0)->unk00[1]) {
+    switch (arg0->unk00.unk00[1]) {
     case 1:
     case 2:
         break;
@@ -218,7 +218,7 @@ static void *rwDlLightExtCopy(void *arg0, void *arg1, int arg2, int arg3)
 
 int _rpDlLightPluginAttach(void)
 {
-    _RwDlLightExtOffset = RpLightRegisterPlugin(0x1C, 0x505, rwDlLightExtCnst, rwDlLightExtDest, rwDlLightExtCopy);
+    _RwDlLightExtOffset = RpLightRegisterPlugin(sizeof(RWgclightsUnk00), 0x505, rwDlLightExtCnst, rwDlLightExtDest, rwDlLightExtCopy);
     if (_RwDlLightExtOffset < 0) {
         return 0;
     }

@@ -16,7 +16,7 @@ RWbatkregUnk00 geometryTKList = {sizeof(RWbageometUnk00), sizeof(RWbageometUnk00
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
 RWbatkregUnk00 geometryTKList = {0x6C, 0x6C};
 #endif
-static RWbageometUnk04 geometryModule;
+static RWbatkregUnk02 geometryModule;
 
 static int GeometryAnnihilate(RWbageometUnk00 *arg0)
 {
@@ -25,19 +25,19 @@ static int GeometryAnnihilate(RWbageometUnk00 *arg0)
     _rwPluginRegistryDeInitObject(&geometryTKList, arg0);
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
     if (arg0->unk5C != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0->unk5C);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0->unk5C);
         arg0->unk5C = 0;
     }
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
     if (arg0->unk68 != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0->unk68);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0->unk68);
         arg0->unk68 = 0;
     }
 #endif
     _rpMaterialListDeinitialize(&arg0->unk20);
     arg0->unk0E -= 1;
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0);
     return 1;
 }
 
@@ -80,7 +80,7 @@ int RpGeometryAddMorphTargets(RWbageometUnk00 *arg0, int arg1)
     total = stride * (arg0->unk18 + arg1);
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
     if (arg0->unk5C != 0) {
-        block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk08(arg0->unk5C, total, 0x3000F);
+        block = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk08(arg0->unk5C, total, 0x3000F);
         if (block == 0) {
             growErr.unk00 = 2;
             growErr.unk04 = _rwerror(0x80000013, total);
@@ -94,7 +94,7 @@ int RpGeometryAddMorphTargets(RWbageometUnk00 *arg0, int arg1)
             *to-- = *from--;
         }
     } else {
-        block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total, 0x3000F);
+        block = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(total, 0x3000F);
         if (block == 0) {
             makeErr.unk00 = 2;
             makeErr.unk04 = _rwerror(0x80000013, total);
@@ -105,7 +105,7 @@ int RpGeometryAddMorphTargets(RWbageometUnk00 *arg0, int arg1)
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
     if (arg0->unk68 != 0) {
-        block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk08(arg0->unk68, total);
+        block = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk08(arg0->unk68, total);
         if (block == 0) {
             growErr.unk00 = 2;
             growErr.unk04 = _rwerror(0x80000013, total);
@@ -120,7 +120,7 @@ int RpGeometryAddMorphTargets(RWbageometUnk00 *arg0, int arg1)
             *to-- = *from--;
         }
     } else {
-        block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total);
+        block = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(total);
         if (block == 0) {
             makeErr.unk00 = 2;
             makeErr.unk04 = _rwerror(0x80000013, total);
@@ -162,9 +162,9 @@ int RpGeometryAddMorphTargets(RWbageometUnk00 *arg0, int arg1)
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
         fresh = &arg0->unk68[index];
 #endif
-        fresh->unk04.unk00 = 0.0f;
-        fresh->unk04.unk04 = 0.0f;
-        fresh->unk04.unk08 = 0.0f;
+        fresh->unk04.unk00.unk00 = 0.0f;
+        fresh->unk04.unk00.unk04 = 0.0f;
+        fresh->unk04.unk00.unk08 = 0.0f;
         fresh->unk04.unk0C = 0.0f;
         fresh->unk00 = arg0;
     }
@@ -239,9 +239,9 @@ RWbageometUnk00 *RpGeometryUnlock(RWbageometUnk00 *arg0)
         if (build != 0) {
             count = arg0->unk20.unk04;
             if (count > 0) {
-                texs = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(count * 4, 0x10006);
-                rasters = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(count * 4, 0x10503);
-                pipes = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(count * 4, 0x10503);
+                texs = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(count * 4, 0x10006);
+                rasters = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(count * 4, 0x10503);
+                pipes = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(count * 4, 0x10503);
                 for (tri = 0; tri < arg0->unk10; tri++) {
                     face = &arg0->unk2C[tri];
                     pipe = 0;
@@ -283,9 +283,9 @@ RWbageometUnk00 *RpGeometryUnlock(RWbageometUnk00 *arg0)
                     _rpBuildMeshAddTriangle(build, faceMat, face->unk00, face->unk02, face->unk04, face->unk06,
                                             texAt, rasAt, pipeAt);
                 }
-                ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(texs);
-                ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(rasters);
-                ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(pipes);
+                ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(texs);
+                ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(rasters);
+                ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(pipes);
             }
             if (arg0->unk08 & 1) {
                 mesh = _rpMeshOptimise(build, 1);
@@ -374,10 +374,10 @@ RWbageometUnk00 *RpGeometryCreate(int arg0, int arg1, unsigned int arg2)
         total += arg1 * 8;
     }
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total, 0x3000F);
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(total, 0x3000F);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total);
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(total);
 #endif
     if (made == 0) {
         return 0;
@@ -449,7 +449,7 @@ RWbageometUnk00 *RpGeometryCreate(int arg0, int arg1, unsigned int arg2)
     }
     if (RpGeometryAddMorphTarget(made) < 0) {
         _rpMaterialListDeinitialize(&made->unk20);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(made);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(made);
         return 0;
     }
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3

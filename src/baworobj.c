@@ -29,7 +29,7 @@ static int cameraExtOffset = 0;
 static int atomicExtOffset = 0;
 static int clumpExtOffset = 0;
 static int lightExtOffset = 0;
-static RWbaworobjUnk00 worldObjModule;
+static RWbatkregUnk02 worldObjModule;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 static unsigned int _rpTieFreeListBlockSize = 0x100;
 static unsigned int _rpTieFreeListPreallocBlocks = 1;
@@ -87,7 +87,7 @@ static void *WorldObjectClose(void *arg0, int arg1, int arg2)
 static int SectorsInFrustumDeinitialise(RWbaworobjUnk02 *arg0)
 {
     if (arg0->unk00 != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0->unk00);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0->unk00);
     }
     arg0->unk00 = 0;
     arg0->unk04 = 0;
@@ -104,17 +104,17 @@ static int SectorsInFrustumAddSpace(RWbaworobjUnk02 *arg0, int arg1)
     bytes = (arg0->unk04 + arg1) * 4;
     if (arg0->unk00 != 0) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-        grown = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk08(arg0->unk00, bytes, 0x1030507);
+        grown = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk08(arg0->unk00, bytes, 0x1030507);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-        grown = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk08(arg0->unk00, bytes);
+        grown = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk08(arg0->unk00, bytes);
 #endif
     } else {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-        grown = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes, 0x1030507);
+        grown = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes, 0x1030507);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-        grown = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes);
+        grown = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes);
 #endif
     }
     if (grown != 0) {
@@ -155,7 +155,7 @@ static void *WorldCameraSync(void *arg0)
         RWbaworldUnk00 *world = ext->unk0C;
 
         if (world != 0) {
-            RWCBDeviceTableEntry slot = ((RWbadeviceUnk02 *)&RwEngineInstance[stkDeviceTable])->unk58;
+            RWCBDeviceTableEntry slot = ((RWbadeviceUnk05 *)RwEngineInstance)->unk48.unk58;
 
             WorldSyncCamera(world, camera);
             slot(0, 0, world->unk0C == 1);
@@ -210,9 +210,9 @@ static void *WorldDeInitCameraExt(void *arg0, int arg1, int arg2)
     return arg0;
 }
 
-static inline void fn_unlink(RWbaframeUnk01 *arg0)
+static inline void fn_unlink(RWbamemoryUnk01 *arg0)
 {
-    RWbaframeUnk01 *prev;
+    RWbamemoryUnk01 *prev;
 
     arg0->unk04->unk00 = arg0->unk00;
     prev = arg0->unk04;
@@ -223,8 +223,8 @@ int _rpLightTieDestroy(RWbaworobjUnk04 *arg0)
 {
     fn_unlink(&arg0->unk0C);
     fn_unlink(&arg0->unk00);
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-        ->unk14(((RWbaworobjUnk01 *)&RwEngineInstance[worldObjModule.unk00])->unk04, arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)
+        ->unk134.unk14(((RWbaworobjUnk01 *)&RwEngineInstance[worldObjModule.unk00])->unk04, arg0);
     return 1;
 }
 
@@ -233,16 +233,16 @@ int _rpTieDestroy(RWbaworobjUnk04 *arg0)
     if (arg0->unk08 != 0 && arg0->unk14 != 0) {
         fn_unlink(&arg0->unk0C);
         fn_unlink(&arg0->unk00);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-            ->unk14(((RWbaworobjUnk01 *)&RwEngineInstance[worldObjModule.unk00])->unk00, arg0);
+        ((RWbadeviceUnk05 *)RwEngineInstance)
+            ->unk134.unk14(((RWbaworobjUnk01 *)&RwEngineInstance[worldObjModule.unk00])->unk00, arg0);
     }
     return 1;
 }
 
 static void AtomicDestroyTies(RWbaclumpUnk00 *arg0)
 {
-    RWbaframeUnk01 *node;
-    RWbaframeUnk01 *head;
+    RWbamemoryUnk01 *node;
+    RWbamemoryUnk01 *head;
     RWbaworobjUnk04 *tie;
 
     head = &arg0->unk64;
@@ -254,7 +254,7 @@ static void AtomicDestroyTies(RWbaclumpUnk00 *arg0)
     }
 }
 
-static inline void fn_linkFirst(RWbaframeUnk01 *arg0, RWbaframeUnk01 *arg1)
+static inline void fn_linkFirst(RWbamemoryUnk01 *arg0, RWbamemoryUnk01 *arg1)
 {
     arg1->unk00 = arg0->unk00;
     arg1->unk04 = arg0;
@@ -264,7 +264,7 @@ static inline void fn_linkFirst(RWbaframeUnk01 *arg0, RWbaframeUnk01 *arg1)
 static void WorldAttachAtomicSphere(RWbaworldUnk00 *arg0, RWbaclumpUnk00 *arg1)
 {
     RWbaworldUnk02 *node;
-    RWbacameraUnk05 *sphere;
+    RWbavectorUnk04 *sphere;
     RWbavectorUnk02 inf;
     RWbavectorUnk02 sup;
     RWbaworldUnk02 *stack[64];
@@ -286,12 +286,12 @@ static void WorldAttachAtomicSphere(RWbaworldUnk00 *arg0, RWbaclumpUnk00 *arg1)
     do {
         if (node->unk00 < 0) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            tie = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                      ->unk10(((RWbaworobjUnk01 *)&RwEngineInstance[worldObjModule.unk00])->unk00, 0x30507);
+            tie = ((RWbadeviceUnk05 *)RwEngineInstance)
+                      ->unk134.unk10(((RWbaworobjUnk01 *)&RwEngineInstance[worldObjModule.unk00])->unk00, 0x30507);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-            tie = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                      ->unk10(((RWbaworobjUnk01 *)&RwEngineInstance[worldObjModule.unk00])->unk00);
+            tie = ((RWbadeviceUnk05 *)RwEngineInstance)
+                      ->unk134.unk10(((RWbaworobjUnk01 *)&RwEngineInstance[worldObjModule.unk00])->unk00);
 #endif
             tie->unk14 = (RWbasectorUnk01 *)node;
             tie->unk08 = arg1;
@@ -338,8 +338,8 @@ static void *WorldInitAtomicExt(void *arg0, int arg1, int arg2)
 
     ext->unk00 = 0;
     atomic->unk60 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk08 - 1;
-    ext->unk04 = atomic->unk10;
-    atomic->unk10 = WorldAtomicSync;
+    ext->unk04 = atomic->unk00.unk10;
+    atomic->unk00.unk10 = WorldAtomicSync;
     return arg0;
 }
 
@@ -354,7 +354,7 @@ static void *WorldDeInitAtomicExt(void *arg0, int arg1, int arg2)
     RWbaclumpUnk00 *atomic = arg0;
 
     AtomicDestroyTies(atomic);
-    atomic->unk10 = ext->unk04;
+    atomic->unk00.unk10 = ext->unk04;
     return arg0;
 }
 
@@ -385,8 +385,8 @@ static void *WorldDeInitClumpExt(void *arg0, int arg1, int arg2)
 
 static void LightDestroyTies(RWbalightUnk03 *arg0)
 {
-    RWbaframeUnk01 *link;
-    RWbaframeUnk01 *end;
+    RWbamemoryUnk01 *link;
+    RWbamemoryUnk01 *end;
 
     link = arg0->unk2C.unk00;
     end = &arg0->unk2C;
@@ -438,12 +438,13 @@ static void *WorldLightSync(void *arg0)
             do {
                 if (node->unk00 < 0) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-                    tie = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                              ->unk10(((RWbaworobjUnk01 *)&RwEngineInstance[worldObjModule.unk00])->unk04, 0x30507);
+                    tie = ((RWbadeviceUnk05 *)RwEngineInstance)
+                              ->unk134.unk10(((RWbaworobjUnk01 *)&RwEngineInstance[worldObjModule.unk00])->unk04,
+                                             0x30507);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-                    tie = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                              ->unk10(((RWbaworobjUnk01 *)&RwEngineInstance[worldObjModule.unk00])->unk04);
+                    tie = ((RWbadeviceUnk05 *)RwEngineInstance)
+                              ->unk134.unk10(((RWbaworobjUnk01 *)&RwEngineInstance[worldObjModule.unk00])->unk04);
 #endif
                     tie->unk14 = (RWbasectorUnk01 *)node;
                     tie->unk08 = light;
@@ -521,7 +522,7 @@ static RWbaworldUnk00 *WorldSyncCamera(RWbaworldUnk00 *arg0, RWbacameraUnk04 *ar
     RWbaworobjUnk03 *ext;
     int plane;
     int top;
-    RWgeominstUnk00 *bounds;
+    RWbavectorUnk02 *bounds;
     int found;
     int reversed;
     int outside;
@@ -819,7 +820,7 @@ RWbaworldUnk00 *RpWorldAddAtomic(RWbaworldUnk00 *arg0, RWbaclumpUnk00 *arg1)
     RWbaframeUnk00 *frame;
     RWbaworobjUnk05 *ext = (RWbaworobjUnk05 *)((char *)arg1 + atomicExtOffset);
 
-    frame = arg1->unk04;
+    frame = arg1->unk00.unk04;
     if (frame != 0) {
         RwFrameUpdateObjects(frame);
     }

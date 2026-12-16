@@ -8,7 +8,7 @@ typedef void *(*RWCBSync)(void *);
 typedef struct RWbatypehfUnk00 {
     unsigned char unk00[4];
     RWbaframeUnk00 *unk04;
-    RWbaframeUnk01 unk08;
+    RWbamemoryUnk01 unk08;
     RWCBSync unk10;
 } RWbatypehfUnk00;
 

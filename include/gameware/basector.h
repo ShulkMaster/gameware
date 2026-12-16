@@ -11,11 +11,6 @@
 #include "gameware/geominst.h"
 #include "gameware/bageomet.h"
 
-typedef struct RWbasectorUnk00 {
-    int unk00;
-    int unk04;
-} RWbasectorUnk00;
-
 typedef struct RWbasectorUnk02 {
     signed char unk00[3];
     signed char unk03;
@@ -24,18 +19,18 @@ typedef struct RWbasectorUnk02 {
 typedef struct RWbasectorUnk01 {
     int unk00;
     RWbageometUnk03 *unk04;
-    RWgeominstUnk00 *unk08;
+    RWbavectorUnk02 *unk08;
     RWbasectorUnk02 *unk0C;
-    RWgeominstUnk01 *unk10[8];
+    RWgeominstUnk00 *unk10[8];
     RWbaimageUnk01 *unk30;
     RWbaresourUnk03 *unk34;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    RWbaframeUnk01 unk38;
-    RWbaframeUnk01 unk40;
-    RWgeominstUnk00 unk48;
-    RWgeominstUnk00 unk54;
-    RWgeominstUnk00 unk60;
-    RWgeominstUnk00 unk6C;
+    RWbamemoryUnk01 unk38;
+    RWbamemoryUnk01 unk40;
+    RWbavectorUnk02 unk48;
+    RWbavectorUnk02 unk54;
+    RWbavectorUnk02 unk60;
+    RWbavectorUnk02 unk6C;
     RWbameshUnk01 *unk78;
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3

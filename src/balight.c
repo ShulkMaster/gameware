@@ -11,7 +11,7 @@ static RWbamemoryUnk00 _rpLightFreeList;
 static unsigned int _rpLightFreeListBlockSize = 0x20;
 static unsigned int _rpLightFreeListPreallocBlocks = 1;
 #endif
-static RWbalightUnk00 lightModule;
+static RWbatkregUnk02 lightModule;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3 && defined(GW_PLATFORM_GCN)
 static const float stkConeLimit = 1.57079637f;
@@ -155,20 +155,20 @@ int RpLightDestroy(RWbalightUnk03 *arg0)
 {
     _rwPluginRegistryDeInitObject(&lightTKList, arg0);
     _rwObjectHasFrameReleaseFrame(arg0);
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(
-        ((RWbalightUnk01 *)&RwEngineInstance[lightModule.unk00])->unk00, arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(
+        ((RWbamemoryUnk03 *)&RwEngineInstance[lightModule.unk00])->unk00, arg0);
     return 1;
 }
 
 RWbalightUnk03 *RpLightCreate(int arg0)
 {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    RWbalightUnk03 *created = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(
-        ((RWbalightUnk01 *)&RwEngineInstance[lightModule.unk00])->unk00, 0x30012);
+    RWbalightUnk03 *created = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(
+        ((RWbamemoryUnk03 *)&RwEngineInstance[lightModule.unk00])->unk00, 0x30012);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    RWbalightUnk03 *created = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(
-        ((RWbalightUnk01 *)&RwEngineInstance[lightModule.unk00])->unk00);
+    RWbalightUnk03 *created = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(
+        ((RWbamemoryUnk03 *)&RwEngineInstance[lightModule.unk00])->unk00);
 #endif
 
     if (created == 0) {
@@ -194,7 +194,7 @@ RWbalightUnk03 *RpLightCreate(int arg0)
     created->unk00.unk00[3] = 1;
     (void)(created->unk2C.unk00 = &created->unk2C, created->unk2C.unk04 = &created->unk2C);
     (void)(created->unk34.unk04 = 0, created->unk34.unk00 = 0);
-    created->unk3C = ((RWbadeviceUnk03 *)&RwEngineInstance[stkEngineLightPass])->unk00 - 1;
+    created->unk3C = ((RWbadeviceUnk05 *)RwEngineInstance)->unk0A - 1;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
     (void)(created->unk00.unk00[2] = 3, created);
 #endif
@@ -207,9 +207,9 @@ RWbalightUnk03 *RpLightCreate(int arg0)
 
 void *_rpLightClose(void *arg0, int arg1, int arg2)
 {
-    RwFreeListForAllUsed(((RWbalightUnk01 *)&RwEngineInstance[lightModule.unk00])->unk00, LightTidyDestroyLight, 0);
-    RwFreeListDestroy(((RWbalightUnk01 *)&RwEngineInstance[lightModule.unk00])->unk00);
-    ((RWbalightUnk01 *)&RwEngineInstance[lightModule.unk00])->unk00 = 0;
+    RwFreeListForAllUsed(((RWbamemoryUnk03 *)&RwEngineInstance[lightModule.unk00])->unk00, LightTidyDestroyLight, 0);
+    RwFreeListDestroy(((RWbamemoryUnk03 *)&RwEngineInstance[lightModule.unk00])->unk00);
+    ((RWbamemoryUnk03 *)&RwEngineInstance[lightModule.unk00])->unk00 = 0;
     lightModule.unk04 -= 1;
     return arg0;
 }
@@ -218,14 +218,14 @@ void *_rpLightOpen(void *arg0, int arg1, int arg2)
 {
     lightModule.unk00 = arg1;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    ((RWbalightUnk01 *)&RwEngineInstance[lightModule.unk00])->unk00 =
+    ((RWbamemoryUnk03 *)&RwEngineInstance[lightModule.unk00])->unk00 =
         RwFreeListCreateAndPreallocateSpace(lightTKList.unk00, _rpLightFreeListBlockSize, stkFreeListAlign,
                                             _rpLightFreeListPreallocBlocks, &_rpLightFreeList, 0x40012);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    ((RWbalightUnk01 *)&RwEngineInstance[lightModule.unk00])->unk00 = RwFreeListCreate(lightTKList.unk00, 0x14, 0);
+    ((RWbamemoryUnk03 *)&RwEngineInstance[lightModule.unk00])->unk00 = RwFreeListCreate(lightTKList.unk00, 0x14, 0);
 #endif
-    if (((RWbalightUnk01 *)&RwEngineInstance[lightModule.unk00])->unk00 != 0) {
+    if (((RWbamemoryUnk03 *)&RwEngineInstance[lightModule.unk00])->unk00 != 0) {
         lightModule.unk04 += 1;
         return arg0;
     } else {

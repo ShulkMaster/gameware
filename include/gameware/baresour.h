@@ -2,26 +2,18 @@
 #define GAMEWARE_BARESOUR_H
 
 #include "gameware/version.h"
-
-typedef struct RWbaresourUnk00 {
-    int unk00;
-    int unk04;
-} RWbaresourUnk00;
-
-typedef struct RWbaresourUnk01 {
-    struct RWbaresourUnk01 *unk00;
-    struct RWbaresourUnk01 *unk04;
-} RWbaresourUnk01;
+#include "gameware/batkreg.h"
+#include "gameware/bamemory.h"
 
 typedef struct RWbaresourUnk02 {
     unsigned int unk00;
     int unk04;
     int unk08;
     void *unk0C;
-    RWbaresourUnk01 unk10;
-    RWbaresourUnk01 unk18;
-    RWbaresourUnk01 *unk20;
-    RWbaresourUnk01 *unk24;
+    RWbamemoryUnk01 unk10;
+    RWbamemoryUnk01 unk18;
+    RWbamemoryUnk01 *unk20;
+    RWbamemoryUnk01 *unk24;
 } RWbaresourUnk02;
 
 struct RWbaresourUnk03;
@@ -29,7 +21,7 @@ struct RWbaresourUnk03;
 typedef void (*RWCBResEntryWaitDone)(struct RWbaresourUnk03 *);
 
 typedef struct RWbaresourUnk03 {
-    RWbaresourUnk01 unk00;
+    RWbamemoryUnk01 unk00;
     int unk08;
     void *unk0C;
     struct RWbaresourUnk03 **unk10;
@@ -37,7 +29,7 @@ typedef struct RWbaresourUnk03 {
 } RWbaresourUnk03;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-extern RWbaresourUnk00 resourcesModule;
+extern RWbatkregUnk02 resourcesModule;
 #endif
 
 void *_rwResourcesOpen(void *arg0, int arg1, int arg2);

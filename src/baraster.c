@@ -12,17 +12,17 @@ static unsigned int _rwRasterFreeListBlockSize = 0x80;
 static unsigned int _rwRasterFreeListPreallocBlocks = 1;
 static RWbamemoryUnk00 _rwRasterFreeList;
 #endif
-static RWbarasterUnk01 rasterModule;
+static RWbatkregUnk02 rasterModule;
 
 RWbarasterUnk00 *RwRasterUnlock(RWbarasterUnk00 *arg0)
 {
-    ((RWbadeviceUnk02 *)&RwEngineInstance[stkDeviceTable])->unk40(0, arg0, 0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk48.unk40(0, arg0, 0);
     return arg0;
 }
 
 RWbarasterUnk00 *RwRasterUnlockPalette(RWbarasterUnk00 *arg0)
 {
-    RWCBDeviceTableEntry slot = ((RWbadeviceUnk02 *)&RwEngineInstance[stkDeviceTable])->unk60;
+    RWCBDeviceTableEntry slot = ((RWbadeviceUnk05 *)RwEngineInstance)->unk48.unk60;
 
     slot(0, arg0, 0);
     arg0->unk22 = arg0->unk22 & ~(0x10 | 0x8);
@@ -32,8 +32,8 @@ RWbarasterUnk00 *RwRasterUnlockPalette(RWbarasterUnk00 *arg0)
 int RwRasterDestroy(RWbarasterUnk00 *arg0)
 {
     _rwPluginRegistryDeInitObject(&rasterTKList, arg0);
-    ((RWbadeviceUnk02 *)&RwEngineInstance[stkDeviceTable])->unk14(0, arg0, 0);
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk48.unk14(0, arg0, 0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(
         ((RWbarasterUnk02 *)&RwEngineInstance[rasterModule.unk00])->unk60, arg0);
     return 1;
 }
@@ -50,7 +50,7 @@ unsigned short *RwRasterLockPalette(RWbarasterUnk00 *arg0, int arg1)
 {
     unsigned short *colors;
 
-    if (((RWbadeviceUnk02 *)&RwEngineInstance[stkDeviceTable])->unk5C(&colors, arg0, arg1) != 0) {
+    if (((RWbadeviceUnk05 *)RwEngineInstance)->unk48.unk5C(&colors, arg0, arg1) != 0) {
         return colors;
     } else {
         return 0;
@@ -65,7 +65,7 @@ int RwRasterGetNumLevels(RWbarasterUnk00 *arg0)
     if ((((unsigned char)arg0->unk23 << 8) & 0x8000) == 0) {
         return 1;
     }
-    slot = ((RWbadeviceUnk02 *)&RwEngineInstance[stkDeviceTable])->unk70;
+    slot = ((RWbadeviceUnk05 *)RwEngineInstance)->unk48.unk70;
     if (slot(&count, arg0, 0) != 0) {
         return count;
     } else {
@@ -75,7 +75,7 @@ int RwRasterGetNumLevels(RWbarasterUnk00 *arg0)
 
 RWbarasterUnk00 *RwRasterShowRaster(RWbarasterUnk00 *arg0, void *arg1, int arg2)
 {
-    RWCBDeviceTableEntry slot = ((RWbadeviceUnk02 *)&RwEngineInstance[stkDeviceTable])->unk50;
+    RWCBDeviceTableEntry slot = ((RWbadeviceUnk05 *)RwEngineInstance)->unk48.unk50;
 
     _rwResourcesPurge();
     if (slot(arg0, arg1, arg2) != 0) {
@@ -94,7 +94,7 @@ RWbarasterUnk00 *RwRasterSubRaster(RWbarasterUnk00 *arg0, RWbarasterUnk00 *arg1,
     arg0->unk10 = arg2->unk0C;
     arg0->unk1C = arg1->unk1C + (short)arg2->unk00;
     arg0->unk1E = arg1->unk1E + (short)arg2->unk04;
-    if (((RWbadeviceUnk02 *)&RwEngineInstance[stkDeviceTable])->unk30(arg0, arg1, 0) != 0) {
+    if (((RWbadeviceUnk05 *)RwEngineInstance)->unk48.unk30(arg0, arg1, 0) != 0) {
         arg0->unk00 = arg1->unk00;
         return arg0;
     } else {
@@ -105,17 +105,17 @@ RWbarasterUnk00 *RwRasterSubRaster(RWbarasterUnk00 *arg0, RWbarasterUnk00 *arg1,
 RWbarasterUnk00 *RwRasterCreate(int arg0, int arg1, int arg2, int arg3)
 {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    RWbarasterUnk00 *made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(
+    RWbarasterUnk00 *made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(
         ((RWbarasterUnk02 *)&RwEngineInstance[rasterModule.unk00])->unk60, 0x30407);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    RWbarasterUnk00 *made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(
+    RWbarasterUnk00 *made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(
         ((RWbarasterUnk02 *)&RwEngineInstance[rasterModule.unk00])->unk60);
 #endif
     RWCBDeviceTableEntry slot;
 
     if (made != 0) {
-        slot = ((RWbadeviceUnk02 *)&RwEngineInstance[stkDeviceTable])->unk10;
+        slot = ((RWbadeviceUnk05 *)RwEngineInstance)->unk48.unk10;
         made->unk22 = 0;
         made->unk21 = 0;
         made->unk0C = arg0;
@@ -127,7 +127,7 @@ RWbarasterUnk00 *RwRasterCreate(int arg0, int arg1, int arg2, int arg3)
         made->unk04 = 0;
         made->unk08 = 0;
         if (slot(0, made, arg3) == 0) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(
                 ((RWbarasterUnk02 *)&RwEngineInstance[rasterModule.unk00])->unk60, made);
             return 0;
         } else {
@@ -143,7 +143,7 @@ unsigned char *RwRasterLock(RWbarasterUnk00 *arg0, unsigned char arg1, int arg2)
 {
     unsigned char *bits;
 
-    if (((RWbadeviceUnk02 *)&RwEngineInstance[stkDeviceTable])->unk3C(&bits, arg0, arg2 + arg1 * 0x100) != 0) {
+    if (((RWbadeviceUnk05 *)RwEngineInstance)->unk48.unk3C(&bits, arg0, arg2 + arg1 * 0x100) != 0) {
         return bits;
     } else {
         return 0;

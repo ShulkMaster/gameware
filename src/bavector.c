@@ -4,7 +4,7 @@
 #include "gameware/version.h"
 #include "gameware/imports.h"
 
-static RWbavectorUnk00 vectorModule;
+static RWbatkregUnk02 vectorModule;
 
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3 || defined(GW_PLATFORM_PS2)
 static RWbavectorUnk02 *VectorMultPoint(RWbavectorUnk02 *arg0, RWbavectorUnk02 *arg1, int arg2, RWbavectorUnk03 *arg3)
@@ -155,7 +155,7 @@ static void SqrtTableDestroy(void)
     if (((RWbavectorUnk01 *)&RwEngineInstance[vectorModule.unk00])->unk00 == 0) {
         return;
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(
         ((RWbavectorUnk01 *)&RwEngineInstance[vectorModule.unk00])->unk00);
     ((RWbavectorUnk01 *)&RwEngineInstance[vectorModule.unk00])->unk00 = 0;
 }
@@ -170,10 +170,10 @@ static int SqrtTableCreate(void)
     unsigned int n;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    table = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(0x4000, 0x40401);
+    table = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(0x4000, 0x40401);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    table = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(0x4000);
+    table = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(0x4000);
 #endif
     if (table == 0) {
         err.unk00 = 1;
@@ -208,7 +208,7 @@ static void InvSqrtTableDestroy(void)
     if (((RWbavectorUnk01 *)&RwEngineInstance[vectorModule.unk00])->unk04 == 0) {
         return;
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(
         ((RWbavectorUnk01 *)&RwEngineInstance[vectorModule.unk00])->unk04);
     ((RWbavectorUnk01 *)&RwEngineInstance[vectorModule.unk00])->unk04 = 0;
 }
@@ -223,10 +223,10 @@ static int InvSqrtTableCreate(void)
     unsigned int n;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    table = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(0x4000, 0x40401);
+    table = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(0x4000, 0x40401);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    table = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(0x4000);
+    table = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(0x4000);
 #endif
     if (table == 0) {
         err.unk00 = 1;

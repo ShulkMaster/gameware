@@ -13,7 +13,7 @@ RWbatkregUnk00 atomicTKList = {sizeof(RWbaclumpUnk00), sizeof(RWbaclumpUnk00)};
 RWbatkregUnk00 clumpTKList = {sizeof(RWbaclumpUnk01), sizeof(RWbaclumpUnk01)};
 static RWbamemoryUnk00 _rpAtomicFreeList;
 static RWbamemoryUnk00 _rpClumpFreeList;
-static RWbaclumpUnk04 clumpModule;
+static RWbatkregUnk02 clumpModule;
 unsigned int lastSeenRightsPluginId;
 int lastSeenExtraData;
 static int _rpClumpLightExtOffset;
@@ -70,12 +70,12 @@ int _rpSizeAtomicRights(void *object, int offset, int size)
 static RWbaclumpUnk00 *AtomicSync(RWbaclumpUnk00 *arg0)
 {
     RWbaclumpUnk00 *atomic = arg0;
-    int *flags = &atomic->unk4C;
+    int *flags = &atomic->unk4C.unk00;
 
     if ((*flags & 2) != 0) {
         _rpAtomicResyncInterpolatedSphere(atomic);
     }
-    arg0->unk03 |= 1;
+    arg0->unk00.unk00[3] |= 1;
     return arg0;
 }
 
@@ -100,7 +100,7 @@ RWbaclumpUnk02 *GeometryListDeinitialize(RWbaclumpUnk02 *list)
         i++;
     }
     if (list->unk00) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(list->unk00);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(list->unk00);
         list->unk00 = 0;
     }
     return list;
@@ -166,7 +166,7 @@ void _rpAtomicResyncInterpolatedSphere(RWbaclumpUnk00 *atomic)
 {
     RWbageometUnk00 *geometry = atomic->unk18;
     if (geometry) {
-        RWbaclumpUnk06 *interp = (RWbaclumpUnk06 *)&atomic->unk4C;
+        RWbaclumpUnk06 *interp = &atomic->unk4C;
         if (interp->unk04 == interp->unk06 || interp->unk04 >= geometry->unk18 || interp->unk06 >= geometry->unk18) {
             if (interp->unk04 >= geometry->unk18 || interp->unk06 >= geometry->unk18) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
@@ -198,30 +198,30 @@ void _rpAtomicResyncInterpolatedSphere(RWbaclumpUnk00 *atomic)
 #endif
             float scale = interp->unk0C * interp->unk10;
             atomic->unk1C.unk0C = scale * (end->unk04.unk0C - start->unk04.unk0C) + start->unk04.unk0C;
-            atomic->unk1C.unk00 = end->unk04.unk00 - start->unk04.unk00;
-            atomic->unk1C.unk04 = end->unk04.unk04 - start->unk04.unk04;
-            atomic->unk1C.unk08 = end->unk04.unk08 - start->unk04.unk08;
-            atomic->unk1C.unk00 *= scale;
-            atomic->unk1C.unk04 *= scale;
-            atomic->unk1C.unk08 *= scale;
-            atomic->unk1C.unk00 += start->unk04.unk00;
-            atomic->unk1C.unk04 += start->unk04.unk04;
-            atomic->unk1C.unk08 += start->unk04.unk08;
+            atomic->unk1C.unk00.unk00 = end->unk04.unk00.unk00 - start->unk04.unk00.unk00;
+            atomic->unk1C.unk00.unk04 = end->unk04.unk00.unk04 - start->unk04.unk00.unk04;
+            atomic->unk1C.unk00.unk08 = end->unk04.unk00.unk08 - start->unk04.unk00.unk08;
+            atomic->unk1C.unk00.unk00 *= scale;
+            atomic->unk1C.unk00.unk04 *= scale;
+            atomic->unk1C.unk00.unk08 *= scale;
+            atomic->unk1C.unk00.unk00 += start->unk04.unk00.unk00;
+            atomic->unk1C.unk00.unk04 += start->unk04.unk00.unk04;
+            atomic->unk1C.unk00.unk08 += start->unk04.unk00.unk08;
         }
         interp->unk00 &= ~2;
-        atomic->unk03 |= 1;
+        atomic->unk00.unk00[3] |= 1;
     }
 }
 
-RWbacameraUnk05 *RpAtomicGetWorldBoundingSphere(RWbaclumpUnk00 *atomic)
+RWbavectorUnk04 *RpAtomicGetWorldBoundingSphere(RWbaclumpUnk00 *atomic)
 {
-    RWbaframeUnk00 *frame = atomic->unk04;
-    if (atomic->unk4C & 2) {
+    RWbaframeUnk00 *frame = atomic->unk00.unk04;
+    if (atomic->unk4C.unk00 & 2) {
         _rpAtomicResyncInterpolatedSphere(atomic);
     }
-    if (RwFrameDirty(frame) || (atomic->unk03 & 1)) {
+    if (RwFrameDirty(frame) || (atomic->unk00.unk00[3] & 1)) {
         RWbavectorUnk03 *ltm = RwFrameGetLTM(frame);
-        RwV3dTransformPoint(&atomic->unk2C.unk00, (RWbavectorUnk02 *)&atomic->unk1C, ltm);
+        RwV3dTransformPoint(&atomic->unk2C.unk00, &atomic->unk1C.unk00, ltm);
         if ((ltm->unk0C & 3) != 3) {
             RWbavectorUnk02 *right = &ltm->unk00;
             RWbavectorUnk02 *up = &ltm->unk10;
@@ -241,7 +241,7 @@ RWbacameraUnk05 *RpAtomicGetWorldBoundingSphere(RWbaclumpUnk00 *atomic)
         } else {
             atomic->unk2C.unk0C = atomic->unk1C.unk0C;
         }
-        atomic->unk03 &= ~1;
+        atomic->unk00.unk00[3] &= ~1;
     }
     return &atomic->unk2C;
 }
@@ -294,8 +294,8 @@ int _rpClumpRegisterExtensions(void)
 RWbaclumpUnk01 *RpClumpRender(RWbaclumpUnk01 *arg0)
 {
     RWbaclumpUnk01 *result = arg0;
-    RWbaframeUnk01 *link = arg0->unk08.unk00;
-    RWbaframeUnk01 *end = &arg0->unk08;
+    RWbamemoryUnk01 *link = arg0->unk08.unk00;
+    RWbamemoryUnk01 *end = &arg0->unk08;
 
     while (link != end) {
         RWbaclumpUnk00 *atomic = (RWbaclumpUnk00 *)((char *)link - GW_OFFSETOF(RWbaclumpUnk00, unk40));
@@ -313,10 +313,10 @@ RWbaclumpUnk01 *RpClumpRender(RWbaclumpUnk01 *arg0)
 
 RWbaclumpUnk01 *RpClumpForAllAtomics(RWbaclumpUnk01 *clump, RWCBDestroyClumpAtomic callback, void *data)
 {
-    RWbaframeUnk01 *link = clump->unk08.unk00;
-    RWbaframeUnk01 *terminator = &clump->unk08;
+    RWbamemoryUnk01 *link = clump->unk08.unk00;
+    RWbamemoryUnk01 *terminator = &clump->unk08;
     while (link != terminator) {
-        RWbaframeUnk01 *next;
+        RWbamemoryUnk01 *next;
         RWbaclumpUnk00 *atomic;
         atomic = (RWbaclumpUnk00 *)((unsigned char *)link - GW_OFFSETOF(RWbaclumpUnk00, unk40));
         next = link->unk00;
@@ -330,9 +330,9 @@ RWbaclumpUnk01 *RpClumpForAllAtomics(RWbaclumpUnk01 *clump, RWCBDestroyClumpAtom
 
 RWbaclumpUnk01 *RpClumpForAllCameras(RWbaclumpUnk01 *arg0, RWCBDestroyClumpCamera arg1, void *arg2)
 {
-    RWbaframeUnk01 *link;
-    RWbaframeUnk01 *end;
-    RWbaframeUnk01 *next;
+    RWbamemoryUnk01 *link;
+    RWbamemoryUnk01 *end;
+    RWbamemoryUnk01 *next;
 
     link = arg0->unk18.unk00;
     end = &arg0->unk18;
@@ -348,9 +348,9 @@ RWbaclumpUnk01 *RpClumpForAllCameras(RWbaclumpUnk01 *arg0, RWCBDestroyClumpCamer
 
 RWbaclumpUnk01 *RpClumpForAllLights(RWbaclumpUnk01 *clump, RWCBDestroyClumpLight callback, void *data)
 {
-    RWbaframeUnk01 *node = clump->unk10.unk00;
-    RWbaframeUnk01 *end = &clump->unk10;
-    RWbaframeUnk01 *next;
+    RWbamemoryUnk01 *node = clump->unk10.unk00;
+    RWbamemoryUnk01 *end = &clump->unk10;
+    RWbamemoryUnk01 *next;
 
     for (; node != end; node = next) {
         RWbalightUnk03 *light = (RWbalightUnk03 *)((unsigned char *)node - 4 - _rpClumpLightExtOffset);
@@ -369,32 +369,32 @@ RWbaclumpUnk00 *RpAtomicCreate(void)
     RWbaclumpUnk00 *atomic;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    atomic = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(
+    atomic = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(
         ((RWbaclumpUnk05 *)&RwEngineInstance[clumpModule.unk00])->unk00, 0x30014);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    atomic = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(
+    atomic = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(
         ((RWbaclumpUnk05 *)&RwEngineInstance[clumpModule.unk00])->unk00);
 #endif
 
     if (atomic == 0) {
         return 0;
     }
-    atomic->unk00[0] = 1;
-    atomic->unk00[1] = 0;
-    atomic->unk00[2] = 0;
-    atomic->unk03 = 0;
-    atomic->unk04 = 0;
-    atomic->unk10 = (RWCBSync)AtomicSync;
+    atomic->unk00.unk00[0] = 1;
+    atomic->unk00.unk00[1] = 0;
+    atomic->unk00.unk00[2] = 0;
+    atomic->unk00.unk00[3] = 0;
+    atomic->unk00.unk04 = 0;
+    atomic->unk00.unk10 = (RWCBSync)AtomicSync;
     atomic->unk14 = 0;
-    (void)(atomic->unk00[2] = 5, atomic);
-    atomic->unk03 = 1;
+    (void)(atomic->unk00.unk00[2] = 5, atomic);
+    atomic->unk00.unk00[3] = 1;
     RpAtomicSetFrame(atomic, 0);
     atomic->unk18 = 0;
     atomic->unk1C.unk0C = 0.0f;
-    atomic->unk1C.unk00 = 0.0f;
-    atomic->unk1C.unk04 = 0.0f;
-    atomic->unk1C.unk08 = 0.0f;
+    atomic->unk1C.unk00.unk00 = 0.0f;
+    atomic->unk1C.unk00.unk04 = 0.0f;
+    atomic->unk1C.unk00.unk08 = 0.0f;
     atomic->unk2C.unk0C = 0.0f;
     atomic->unk2C.unk00.unk00 = 0.0f;
     atomic->unk2C.unk00.unk04 = 0.0f;
@@ -403,12 +403,12 @@ RWbaclumpUnk00 *RpAtomicCreate(void)
     if (atomic->unk48 == 0) {
         atomic->unk48 = AtomicDefaultRenderCallBack;
     }
-    atomic->unk50 = 0;
-    atomic->unk52 = 0;
-    atomic->unk54 = 1.0f;
-    atomic->unk58 = 1.0f;
-    atomic->unk5C = 0.0f;
-    atomic->unk4C = 3;
+    atomic->unk4C.unk04 = 0;
+    atomic->unk4C.unk06 = 0;
+    atomic->unk4C.unk08 = 1.0f;
+    atomic->unk4C.unk0C = 1.0f;
+    atomic->unk4C.unk10 = 0.0f;
+    atomic->unk4C.unk00 = 3;
     (void)(atomic->unk40.unk04 = 0, atomic->unk40.unk00 = 0);
     atomic->unk3C = 0;
     atomic->unk6C = 0;
@@ -438,7 +438,7 @@ RWbaclumpUnk00 *RpAtomicSetGeometry(RWbaclumpUnk00 *atomic, RWbageometUnk00 *geo
                 atomic->unk1C = geometry->unk68->unk04;
 #endif
             }
-            frame = atomic->unk04;
+            frame = atomic->unk00.unk04;
             if (frame != 0) {
                 if (RpAtomicGetWorld(atomic) != 0) {
                     RwFrameUpdateObjects(frame);
@@ -457,7 +457,7 @@ int RpAtomicDestroy(RWbaclumpUnk00 *atomic)
     }
     RpAtomicSetGeometry(atomic, 0, 0);
     _rwObjectHasFrameReleaseFrame(atomic);
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(
         ((RWbaclumpUnk05 *)&RwEngineInstance[clumpModule.unk00])->unk00, atomic);
     return 1;
 }
@@ -476,12 +476,12 @@ RWbaclumpUnk01 *RpClumpCreate(void)
     RWbaclumpUnk01 *made;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-               ->unk10(((RWbaclumpUnk05 *)&RwEngineInstance[clumpModule.unk00])->unk04, 0x30010);
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)
+               ->unk134.unk10(((RWbaclumpUnk05 *)&RwEngineInstance[clumpModule.unk00])->unk04, 0x30010);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-               ->unk10(((RWbaclumpUnk05 *)&RwEngineInstance[clumpModule.unk00])->unk04);
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)
+               ->unk134.unk10(((RWbaclumpUnk05 *)&RwEngineInstance[clumpModule.unk00])->unk04);
 #endif
     if (made == 0) {
         return made;
@@ -513,8 +513,8 @@ int RpClumpDestroy(RWbaclumpUnk01 *clump)
     if (frame != 0) {
         RwFrameDestroyHierarchy(frame);
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-        ->unk14(((RWbaclumpUnk05 *)&RwEngineInstance[clumpModule.unk00])->unk04, clump);
+    ((RWbadeviceUnk05 *)RwEngineInstance)
+        ->unk134.unk14(((RWbaclumpUnk05 *)&RwEngineInstance[clumpModule.unk00])->unk04, clump);
     return 1;
 }
 
@@ -602,6 +602,6 @@ int RpAtomicGetPluginOffset(unsigned int arg0)
 RWbaclumpUnk00 *RpAtomicSetFrame(RWbaclumpUnk00 *arg0, RWbaframeUnk00 *arg1)
 {
     _rwObjectHasFrameSetFrame(arg0, arg1);
-    arg0->unk03 |= 1;
+    arg0->unk00.unk00[3] |= 1;
     return arg0;
 }

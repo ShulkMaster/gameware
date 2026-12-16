@@ -4,7 +4,7 @@
 #include "gameware/basync.h"
 #include "gameware/version.h"
 
-static RWbaframeUnk02 frameModule;
+static RWbatkregUnk02 frameModule;
 RWbatkregUnk00 frameTKList = {sizeof(RWbaframeUnk00), sizeof(RWbaframeUnk00)};
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 static unsigned int _rwFrameFreeListBlockSize = 0x32;
@@ -16,19 +16,19 @@ void *_rwFrameOpen(void *arg0, int arg1, int arg2)
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
     static RWbamemoryUnk00 frameFreeList;
 #endif
-    RWbaframeUnk01 *tail;
+    RWbamemoryUnk01 *tail;
 
     frameModule.unk00 = arg1;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    ((RWbaframeUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00 =
+    ((RWbamemoryUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00 =
         RwFreeListCreateAndPreallocateSpace(frameTKList.unk00, _rwFrameFreeListBlockSize, stkFreeListAlign,
                                             _rwFrameFreeListPreallocBlocks, &frameFreeList, 0x4000E);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    ((RWbaframeUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00 =
+    ((RWbamemoryUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00 =
         RwFreeListCreate(frameTKList.unk00, 0x32, stkFreeListAlign);
 #endif
-    if (((RWbaframeUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00 == 0) {
+    if (((RWbamemoryUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00 == 0) {
         return 0;
     }
     ((RWbadeviceUnk05 *)RwEngineInstance)->unkBC.unk00 = &((RWbadeviceUnk05 *)RwEngineInstance)->unkBC;
@@ -40,9 +40,9 @@ void *_rwFrameOpen(void *arg0, int arg1, int arg2)
 
 void *_rwFrameClose(void *arg0, int arg1, int arg2)
 {
-    if (((RWbaframeUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00 != 0) {
-        RwFreeListDestroy(((RWbaframeUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00);
-        ((RWbaframeUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00 = 0;
+    if (((RWbamemoryUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00 != 0) {
+        RwFreeListDestroy(((RWbamemoryUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00);
+        ((RWbamemoryUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00 = 0;
     }
     frameModule.unk04 -= 1;
     return arg0;
@@ -67,7 +67,7 @@ int RwFrameDirty(RWbaframeUnk00 *arg0)
 
 void _rwFrameInit(RWbaframeUnk00 *arg0)
 {
-    RWbaframeUnk01 *tail;
+    RWbamemoryUnk01 *tail;
 
     arg0->unk00[0] = 0;
     arg0->unk00[1] = 0;
@@ -98,12 +98,12 @@ void _rwFrameInit(RWbaframeUnk00 *arg0)
 RWbaframeUnk00 *RwFrameCreate(void)
 {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    RWbaframeUnk00 *made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(
-        ((RWbaframeUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00, 0x3000E);
+    RWbaframeUnk00 *made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(
+        ((RWbamemoryUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00, 0x3000E);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    RWbaframeUnk00 *made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(
-        ((RWbaframeUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00);
+    RWbaframeUnk00 *made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(
+        ((RWbamemoryUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00);
 #endif
 
     if (made == 0) {
@@ -117,7 +117,7 @@ void _rwFrameDeInit(RWbaframeUnk00 *arg0)
 {
     RWbaframeUnk00 *kid;
     RWbaframeUnk00 *above;
-    RWbaframeUnk01 *before;
+    RWbamemoryUnk01 *before;
 
     _rwPluginRegistryDeInitObject(&frameTKList, arg0);
     above = arg0->unk04;
@@ -137,14 +137,14 @@ void _rwFrameDeInit(RWbaframeUnk00 *arg0)
 int RwFrameDestroy(RWbaframeUnk00 *arg0)
 {
     _rwFrameDeInit(arg0);
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(
-        ((RWbaframeUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00, arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(
+        ((RWbamemoryUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00, arg0);
     return 1;
 }
 
 static void FrameDestroyRecurseDeInitLeaf(RWbaframeUnk00 *arg0)
 {
-    RWbaframeUnk01 *before;
+    RWbamemoryUnk01 *before;
 
     _rwPluginRegistryDeInitObject(&frameTKList, arg0);
     if ((arg0->unk03 & 3) != 0) {
@@ -157,8 +157,8 @@ static void FrameDestroyRecurseDeInitLeaf(RWbaframeUnk00 *arg0)
 static void rwFrameDestroyRecurseDestroyLeaf(RWbaframeUnk00 *arg0)
 {
     FrameDestroyRecurseDeInitLeaf(arg0);
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(
-        ((RWbaframeUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00, arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(
+        ((RWbamemoryUnk03 *)&RwEngineInstance[frameModule.unk00])->unk00, arg0);
 }
 
 static void rwFrameDestroyRecurse(RWbaframeUnk00 *arg0)
@@ -185,7 +185,7 @@ int RwFrameDestroyHierarchy(RWbaframeUnk00 *arg0)
 RWbaframeUnk00 *RwFrameUpdateObjects(RWbaframeUnk00 *arg0)
 {
     unsigned int state = arg0->unkA0->unk03;
-    RWbaframeUnk01 *link;
+    RWbamemoryUnk01 *link;
 
     if ((state & 3) == 0) {
         arg0->unkA0->unk08.unk00 = ((RWbadeviceUnk05 *)RwEngineInstance)->unkBC.unk00;
@@ -225,7 +225,7 @@ RWbaframeUnk00 *RwFrameAddChildNoUpdate(RWbaframeUnk00 *arg0, RWbaframeUnk00 *ar
 
 RWbaframeUnk00 *RwFrameAddChild(RWbaframeUnk00 *arg0, RWbaframeUnk00 *arg1)
 {
-    RWbaframeUnk01 *before;
+    RWbamemoryUnk01 *before;
 
     if (arg1->unk04 != 0) {
         RwFrameRemoveChild(arg1);
@@ -324,9 +324,9 @@ RWbaframeUnk00 *RwFrameOrthoNormalize(RWbaframeUnk00 *arg0)
 
 RWbaframeUnk00 *RwFrameForAllObjects(RWbaframeUnk00 *arg0, RWCBFrameObject arg1, void *arg2)
 {
-    RWbaframeUnk01 *node;
-    RWbaframeUnk01 *after;
-    RWbaframeUnk01 *head;
+    RWbamemoryUnk01 *node;
+    RWbamemoryUnk01 *after;
+    RWbamemoryUnk01 *head;
     void *holder;
 
     node = arg0->unk90.unk00;

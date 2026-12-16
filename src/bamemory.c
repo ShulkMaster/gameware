@@ -99,9 +99,9 @@ static RWbamemoryUnk00 *FreeListCreate(unsigned int arg0, unsigned int arg1, uns
     }
     if (arg4 == 0) {
         if (_masterFreeListPtr != 0) {
-            arg4 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(_masterFreeListPtr, arg5 & 0xFF0000);
+            arg4 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(_masterFreeListPtr, arg5 & 0xFF0000);
         } else {
-            arg4 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(sizeof(RWbamemoryUnk00),
+            arg4 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(sizeof(RWbamemoryUnk00),
                                                                                      arg5 & 0xFF0000);
         }
         if (arg4 == 0) {
@@ -111,7 +111,7 @@ static RWbamemoryUnk00 *FreeListCreate(unsigned int arg0, unsigned int arg1, uns
     } else {
         arg4->unk18 = 3;
     }
-    stride = (arg2 - 1 + arg0) & ~(arg2 - 1);
+    stride = (arg0 + (arg2 - 1)) & ~(arg2 - 1);
     bytes = (arg1 + 7) & ~7;
     bytes >>= 3;
     arg4->unk00 = stride;
@@ -120,7 +120,7 @@ static RWbamemoryUnk00 *FreeListCreate(unsigned int arg0, unsigned int arg1, uns
     arg4->unk08 = bytes;
     fn_listInit(&arg4->unk10);
     for (; arg3 != 0; arg3--) {
-        block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes + 8 + arg1 * stride + arg2 - 1,
+        block = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes + 8 + arg1 * stride + arg2 - 1,
                                                                                    arg5);
         if (block == 0) {
             _RwFreeListFree(arg4);
@@ -155,15 +155,15 @@ static void _RwFreeListFree(RWbamemoryUnk00 *arg0)
     head = &arg0->unk10;
     while (walk != head) {
         fn_linkRemove(walk);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(walk);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(walk);
         walk = arg0->unk10.unk00;
         head = &arg0->unk10;
     }
     if ((arg0->unk18 & 1) == 0) {
         if (_masterFreeListPtr == arg0 || _masterFreeListPtr == 0) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0);
         } else {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(_masterFreeListPtr, arg0);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(_masterFreeListPtr, arg0);
         }
     }
 }
@@ -222,7 +222,7 @@ void *_rwFreeListAllocReal(RWbamemoryUnk00 *arg0, unsigned int arg1)
         walk = walk->unk00;
     }
     if (found == 0) {
-        block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(
+        block = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(
             bytes + 8 + arg0->unk04 * arg0->unk00 + arg0->unk0C - 1, arg1);
         if (block == 0) {
             return 0;
@@ -275,7 +275,7 @@ RWbamemoryUnk00 *_rwFreeListFreeReal(RWbamemoryUnk00 *arg0, void *arg1)
                 bits[at] &= (unsigned char)~probe;
                 if ((arg0->unk18 & 2) != 0 && FreeListBlockIsEmpty(bits, bytes) != 0) {
                     fn_linkRemove(walk);
-                    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(walk);
+                    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(walk);
                 }
                 return arg0;
             }
@@ -303,7 +303,7 @@ int RwFreeListPurge(RWbamemoryUnk00 *arg0)
         fn_linkRemove(walk);
         after = walk->unk00;
         if (FreeListBlockIsEmpty(bits, bytes) != 0) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(walk);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(walk);
             dropped++;
         } else {
             fn_linkAdd(&arg0->unk10, walk);
@@ -334,7 +334,7 @@ RWbamemoryUnk00 *RwFreeListForAllUsed(RWbamemoryUnk00 *arg0, RWCBUsedBlock arg1,
         unsigned char *item;
 
         bits = (unsigned char *)walk + 8;
-        shadow = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes, 0x10000);
+        shadow = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes, 0x10000);
         if (shadow == 0) {
             return 0;
         }
@@ -354,7 +354,7 @@ RWbamemoryUnk00 *RwFreeListForAllUsed(RWbamemoryUnk00 *arg0, RWCBUsedBlock arg1,
                 }
             }
         }
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(shadow);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(shadow);
         walk = after;
     }
     return arg0;
@@ -403,12 +403,12 @@ int _rwMemoryOpen(RWbamemoryUnk02 *arg0)
         return 0;
     }
     if (arg0 != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00 = *arg0;
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00 = *arg0;
     } else {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00 = HMalloc;
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04 = free;
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk08 = HRealloc;
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk0C = HCalloc;
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00 = HMalloc;
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04 = free;
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk08 = HRealloc;
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk0C = HCalloc;
     }
     return 1;
 }

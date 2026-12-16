@@ -25,8 +25,8 @@ static void *HAnimOpen(void *arg0, int arg1, int arg2)
         arg0 = 0;
     }
     scheme.unk00 = 1;
-    scheme.unk04 = 0x24;
-    scheme.unk08 = 0x24;
+    scheme.unk04 = sizeof(RWstdkeyUnk00);
+    scheme.unk08 = sizeof(RWstdkeyUnk00);
 #ifdef GW_PLATFORM_GCN
     scheme.unk0C = RpHAnimKeyFrameApply;
     scheme.unk10 = RpHAnimKeyFrameBlend;
@@ -208,7 +208,7 @@ static void *HAnimRead(void *arg0, int arg1, void *arg2, int arg3, int arg4)
         if (RwStreamReadInt32(arg0, &keySize, 4) == 0) {
             return 0;
         }
-        owned = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(RpHAnimAtomicGlobals.unk04, 0x3011E);
+        owned = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(RpHAnimAtomicGlobals.unk04, 0x3011E);
         memset(owned, 0, sizeof(RWrphanimUnk01));
         if (owned != 0) {
             raw = 0;
@@ -221,11 +221,11 @@ static void *HAnimRead(void *arg0, int arg1, void *arg2, int arg3, int arg4)
                 owned->unk08 = 0;
                 owned->unk0C = 0;
             } else {
-                raw = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(count * sizeof(RWbavectorUnk03) + 0xF, 0x3011E);
+                raw = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(count * sizeof(RWbavectorUnk03) + 0xF, 0x3011E);
                 owned->unk08 = (RWbavectorUnk03 *)(((unsigned int)raw + 0xF) & ~0xF);
                 owned->unk0C = raw;
             }
-            owned->unk10 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(count * sizeof(RWrphanimUnk03), 0x3011E);
+            owned->unk10 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(count * sizeof(RWrphanimUnk03), 0x3011E);
             node = owned->unk10;
             index = 0;
             while (index < owned->unk04) {
@@ -292,21 +292,21 @@ RWrphanimUnk01 *RpHAnimHierarchyCreate(int arg0, int *arg1, int *arg2, int arg3,
     void *block;
     int index;
 
-    block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(RpHAnimAtomicGlobals.unk04, 0x3011E);
+    block = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(RpHAnimAtomicGlobals.unk04, 0x3011E);
     made = block;
     made->unk20 = RtAnimInterpolatorCreate(arg0, arg4);
     made->unk00 = arg3;
     made->unk04 = arg0;
     made->unk14 = 0;
     if ((arg3 & 2) == 0) {
-        block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0 * sizeof(RWbavectorUnk03) + 0xF, 0x3011E);
+        block = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg0 * sizeof(RWbavectorUnk03) + 0xF, 0x3011E);
         made->unk08 = (RWbavectorUnk03 *)(((unsigned int)block + 0xF) & ~0xF);
         made->unk0C = block;
     } else {
         made->unk08 = 0;
         made->unk0C = 0;
     }
-    made->unk10 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0 * sizeof(RWrphanimUnk03), 0x3011E);
+    made->unk10 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg0 * sizeof(RWrphanimUnk03), 0x3011E);
     index = 0;
     while (index < arg0) {
         made->unk10[index].unk0C = 0;
@@ -330,15 +330,15 @@ RWrphanimUnk01 *RpHAnimHierarchyDestroy(RWrphanimUnk01 *arg0)
 
     if ((arg0->unk00 & 1) == 0) {
         if ((arg0->unk00 & 2) == 0) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0->unk0C);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0->unk0C);
         }
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0->unk10);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0->unk10);
     }
     arg0->unk0C = 0;
     arg0->unk08 = 0;
     arg0->unk10 = 0;
     RtAnimInterpolatorDestroy(arg0->unk20);
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(RpHAnimAtomicGlobals.unk04, arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(RpHAnimAtomicGlobals.unk04, arg0);
     arg0 = 0;
     if (parent != 0) {
         ext = (RWrphanimUnk02 *)((unsigned char *)parent + RpHAnimAtomicGlobals.unk00);

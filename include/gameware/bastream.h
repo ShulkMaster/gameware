@@ -1,19 +1,13 @@
 #ifndef GAMEWARE_BASTREAM_H
 #define GAMEWARE_BASTREAM_H
 
+#include "gameware/batkreg.h"
+#include "gameware/bamemory.h"
+
 typedef void (*RWCBCustomClose)(void *);
 typedef unsigned int (*RWCBCustomRead)(void *, void *, unsigned int);
 typedef int (*RWCBCustomWrite)(void *, const void *, unsigned int);
 typedef int (*RWCBCustomSkip)(void *, unsigned int);
-
-typedef struct RWbastreamUnk00 {
-    int unk00;
-    int unk04;
-} RWbastreamUnk00;
-
-typedef struct RWbastreamUnk01 {
-    struct RWbamemoryUnk00 *unk00;
-} RWbastreamUnk01;
 
 typedef struct RWbastreamUnk03 {
     unsigned char *unk00;

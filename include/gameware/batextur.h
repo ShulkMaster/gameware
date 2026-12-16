@@ -52,11 +52,6 @@ typedef struct RWbatexturUnk02 {
     RWCBTextureDefaultMipmapName unk30;
 } RWbatexturUnk02;
 
-typedef struct RWbatexturUnk03 {
-    int unk00;
-    int unk04;
-} RWbatexturUnk03;
-
 extern RWbatkregUnk00 textureTKList;
 extern RWbatkregUnk00 texDictTKList;
 

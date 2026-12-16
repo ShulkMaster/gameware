@@ -128,15 +128,15 @@ static int ReconditionVertexIndexData(RWbageometUnk00 *arg0, RWgeomcondUnk01 **a
     }
     *arg1 = VertexDataCreateRemapped(maps, lanes, lane, arg0->unk14);
     if (*arg1 == 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(maps);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(maps);
         return 0;
     }
     lane -= 2;
     pieces = arg0->unk54->unk04;
-    scratch = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(lane * (pieces * 4), 0x10116);
+    scratch = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(lane * (pieces * 4), 0x10116);
     if (scratch == 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(*arg1);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(maps);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(*arg1);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(maps);
         return 0;
     }
     memset(scratch, 0, lane * (pieces * 4));
@@ -146,11 +146,11 @@ static int ReconditionVertexIndexData(RWbageometUnk00 *arg0, RWgeomcondUnk01 **a
             scratch[copy + set * lane] = piece->unk00;
         }
     }
-    *arg2 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(pieces * 4, 0x30116);
+    *arg2 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(pieces * 4, 0x30116);
     if (*arg2 == 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(scratch);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(*arg1);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(maps);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(scratch);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(*arg1);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(maps);
         return 0;
     }
     for (set = 0; set < pieces; set++) {
@@ -158,13 +158,13 @@ static int ReconditionVertexIndexData(RWbageometUnk00 *arg0, RWgeomcondUnk01 **a
         (*arg2)[set] = IndexDataCreateRemapped(maps, &scratch[set * lane], lane, part->unk04);
         if ((*arg2)[set] == 0) {
             while (--set > 0) {
-                ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04((*arg2)[set]);
+                ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04((*arg2)[set]);
             }
             return 0;
         }
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(scratch);
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(maps);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(scratch);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(maps);
     return 1;
 }
 
@@ -315,7 +315,7 @@ static unsigned short *CreateMatrixIndexListOptimized(RWrpskinUnk00 *arg0, unsig
                 out++;
             }
         }
-        table = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg3 * 2, 0x30116);
+        table = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg3 * 2, 0x30116);
         for (at = 0; at < arg3; at++) {
             for (pick = 0; pick < 10; pick++) {
                 if ((arg2[arg1[at]] & 0xFF) == bones[pick]) {
@@ -325,7 +325,7 @@ static unsigned short *CreateMatrixIndexListOptimized(RWrpskinUnk00 *arg0, unsig
             }
         }
     } else {
-        table = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg3 * 2, 0x30116);
+        table = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg3 * 2, 0x30116);
         for (at = 0; at < arg3; at++) {
             for (pick = 0; pick < arg0->unk04; pick++) {
                 if ((arg2[arg1[at]] & 0xFF) == arg0->unk08[pick]) {
@@ -397,7 +397,7 @@ RWbaresourUnk03 *_rwDlGeometrySkinInstanceOptimized(RWbageometUnk00 *arg0, void 
     }
     arrayBytes = _rwGCNVertexBufferGetSize(attrs, feeds.unk00);
     total += arrayBytes;
-    block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total + sizeof(RWbaresourUnk03), 0x30116);
+    block = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(total + sizeof(RWbaresourUnk03), 0x30116);
     block->unk00.unk00 = 0;
     block->unk00.unk04 = 0;
     block->unk0C = arg1;
@@ -473,7 +473,7 @@ RWbaresourUnk03 *_rwDlGeometrySkinInstanceOptimized(RWbageometUnk00 *arg0, void 
         _rwGCNDisplayListFill(attrs, &cmdLists[piece], &routes, ((RWbameshUnk05 *)&arg0->unk54[1])[piece].unk04,
                               stripped, step, 1, opcode, 0);
         if (palette != 0) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(palette);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(palette);
             palette = 0;
         }
         cursor += cmdBytes;
@@ -501,10 +501,10 @@ RWbaresourUnk03 *_rwDlGeometrySkinInstanceOptimized(RWbageometUnk00 *arg0, void 
     DCFlushRange(arrays, total);
     GXInvalidateVtxCache();
     for (piece = 0; piece < arg0->unk54->unk04; piece++) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(renumbered[piece]);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(renumbered[piece]);
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(renumbered);
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(lanes);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(renumbered);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(lanes);
     return block;
 }
 
@@ -637,7 +637,7 @@ static unsigned short *CreateMatrixIndexList(RWrpskinUnk00 *arg0, RWbameshUnk05 
                 out++;
             }
         }
-        table = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg1->unk04 * 2, 0x30116);
+        table = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg1->unk04 * 2, 0x30116);
         for (at = 0; at < arg1->unk04; at++) {
             for (pick = 0; pick < 10; pick++) {
                 if ((arg0->unk14[arg1->unk00[at]] & 0xFF) == bones[pick]) {
@@ -647,7 +647,7 @@ static unsigned short *CreateMatrixIndexList(RWrpskinUnk00 *arg0, RWbameshUnk05 
             }
         }
     } else {
-        table = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg1->unk04 * 2, 0x30116);
+        table = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg1->unk04 * 2, 0x30116);
         for (at = 0; at < arg1->unk04; at++) {
             for (pick = 0; pick < arg0->unk04; pick++) {
                 if ((arg0->unk14[arg1->unk00[at]] & 0xFF) == arg0->unk08[pick]) {
@@ -704,7 +704,7 @@ RWbaresourUnk03 *_rwDlGeometrySkinInstanceFast(RWbageometUnk00 *arg0, void *arg1
     arrayBytes = _rwGCNVertexBufferGetSize(attrs, feeds.unk00);
     total += arrayBytes;
     if ((arg0->unk08 & 0x02000000) != 0) {
-        block = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(total + sizeof(RWbaresourUnk03), 0x30116);
+        block = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(total + sizeof(RWbaresourUnk03), 0x30116);
         block->unk00.unk00 = 0;
         block->unk00.unk04 = 0;
         block->unk0C = arg1;
@@ -751,7 +751,7 @@ RWbaresourUnk03 *_rwDlGeometrySkinInstanceFast(RWbageometUnk00 *arg0, void *arg1
         IndexDataSetupFast(&routes, part->unk00, palette, arg0);
         _rwGCNDisplayListFill(attrs, &cmdLists[piece], &routes, ((RWbameshUnk05 *)&arg0->unk54[1])[piece].unk04, 0,
                               _rwGCNDisplayListGetStride(attrs), 1, opcode, 0);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(palette);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(palette);
         cursor += cmdBytes;
     }
     _rwGCNVertexBufferInitialize(attrs, arrays, feeds.unk00, cursor);

@@ -134,18 +134,18 @@ static RWbameshUnk05 *SortPolygonsInTriListMesh(RWbameshUnk05 *arg0, RWbameshUnk
         mask |= out[k];
     }
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    seen = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00((mask + 31) >> 3, 0x10502);
+    seen = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00((mask + 31) >> 3, 0x10502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    seen = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00((mask + 31) >> 3);
+    seen = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00((mask + 31) >> 3);
 #endif
     if (seen != 0) {
         bytes = arg0->unk04 * sizeof(unsigned short);
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-        copy = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes, 0x10502);
+        copy = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes, 0x10502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-        copy = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bytes);
+        copy = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes);
 #endif
         if (copy != 0) {
             memcpy(copy, out, bytes);
@@ -169,9 +169,9 @@ static RWbameshUnk05 *SortPolygonsInTriListMesh(RWbameshUnk05 *arg0, RWbameshUnk
                     }
                 }
             }
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(copy);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(copy);
         }
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(seen);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(seen);
         return arg0;
     }
     return arg0;
@@ -192,10 +192,10 @@ static RWbameshopUnk01 *TriStripAddEdge(RWbamemoryUnk00 *arg0, RWbameshopUnk01 *
         }
     }
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(arg0, 0x30502);
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(arg0, 0x30502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(arg0);
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(arg0);
 #endif
     made->unk00 = arg2;
     made->unk02 = arg3;
@@ -214,19 +214,19 @@ static RWbameshopUnk02 **TriStripBinEntryArrayDestroy(unsigned int arg0, RWbames
 
     while (arg2 != 0) {
         after = arg2->unk0C;
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(arg1->unk04, arg2);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(arg1->unk04, arg2);
         arg2 = 0;
         arg2 = after;
     }
     RwFreeListDestroy(arg1->unk04);
     arg1->unk04 = 0;
     for (i = 0; i < arg0; i++) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14(arg1->unk00, arg3[i]);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14(arg1->unk00, arg3[i]);
         arg3[i] = 0;
     }
     RwFreeListDestroy(arg1->unk00);
     arg1->unk00 = 0;
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg3);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg3);
     arg3 = 0;
     return arg3;
 }
@@ -239,21 +239,21 @@ static RWbameshopUnk02 **TriStripBinEntryArrayCreate(unsigned int arg0, RWbamesh
 
     polys = 0;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    polys = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0 * sizeof(RWbameshopUnk02 *), 0x30502);
+    polys = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg0 * sizeof(RWbameshopUnk02 *), 0x30502);
     arg1->unk00 = RwFreeListCreate(sizeof(RWbameshopUnk02), arg0, 4, 0x30502);
     arg1->unk04 = RwFreeListCreate(sizeof(RWbameshopUnk01), arg0 / 2 + 1, 4, 0x30502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    polys = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0 * sizeof(RWbameshopUnk02 *));
+    polys = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg0 * sizeof(RWbameshopUnk02 *));
     arg1->unk00 = RwFreeListCreate(sizeof(RWbameshopUnk02), arg0, 0);
     arg1->unk04 = RwFreeListCreate(sizeof(RWbameshopUnk01), arg0 / 2 + 1, 0);
 #endif
     for (i = 0; i < arg0; i++) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-        polys[i] = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(arg1->unk00, 0x30502);
+        polys[i] = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(arg1->unk00, 0x30502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-        polys[i] = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10(arg1->unk00);
+        polys[i] = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10(arg1->unk00);
 #endif
         polys[i]->unk20 = 0;
         polys[i]->unk00 = i;
@@ -517,32 +517,32 @@ static int TriStripStripTris(RWbameshUnk04 *arg0, unsigned int arg1, RWbameshopU
         polys[i]->unk14 = 0;
     }
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    fwd = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-              ->unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, 0x10502);
+    fwd = ((RWbadeviceUnk05 *)RwEngineInstance)
+              ->unk134.unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, 0x10502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    fwd = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-              ->unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04);
+    fwd = ((RWbadeviceUnk05 *)RwEngineInstance)
+              ->unk134.unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04);
 #endif
     fwd->unk08 = arg1 * 2 + 2;
     fwd->unk04 = 0;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    fwd->unk00 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(fwd->unk08 * 4, 0x10502);
-    bwd = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-              ->unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, 0x10502);
+    fwd->unk00 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(fwd->unk08 * 4, 0x10502);
+    bwd = ((RWbadeviceUnk05 *)RwEngineInstance)
+              ->unk134.unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, 0x10502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    fwd->unk00 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(fwd->unk08 * 4);
-    bwd = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-              ->unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04);
+    fwd->unk00 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(fwd->unk08 * 4);
+    bwd = ((RWbadeviceUnk05 *)RwEngineInstance)
+              ->unk134.unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04);
 #endif
     bwd->unk08 = arg1 * 2 + 2;
     bwd->unk04 = 0;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    bwd->unk00 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bwd->unk08 * 4, 0x10502);
+    bwd->unk00 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bwd->unk08 * 4, 0x10502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    bwd->unk00 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(bwd->unk08 * 4);
+    bwd->unk00 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bwd->unk08 * 4);
 #endif
     while (placed < arg1) {
         pick = 0;
@@ -555,22 +555,22 @@ static int TriStripStripTris(RWbameshUnk04 *arg0, unsigned int arg1, RWbameshopU
         if (heads[0] != 0) {
             corner = heads[0]->unk00;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                       ->unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, 0x30502);
+            made = ((RWbadeviceUnk05 *)RwEngineInstance)
+                       ->unk134.unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, 0x30502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-            made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                       ->unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04);
+            made = ((RWbadeviceUnk05 *)RwEngineInstance)
+                       ->unk134.unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04);
 #endif
             made->unk0C = *arg2;
             *arg2 = made;
             made->unk08 = 3;
             made->unk04 = 3;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            made->unk00 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(0xC, 0x30502);
+            made->unk00 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(0xC, 0x30502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-            made->unk00 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(0xC);
+            made->unk00 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(0xC);
 #endif
             made->unk00[0] = arg0[corner].unk00;
             made->unk00[1] = arg0[corner].unk02;
@@ -696,12 +696,12 @@ static int TriStripStripTris(RWbameshUnk04 *arg0, unsigned int arg1, RWbameshopU
                     }
                     if (tries >= 4) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-                        made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                                   ->unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, 0x30502);
+                        made = ((RWbadeviceUnk05 *)RwEngineInstance)
+                                   ->unk134.unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, 0x30502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-                        made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                                   ->unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04);
+                        made = ((RWbadeviceUnk05 *)RwEngineInstance)
+                                   ->unk134.unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04);
 #endif
                         made->unk0C = *arg2;
                         *arg2 = made;
@@ -709,11 +709,10 @@ static int TriStripStripTris(RWbameshUnk04 *arg0, unsigned int arg1, RWbameshopU
                         made->unk04 = 0;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
                         made->unk00 =
-                            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(made->unk08 * 4, 0x30502);
+                            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(made->unk08 * 4, 0x30502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-                        made->unk00 =
-                            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(made->unk08 * 4);
+                        made->unk00 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(made->unk08 * 4);
 #endif
                         while (bwd->unk04 > 2) {
                             made->unk00[made->unk04] = bwd->unk00[bwd->unk04 - 1];
@@ -731,12 +730,12 @@ static int TriStripStripTris(RWbameshUnk04 *arg0, unsigned int arg1, RWbameshopU
                     }
                     if (tries >= 4) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-                        made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                                   ->unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, 0x30502);
+                        made = ((RWbadeviceUnk05 *)RwEngineInstance)
+                                   ->unk134.unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, 0x30502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-                        made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                                   ->unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04);
+                        made = ((RWbadeviceUnk05 *)RwEngineInstance)
+                                   ->unk134.unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04);
 #endif
                         made->unk0C = *arg2;
                         *arg2 = made;
@@ -744,11 +743,10 @@ static int TriStripStripTris(RWbameshUnk04 *arg0, unsigned int arg1, RWbameshopU
                         made->unk04 = fwd->unk04;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
                         made->unk00 =
-                            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(fwd->unk04 * 4, 0x30502);
+                            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(fwd->unk04 * 4, 0x30502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-                        made->unk00 =
-                            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(fwd->unk04 * 4);
+                        made->unk00 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(fwd->unk04 * 4);
 #endif
                         memcpy(made->unk00, fwd->unk00, fwd->unk04 * 4);
                         break;
@@ -757,15 +755,15 @@ static int TriStripStripTris(RWbameshUnk04 *arg0, unsigned int arg1, RWbameshopU
             }
         }
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(bwd->unk00);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(bwd->unk00);
     bwd->unk00 = 0;
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-        ->unk14(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, bwd);
+    ((RWbadeviceUnk05 *)RwEngineInstance)
+        ->unk134.unk14(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, bwd);
     bwd = 0;
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(fwd->unk00);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(fwd->unk00);
     fwd->unk00 = 0;
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-        ->unk14(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, fwd);
+    ((RWbadeviceUnk05 *)RwEngineInstance)
+        ->unk134.unk14(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, fwd);
     fwd = 0;
     polys = TriStripBinEntryArrayDestroy(arg1, &lists, edges, polys);
     return 1;
@@ -786,12 +784,12 @@ static int TriStripJoin(RWbameshopUnk04 **arg0, int arg1)
         return 0;
     }
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    joined = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                 ->unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, 0x30502);
+    joined = ((RWbadeviceUnk05 *)RwEngineInstance)
+                 ->unk134.unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, 0x30502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    joined = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                 ->unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04);
+    joined = ((RWbadeviceUnk05 *)RwEngineInstance)
+                 ->unk134.unk10(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04);
 #endif
     joined->unk04 = 0;
     joined->unk08 = 0;
@@ -799,21 +797,21 @@ static int TriStripJoin(RWbameshopUnk04 **arg0, int arg1)
         joined->unk08 += rest->unk04 + 6;
     }
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    joined->unk00 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(joined->unk08 * 4, 0x30502);
+    joined->unk00 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(joined->unk08 * 4, 0x30502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    joined->unk00 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(joined->unk08 * 4);
+    joined->unk00 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(joined->unk08 * 4);
 #endif
     rest = *arg0;
     for (k = 0; k < rest->unk04; k++) {
         joined->unk00[joined->unk04] = rest->unk00[k];
         joined->unk04++;
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(rest->unk00);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(rest->unk00);
     rest->unk00 = 0;
     after = rest->unk0C;
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-        ->unk14(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, rest);
+    ((RWbadeviceUnk05 *)RwEngineInstance)
+        ->unk134.unk14(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, rest);
     rest = 0;
     rest = after;
     while (rest != 0) {
@@ -860,18 +858,18 @@ static int TriStripJoin(RWbameshopUnk04 **arg0, int arg1)
             joined->unk00[joined->unk04] = pick->unk00[m];
             joined->unk04++;
         }
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(pick->unk00);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(pick->unk00);
         pick->unk00 = 0;
         if (rest == pick) {
             rest = rest->unk0C;
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                ->unk14(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, pick);
+            ((RWbadeviceUnk05 *)RwEngineInstance)
+                ->unk134.unk14(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, pick);
         } else {
             for (prev = rest; prev->unk0C != pick; prev = prev->unk0C) {
             }
             prev->unk0C = pick->unk0C;
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                ->unk14(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, pick);
+            ((RWbadeviceUnk05 *)RwEngineInstance)
+                ->unk134.unk14(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, pick);
         }
     }
     *arg0 = joined;
@@ -908,10 +906,10 @@ static RWbameshUnk01 *TriStripMeshGenerate(RWbameshUnk03 *arg0, int arg1, int ar
     built = 0;
     groups = 0;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    order = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0->unk04 * sizeof(RWbameshUnk04 *), 0x10502);
+    order = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg0->unk04 * sizeof(RWbameshUnk04 *), 0x10502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    order = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0->unk04 * sizeof(RWbameshUnk04 *));
+    order = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg0->unk04 * sizeof(RWbameshUnk04 *));
 #endif
     if (order == 0) {
         return 0;
@@ -931,12 +929,12 @@ static RWbameshUnk01 *TriStripMeshGenerate(RWbameshUnk03 *arg0, int arg1, int ar
         }
     }
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    built = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(groupCount * sizeof(RWbameshUnk05 *), 0x1010502);
-    groups = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(groupCount * sizeof(RWbameshUnk05), 0x10502);
+    built = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(groupCount * sizeof(RWbameshUnk05 *), 0x1010502);
+    groups = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(groupCount * sizeof(RWbameshUnk05), 0x10502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    built = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(groupCount * sizeof(RWbameshUnk05 *));
-    groups = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(groupCount * sizeof(RWbameshUnk05));
+    built = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(groupCount * sizeof(RWbameshUnk05 *));
+    groups = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(groupCount * sizeof(RWbameshUnk05));
 #endif
     groupsSeen = groupCount;
     groupCount = 1;
@@ -966,12 +964,11 @@ static RWbameshUnk01 *TriStripMeshGenerate(RWbameshUnk03 *arg0, int arg1, int ar
     strips = 0;
     for (i = 0; i < groupCount; i++) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-        chunk = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                    ->unk00.unk00(groups[i].unk04 * sizeof(RWbameshUnk04), 0x10502);
+        chunk = ((RWbadeviceUnk05 *)RwEngineInstance)
+                    ->unk134.unk00.unk00(groups[i].unk04 * sizeof(RWbameshUnk04), 0x10502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-        chunk = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                    ->unk00.unk00(groups[i].unk04 * sizeof(RWbameshUnk04));
+        chunk = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(groups[i].unk04 * sizeof(RWbameshUnk04));
 #endif
         for (j = 0; j < groups[i].unk04; j++) {
             chunk[j] = **cursor;
@@ -982,10 +979,10 @@ static RWbameshUnk01 *TriStripMeshGenerate(RWbameshUnk03 *arg0, int arg1, int ar
         for (run = strips; run != 0; run = run->unk0C) {
             span = run->unk04 * 2 + 12;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            piece = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(span, 0x10502);
+            piece = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(span, 0x10502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-            piece = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(span);
+            piece = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(span);
 #endif
             piece->unk08 = groups[i].unk08;
             piece->unk04 = run->unk04;
@@ -999,13 +996,13 @@ static RWbameshUnk01 *TriStripMeshGenerate(RWbameshUnk03 *arg0, int arg1, int ar
         while (strips != 0) {
             run = strips;
             strips = run->unk0C;
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(run->unk00);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(run->unk00);
             run->unk00 = 0;
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                ->unk14(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, run);
+            ((RWbadeviceUnk05 *)RwEngineInstance)
+                ->unk134.unk14(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04, run);
             run = 0;
         }
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(chunk);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(chunk);
         chunk = 0;
     }
     RwFreeListDestroy(((RWbameshUnk02 *)&RwEngineInstance[meshModule.unk00])->unk04);
@@ -1034,14 +1031,14 @@ static RWbameshUnk01 *TriStripMeshGenerate(RWbameshUnk03 *arg0, int arg1, int ar
         memcpy(slot, built[i]->unk00, need);
         slot += piece->unk04;
         piece++;
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(built[i]);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(built[i]);
         built[i] = 0;
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(order);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(order);
     order = 0;
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(built);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(built);
     built = 0;
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(groups);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(groups);
     groups = 0;
     return head;
 }
@@ -1065,10 +1062,10 @@ RWbameshUnk01 *_rpTriListMeshGenerate(RWbameshUnk03 *arg0, void *arg1)
     RWbaerrUnk01 orderErr;
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    order = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0->unk04 * sizeof(RWbameshUnk04 *), 0x10502);
+    order = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg0->unk04 * sizeof(RWbameshUnk04 *), 0x10502);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    order = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0->unk04 * sizeof(RWbameshUnk04 *));
+    order = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg0->unk04 * sizeof(RWbameshUnk04 *));
 #endif
     if (order != 0) {
         for (i = 0; i < arg0->unk04; i++) {
@@ -1089,7 +1086,7 @@ RWbameshUnk01 *_rpTriListMeshGenerate(RWbameshUnk03 *arg0, void *arg1)
         need = need + sizeof(RWbameshUnk01);
         head = _rpMeshHeaderCreate(need);
         if (head == 0) {
-            ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(order);
+            ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(order);
             headErr.unk00 = 2;
             headErr.unk04 = _rwerror(0x80000013, need);
             RwErrorSet(&headErr);
@@ -1122,7 +1119,7 @@ RWbameshUnk01 *_rpTriListMeshGenerate(RWbameshUnk03 *arg0, void *arg1)
             i++;
         } while (i < arg0->unk04);
         _rpMeshHeaderForAllMeshes(head, SortPolygonsInTriListMesh, 0);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(order);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(order);
         return head;
     }
     orderErr.unk00 = 2;

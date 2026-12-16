@@ -12,7 +12,7 @@ int RtAnimInterpolatorInfoBlockNumEntries;
 static void *AnimOpen(void *arg0, int arg1, int arg2)
 {
     RtAnimAnimationFreeList =
-        RwFreeListCreateAndPreallocateSpace(0x18, _rtAnimAnimationFreeListBlockSize, 4,
+        RwFreeListCreateAndPreallocateSpace(sizeof(RWrtanimUnk00), _rtAnimAnimationFreeListBlockSize, 4,
                                             _rtAnimAnimationFreeListPreallocBlocks, &RtAnimAnimationFreeListSpace,
                                             0x4001B);
     if (RtAnimAnimationFreeList == 0) {
@@ -71,8 +71,7 @@ RWrtanimUnk02 *RtAnimInterpolatorCreate(int arg0, int arg1)
     RWrtanimUnk02 *created;
     void *storage;
 
-    storage =
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0 * arg1 + sizeof(RWrtanimUnk02), 0x3001B);
+    storage = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg0 * arg1 + sizeof(RWrtanimUnk02), 0x3001B);
     created = storage;
 
     created->unk2C = arg0;
@@ -99,5 +98,5 @@ RWrtanimUnk02 *RtAnimInterpolatorCreate(int arg0, int arg1)
 
 void RtAnimInterpolatorDestroy(RWrtanimUnk02 *arg0)
 {
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0);
 }

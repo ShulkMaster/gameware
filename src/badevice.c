@@ -49,10 +49,10 @@ static int CorePluginAttach(void)
     offsets = offsets | RwEngineRegisterPlugin(sizeof(RWbavectorUnk01), 0x401, _rwVectorOpen, _rwVectorClose);
     offsets = offsets | RwEngineRegisterPlugin(0, 0x40D, _rwColorOpen, _rwColorClose);
     offsets = offsets | RwEngineRegisterPlugin(sizeof(RWbamatrixUnk02), 0x402, _rwMatrixOpen, _rwMatrixClose);
-    offsets = offsets | RwEngineRegisterPlugin(sizeof(RWbaframeUnk03), 0x403, _rwFrameOpen, _rwFrameClose);
-    offsets = offsets | RwEngineRegisterPlugin(sizeof(RWbastreamUnk01), 0x404, _rwStreamModuleOpen,
+    offsets = offsets | RwEngineRegisterPlugin(sizeof(RWbamemoryUnk03), 0x403, _rwFrameOpen, _rwFrameClose);
+    offsets = offsets | RwEngineRegisterPlugin(sizeof(RWbamemoryUnk03), 0x404, _rwStreamModuleOpen,
                                                _rwStreamModuleClose);
-    offsets = offsets | RwEngineRegisterPlugin(sizeof(RWbacameraUnk01), 0x405, _rwCameraOpen, _rwCameraClose);
+    offsets = offsets | RwEngineRegisterPlugin(sizeof(RWbamemoryUnk03), 0x405, _rwCameraOpen, _rwCameraClose);
     offsets = offsets | RwEngineRegisterPlugin(sizeof(RWbaimageUnk04), 0x406, _rwImageOpen, _rwImageClose);
     offsets = offsets | RwEngineRegisterPlugin(sizeof(RWbarasterUnk02), 0x407, _rwRasterOpen, _rwRasterClose);
     offsets = offsets | RwEngineRegisterPlugin(sizeof(RWbatexturUnk02), 0x408, _rwTextureOpen, _rwTextureClose);
@@ -70,12 +70,12 @@ static int CorePluginAttach(void)
 
 static void *MallocWrapper(RWbamemoryUnk00 *arg0, unsigned int arg1)
 {
-    return ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0->unk00, arg1);
+    return ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg0->unk00, arg1);
 }
 
 static RWbamemoryUnk00 *FreeWrapper(RWbamemoryUnk00 *arg0, void *arg1)
 {
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg1);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg1);
     return arg0;
 }
 
@@ -85,21 +85,20 @@ static int EngineOpen(RWbadeviceUnk07 *arg0, void *arg1)
     char *spare;
     RWbaerrUnk01 fault;
 
-    RwEngineInstance =
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(engineTKList.unk00, 0x40000);
+    RwEngineInstance = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(engineTKList.unk00, 0x40000);
     if (RwEngineInstance != 0) {
         spare = RwEngineInstance;
         memcpy(RwEngineInstance, staticGlobals, stkEngineSize);
         _rwDeviceSystemRequest(arg0, 4, &((RWbadeviceUnk05 *)RwEngineInstance)->unk10,
-                               &RwEngineInstance[stkEngineMemory], 0);
+                               &((RWbadeviceUnk05 *)RwEngineInstance)->unk134, 0);
         if (_rwDeviceSystemRequest(arg0, 0, 0, arg1, 0) != 0) {
-            _rwDeviceSystemRequest(arg0, 0xB, &RwEngineInstance[stkDeviceTable], 0, 0x1D);
+            _rwDeviceSystemRequest(arg0, 0xB, &((RWbadeviceUnk05 *)RwEngineInstance)->unk48, 0, 0x1D);
             engineInstancesOpened = engineInstancesOpened + 1;
             return 1;
         }
         RwEngineInstance = staticGlobals;
         memcpy(RwEngineInstance, spare, stkEngineSize);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(spare);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(spare);
         spare = 0;
         return 0;
     }
@@ -111,9 +110,9 @@ static int EngineOpen(RWbadeviceUnk07 *arg0, void *arg1)
 #endif
 #ifdef GW_PLATFORM_PS2
     _rwDeviceSystemRequest(arg0, 4, &((RWbadeviceUnk05 *)RwEngineInstance)->unk10,
-                           &RwEngineInstance[stkEngineMemory], 0);
+                           &((RWbadeviceUnk05 *)RwEngineInstance)->unk134, 0);
     if (_rwDeviceSystemRequest(arg0, 0, 0, arg1, 0) != 0) {
-        _rwDeviceSystemRequest(arg0, 0xB, &RwEngineInstance[stkDeviceTable], 0, 0x1D);
+        _rwDeviceSystemRequest(arg0, 0xB, &((RWbadeviceUnk05 *)RwEngineInstance)->unk48, 0, 0x1D);
         engineInstancesOpened = engineInstancesOpened + 1;
         return 1;
     }
@@ -239,7 +238,7 @@ int RwEngineClose(void)
         spare = RwEngineInstance;
         RwEngineInstance = staticGlobals;
         memcpy(RwEngineInstance, spare, stkEngineSize);
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(spare);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(spare);
         spare = 0;
 #endif
         engineInstancesOpened = engineInstancesOpened - 1;
@@ -308,12 +307,12 @@ int RwEngineInit(RWbamemoryUnk02 *arg0, unsigned int arg1, unsigned int arg2)
     RwEngineInstance = staticGlobals;
 #endif
     if ((arg1 & 1) != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10 = MallocWrapper;
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14 = FreeWrapper;
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10 = MallocWrapper;
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14 = FreeWrapper;
         _rwFreeListEnable(0);
     } else {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk10 = _rwFreeListAllocReal;
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk14 = _rwFreeListFreeReal;
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk10 = _rwFreeListAllocReal;
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk14 = _rwFreeListFreeReal;
         _rwFreeListEnable(1);
     }
     ((RWbadeviceUnk05 *)RwEngineInstance)->unk150.unk04 = arg2;

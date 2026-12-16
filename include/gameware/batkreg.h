@@ -10,6 +10,11 @@ typedef int (*RWCBStreamSize)(void *, int, int);
 typedef int (*RWCBSkinAtomicAlways)(void *, int, int);
 typedef int (*RWCBSkinAtomicRights)(void *, int, int, int);
 
+typedef struct RWbatkregUnk02 {
+    int unk00;
+    int unk04;
+} RWbatkregUnk02;
+
 typedef struct RWbatkregUnk00 {
     int unk00;
     int unk04;

@@ -5,7 +5,7 @@
 void *RwStreamReadInt32(void *arg0, int *arg1, unsigned int arg2);
 void *RwStreamWriteInt32(void *arg0, const int *arg1, unsigned int arg2);
 
-static RWbabinworUnk00 binWorldModule;
+static RWbatkregUnk02 binWorldModule;
 static int lastSeenWorldRightsPluginId;
 static int lastSeenWorldExtraData;
 static int lastSeenSectRightsPluginId;

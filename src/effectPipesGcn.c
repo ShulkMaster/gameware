@@ -318,7 +318,7 @@ void *_rpGCMatFXAtomicReinstanceCallBack(void *atomic, RWgcpipeUnk00 *resEntry)
     needNBT = 0;
     if (vtxFmt != 0 && vtxFmt->unk0D != 0 && (geometry->unk08 & 0x10) != 0) {
         lockFlags = geometry->unk0C & 0x17;
-        morphing = geometry->unk18 != 1 && (inst->unk4C & 1) != 0;
+        morphing = geometry->unk18 != 1 && (inst->unk4C.unk00 & 1) != 0;
         needNBT = lockFlags != 0 || morphing != 0;
     }
     if (_rxGCAtomicDefaultReinstanceCallback(atomic, resEntry) == 0) {
@@ -345,7 +345,7 @@ void *_rpGCMatFXRenderCallback(void *arg0, RWgcpipeUnk00 *arg1)
     block = (RWvbufferUnk01 *)&arg1->unk00[1];
     cmds = (RWibufferUnk00 *)(block->unk0C + 1) + (block->unk08 - 1);
     block->unk00 = (unsigned short)_RwDlTokenCurrent;
-    world = RwFrameGetLTM(((RWbaclumpUnk00 *)arg0)->unk04);
+    world = RwFrameGetLTM(((RWbaclumpUnk00 *)arg0)->unk00.unk04);
     layout = ((RWvtxfmtUnk01 *)((unsigned char *)((RWbaclumpUnk00 *)arg0)->unk18 + _rpDlGeomVtxFmtOffset))->unk00;
     _rwDlVtxFmtSetup(layout, arg1);
     if ((arg1->unk08 & 0x10) != 0) {
@@ -519,7 +519,7 @@ static void ApplySpecularityToDualPass(RWbamateriUnk00 *mat, int *texCoord, int 
 
     coord = *texCoord;
     (*texCoord)++;
-    lightColor = &((RWbalightUnk03 *)spec->unk00)->unk18;
+    lightColor = &spec->unk00->unk18;
     scale = 2.0f * mat->unk0C.unk04;
     scale = (1.0f <= scale) ? 1.0f : scale;
     color.r = base->unk00 * (scale * lightColor->unk00);

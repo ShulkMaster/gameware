@@ -21,13 +21,14 @@ static RWp2heapUnk00 *HeapFreeBlocksNewEntry(RWp2heapUnk01 *arg0)
     live = arg0->unk14;
     if (arg0->unk10 <= live) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-        table = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                    ->unk00.unk08(arg0->unk0C, (arg0->unk10 = arg0->unk10 + stkEntryStep) * sizeof(RWp2heapUnk00),
-                                  0x1030409);
+        table = ((RWbadeviceUnk05 *)RwEngineInstance)
+                    ->unk134.unk00.unk08(arg0->unk0C,
+                                         (arg0->unk10 = arg0->unk10 + stkEntryStep) * sizeof(RWp2heapUnk00), 0x1030409);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-        table = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-                    ->unk00.unk08(arg0->unk0C, (arg0->unk10 = arg0->unk10 + stkEntryStep) * sizeof(RWp2heapUnk00));
+        table = ((RWbadeviceUnk05 *)RwEngineInstance)
+                    ->unk134.unk00.unk08(arg0->unk0C,
+                                         (arg0->unk10 = arg0->unk10 + stkEntryStep) * sizeof(RWp2heapUnk00));
 #endif
         if (table == 0) {
             RWbaerrUnk01 err;
@@ -70,8 +71,7 @@ static RWp2heapUnk03 *HeapSuperBlockCreate(unsigned int arg0)
                ->unk134.unk00.unk00(arg0 + (sizeof(RWp2heapUnk03) + stkStartAlign), 0x1040409);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    span = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])
-               ->unk00.unk00(arg0 + (sizeof(RWp2heapUnk03) + stkStartAlign));
+    span = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg0 + (sizeof(RWp2heapUnk03) + stkStartAlign));
 #endif
     if (span != 0) {
         span->unk00 = (RWp2heapUnk02 *)(((unsigned int)(span + 1) + stkStartAlign) & ~stkStartAlign);
@@ -86,7 +86,7 @@ static void HeapSuperBlockDestroy(RWp2heapUnk03 *arg0)
     if (arg0 == 0) {
         return;
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0);
 }
 
 static int HeapSuperBlockReset(RWp2heapUnk03 *arg0, RWp2heapUnk03 *arg1, RWp2heapUnk01 *arg2)
@@ -207,14 +207,14 @@ void RxHeapDestroy(RWp2heapUnk01 *arg0)
         return;
     }
     if (arg0->unk0C != 0) {
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0->unk0C);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0->unk0C);
         arg0->unk0C = 0;
     }
     for (span = arg0->unk04; span != 0; span = after) {
         after = span->unk08;
         HeapSuperBlockDestroy(span);
     }
-    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(arg0);
+    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(arg0);
     arg0 = 0;
 }
 
@@ -231,7 +231,7 @@ RWp2heapUnk01 *RxHeapCreate(unsigned int arg0)
     made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(sizeof(RWp2heapUnk01), 0x40409);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    made = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(sizeof(RWp2heapUnk01));
+    made = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(sizeof(RWp2heapUnk01));
 #endif
     if (made != 0) {
         arg0 = (arg0 + stkSpanAlign) & ~stkSpanAlign;
@@ -256,7 +256,7 @@ RWp2heapUnk01 *RxHeapCreate(unsigned int arg0)
             }
             HeapSuperBlockDestroy(span);
         }
-        ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk04(made);
+        ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk04(made);
     }
     return 0;
 }

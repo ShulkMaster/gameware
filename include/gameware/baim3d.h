@@ -4,11 +4,7 @@
 #include "gameware/version.h"
 #include "gameware/bavector.h"
 #include "gameware/p2core.h"
-
-typedef struct RWbaim3dUnk00 {
-    int unk00;
-    int unk04;
-} RWbaim3dUnk00;
+#include "gameware/batkreg.h"
 
 typedef struct RWbaim3dUnk01 {
     unsigned int unk00;
@@ -54,7 +50,7 @@ typedef struct RWbaim3dUnk05 {
     float unk20;
 } RWbaim3dUnk05;
 
-extern RWbaim3dUnk00 _rwIm3DModule;
+extern RWbatkregUnk02 _rwIm3DModule;
 extern RWbaim3dUnk04 *_rwIm3DGlobals;
 
 void *RwIm3DTransform(void *arg0, unsigned int arg1, RWbavectorUnk03 *arg2, int arg3);

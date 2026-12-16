@@ -89,10 +89,10 @@ static int ReallocAndFixupSuperBlock(RWp2coreUnk01 *arg0, unsigned int arg1)
 
     old = arg0->unk20;
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-    moved = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk08(old, arg1, 0x1040409);
+    moved = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk08(old, arg1, 0x1040409);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-    moved = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk08(old, arg1);
+    moved = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk08(old, arg1);
 #endif
     if (moved != 0) {
         total = arg0->unk04;
@@ -141,11 +141,10 @@ static int LockPipelineExpandData(RWp2coreUnk01 *arg0, RWp2coreUnk01 *arg1)
             if (arg0->unk08[i].unk24 != 0) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
                 arg0->unk08[i].unk20 =
-                    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0->unk08[i].unk24, 0x30409);
+                    ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg0->unk08[i].unk24, 0x30409);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-                arg0->unk08[i].unk20 =
-                    ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(arg0->unk08[i].unk24);
+                arg0->unk08[i].unk20 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(arg0->unk08[i].unk24);
 #endif
                 if (arg0->unk08[i].unk20 == 0) {
                     err.unk00 = 1;
@@ -611,10 +610,10 @@ RWp2coreUnk01 *RxPipelineLock(RWp2coreUnk01 *arg0)
             }
         } else {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
-            arg0->unk20 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(want, 0x1030409);
+            arg0->unk20 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(want, 0x1030409);
 #endif
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
-            arg0->unk20 = ((RWbadeviceUnk00 *)&RwEngineInstance[stkEngineMemory])->unk00.unk00(want);
+            arg0->unk20 = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(want);
 #endif
             if (arg0->unk20 == 0) {
                 err.unk00 = 1;
