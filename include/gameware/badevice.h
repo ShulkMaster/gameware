@@ -3,7 +3,6 @@
 
 #include "gameware/version.h"
 #include "gameware/bamemory.h"
-#include "gameware/baframe.h"
 #include "gameware/batkreg.h"
 
 #ifdef GW_PLATFORM_GCN
