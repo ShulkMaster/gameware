@@ -31,7 +31,7 @@ typedef struct RWbageometUnk03 {
 
 typedef struct RWbageometUnk00 {
     unsigned char unk00[4];
-    int unk04;
+    void *unk04;
     unsigned int unk08;
     unsigned short unk0C;
     short unk0E;

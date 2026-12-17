@@ -10,6 +10,10 @@
 #include "gameware/version.h"
 #include "gameware/imports.h"
 
+enum {
+    stkMorphTargetSize = sizeof(RWbageometUnk01)
+};
+
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
 RWbatkregUnk00 geometryTKList = {sizeof(RWbageometUnk00), sizeof(RWbageometUnk00)};
 #endif
@@ -70,9 +74,9 @@ int RpGeometryAddMorphTargets(RWbageometUnk00 *arg0, int arg1)
     RWbaerrUnk01 makeErr;
 
     if (arg0->unk08 & 0x1000000) {
-        stride = 0x1C;
+        stride = stkMorphTargetSize;
     } else {
-        stride = arg0->unk14 * 0xC + 0x1C;
+        stride = arg0->unk14 * 0xC + stkMorphTargetSize;
         if (arg0->unk08 & 0x10) {
             stride = stride + arg0->unk14 * 0xC;
         }
@@ -88,8 +92,8 @@ int RpGeometryAddMorphTargets(RWbageometUnk00 *arg0, int arg1)
             return -1;
         }
         from = block - 1 + stride * arg0->unk18;
-        to = from + arg1 * 0x1C;
-        left = stride * arg0->unk18 - arg0->unk18 * 0x1C;
+        to = from + arg1 * stkMorphTargetSize;
+        left = stride * arg0->unk18 - arg0->unk18 * stkMorphTargetSize;
         while (left-- != 0) {
             *to-- = *from--;
         }
@@ -113,9 +117,9 @@ int RpGeometryAddMorphTargets(RWbageometUnk00 *arg0, int arg1)
             return -1;
         }
         from = block - 1 + stride * arg0->unk18;
-        to = from + arg1 * 0x1C;
+        to = from + arg1 * stkMorphTargetSize;
         left = stride * arg0->unk18;
-        left -= arg0->unk18 * 0x1C;
+        left -= arg0->unk18 * stkMorphTargetSize;
         while (left-- != 0) {
             *to-- = *from--;
         }
@@ -136,7 +140,7 @@ int RpGeometryAddMorphTargets(RWbageometUnk00 *arg0, int arg1)
 #if GW_RW_VERSION < GW_RW_VERSION_3_6_0_3
     arg0->unk68 = (RWbageometUnk01 *)block;
 #endif
-    cursor = block + arg0->unk18 * 0x1C;
+    cursor = block + arg0->unk18 * stkMorphTargetSize;
     for (index = 0; index < arg0->unk18; index++) {
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
         target = &arg0->unk5C[index];
@@ -239,9 +243,9 @@ RWbageometUnk00 *RpGeometryUnlock(RWbageometUnk00 *arg0)
         if (build != 0) {
             count = arg0->unk20.unk04;
             if (count > 0) {
-                texs = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(count * 4, 0x10006);
-                rasters = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(count * 4, 0x10503);
-                pipes = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(count * 4, 0x10503);
+                texs = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(count * sizeof(RWbatexturUnk00 *), 0x10006);
+                rasters = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(count * sizeof(RWbarasterUnk00 *), 0x10503);
+                pipes = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(count * sizeof(RWp2coreUnk01 *), 0x10503);
                 for (tri = 0; tri < arg0->unk10; tri++) {
                     face = &arg0->unk2C[tri];
                     pipe = 0;
