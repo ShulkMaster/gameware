@@ -120,8 +120,8 @@ static RWbamemoryUnk00 *FreeListCreate(unsigned int arg0, unsigned int arg1, uns
     arg4->unk08 = bytes;
     fn_listInit(&arg4->unk10);
     for (; arg3 != 0; arg3--) {
-        block = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes + 8 + arg1 * stride + arg2 - 1,
-                                                                                   arg5);
+        block = ((RWbadeviceUnk05 *)RwEngineInstance)
+                    ->unk134.unk00.unk00(bytes + sizeof(RWbamemoryUnk01) + arg1 * stride + arg2 - 1, arg5);
         if (block == 0) {
             _RwFreeListFree(arg4);
             return 0;
@@ -129,7 +129,7 @@ static RWbamemoryUnk00 *FreeListCreate(unsigned int arg0, unsigned int arg1, uns
         walk = (RWbamemoryUnk01 *)block;
         fn_linkClear(walk);
         fn_linkAdd(&arg4->unk10, walk);
-        memset(block + 8, 0, bytes);
+        memset((RWbamemoryUnk01 *)block + 1, 0, bytes);
     }
     fn_linkAdd(&_freeListList, &arg4->unk1C);
     return arg4;
@@ -197,7 +197,7 @@ void *_rwFreeListAllocReal(RWbamemoryUnk00 *arg0, unsigned int arg1)
     walk = arg0->unk10.unk00;
     head = &arg0->unk10;
     while (walk != head && found == 0) {
-        bits = (unsigned char *)walk + 8;
+        bits = (unsigned char *)(walk + 1);
         left = arg0->unk04;
         for (at = 0; at < bytes; at++) {
             byte = bits[at];
@@ -206,7 +206,7 @@ void *_rwFreeListAllocReal(RWbamemoryUnk00 *arg0, unsigned int arg1)
                     probe = 0x80 >> bit;
                     if ((byte & probe) == 0) {
                         bits[at] = probe | bits[at];
-                        start = (unsigned char *)walk + bytes + arg0->unk0C + 7;
+                        start = (unsigned char *)walk + sizeof(RWbamemoryUnk01) + bytes + arg0->unk0C - 1;
                         start = (unsigned char *)((unsigned int)start & ~(arg0->unk0C - 1));
                         found = start + arg0->unk00 * ((at << 3) + bit);
                         break;
@@ -223,15 +223,15 @@ void *_rwFreeListAllocReal(RWbamemoryUnk00 *arg0, unsigned int arg1)
     }
     if (found == 0) {
         block = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(
-            bytes + 8 + arg0->unk04 * arg0->unk00 + arg0->unk0C - 1, arg1);
+            bytes + sizeof(RWbamemoryUnk01) + arg0->unk04 * arg0->unk00 + arg0->unk0C - 1, arg1);
         if (block == 0) {
             return 0;
         }
-        memset((unsigned char *)block + 8, 0, bytes);
+        memset((RWbamemoryUnk01 *)block + 1, 0, bytes);
         added = block;
         fn_linkAdd(&arg0->unk10, added);
-        ((unsigned char *)block)[8] = 0x80;
-        first = (unsigned char *)block + bytes + arg0->unk0C + 7;
+        *(unsigned char *)((RWbamemoryUnk01 *)block + 1) = 0x80;
+        first = (unsigned char *)block + sizeof(RWbamemoryUnk01) + bytes + arg0->unk0C - 1;
         first = (unsigned char *)((unsigned int)first & ~(arg0->unk0C - 1));
         found = first;
     }
@@ -265,13 +265,13 @@ RWbamemoryUnk00 *_rwFreeListFreeReal(RWbamemoryUnk00 *arg0, void *arg1)
     walk = arg0->unk10.unk00;
     head = &arg0->unk10;
     while (walk != head) {
-        start = (unsigned char *)walk + bytes + 8;
+        start = (unsigned char *)walk + sizeof(RWbamemoryUnk01) + bytes;
         if ((unsigned char *)arg1 >= start) {
             if ((unsigned char *)arg1 <= start + arg0->unk04 * arg0->unk00) {
                 slot = ((unsigned char *)arg1 - start) / arg0->unk00;
                 at = slot >> 3;
                 probe = 0x80 >> (slot - (at << 3));
-                bits = (unsigned char *)walk + 8;
+                bits = (unsigned char *)(walk + 1);
                 bits[at] &= (unsigned char)~probe;
                 if ((arg0->unk18 & 2) != 0 && FreeListBlockIsEmpty(bits, bytes) != 0) {
                     fn_linkRemove(walk);
@@ -299,7 +299,7 @@ int RwFreeListPurge(RWbamemoryUnk00 *arg0)
     walk = arg0->unk10.unk00;
     head = &arg0->unk10;
     while (walk != head) {
-        bits = (unsigned char *)walk + 8;
+        bits = (unsigned char *)(walk + 1);
         fn_linkRemove(walk);
         after = walk->unk00;
         if (FreeListBlockIsEmpty(bits, bytes) != 0) {
@@ -333,7 +333,7 @@ RWbamemoryUnk00 *RwFreeListForAllUsed(RWbamemoryUnk00 *arg0, RWCBUsedBlock arg1,
         unsigned char *start;
         unsigned char *item;
 
-        bits = (unsigned char *)walk + 8;
+        bits = (unsigned char *)(walk + 1);
         shadow = ((RWbadeviceUnk05 *)RwEngineInstance)->unk134.unk00.unk00(bytes, 0x10000);
         if (shadow == 0) {
             return 0;
@@ -346,7 +346,7 @@ RWbamemoryUnk00 *RwFreeListForAllUsed(RWbamemoryUnk00 *arg0, RWCBUsedBlock arg1,
                 for (bit = 0; bit < 8; bit++) {
                     probe = 0x80 >> bit;
                     if ((byte & probe) != 0) {
-                        start = (unsigned char *)walk + bytes + arg0->unk0C + 7;
+                        start = (unsigned char *)walk + sizeof(RWbamemoryUnk01) + bytes + arg0->unk0C - 1;
                         start = (unsigned char *)((unsigned int)start & ~(arg0->unk0C - 1));
                         item = start + arg0->unk00 * ((at << 3) + bit);
                         arg1(item, arg2);

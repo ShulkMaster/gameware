@@ -760,8 +760,8 @@ int RpMatFXPluginAttach(void)
     if (RwEngineRegisterPlugin(0, 0x120, MatFXOpen, MatFXClose) < 0) {
         return 0;
     }
-    MatFXMaterialDataOffset = RpMaterialRegisterPlugin(4, 0x120, MatFXMaterialConstructor, MatFXMaterialDestructor,
-                                                       MatFXMaterialCopy);
+    MatFXMaterialDataOffset = RpMaterialRegisterPlugin(sizeof(RWrpmatfxUnk01 *), 0x120, MatFXMaterialConstructor,
+                                                       MatFXMaterialDestructor, MatFXMaterialCopy);
     if (MatFXMaterialDataOffset < 0) {
         return 0;
     }

@@ -239,7 +239,8 @@ int _rpMaterialRegisterMultiTexturePlugin(int slot, int pluginID, int pluginSize
     RWmultiTexUnk01 *entry;
     int result;
 
-    result = RpMaterialRegisterPlugin(4, pluginID, MultiTextureConstructor, MultiTextureDestructor, MultiTextureCopy);
+    result = RpMaterialRegisterPlugin(sizeof(RWmultiTexUnk02 *), pluginID, MultiTextureConstructor,
+                                      MultiTextureDestructor, MultiTextureCopy);
     if (result < 0) {
         return 0;
     }

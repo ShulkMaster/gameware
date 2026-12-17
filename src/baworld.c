@@ -260,7 +260,7 @@ static void *WorldOpen(void *arg0, int arg1, int arg2)
         return 0;
     }
     ((RWbaworldUnk04 *)&RwEngineInstance[worldModule.unk00])->unk00 =
-        RwFreeListCreateAndPreallocateSpace(16, 8, 4, 1, &_rpWorldListFreeList, 0x4000b);
+        RwFreeListCreateAndPreallocateSpace(sizeof(RWbaworldUnk03), 8, 4, 1, &_rpWorldListFreeList, 0x4000b);
     if (((RWbaworldUnk04 *)&RwEngineInstance[worldModule.unk00])->unk00 == 0) {
         return 0;
     }
@@ -317,7 +317,7 @@ void _rpWorldUnregisterWorld(RWbaworldUnk00 *arg0)
     RWbamemoryUnk01 *tail = &((RWbaworldUnk04 *)&RwEngineInstance[worldModule.unk00])->unk04;
 
     for (; link != tail; link = link->unk00) {
-        RWbaworldUnk03 *entry = (RWbaworldUnk03 *)((char *)link - 8);
+        RWbaworldUnk03 *entry = (RWbaworldUnk03 *)((char *)link - GW_OFFSETOF(RWbaworldUnk03, unk08));
 
         if (entry->unk00 == arg0) {
             RWbamemoryUnk01 *prev;
@@ -411,7 +411,7 @@ RWbaworldUnk00 *RpWorldSectorGetWorld(RWbasectorUnk01 *arg0)
     link = ((RWbaworldUnk04 *)&RwEngineInstance[worldModule.unk00])->unk04.unk00;
     end = &((RWbaworldUnk04 *)&RwEngineInstance[worldModule.unk00])->unk04;
     for (; link != end; link = link->unk00) {
-        entry = (RWbaworldUnk03 *)((char *)link - 8);
+        entry = (RWbaworldUnk03 *)((char *)link - GW_OFFSETOF(RWbaworldUnk03, unk08));
         if (entry->unk00->unk00[3] & 1) {
             if ((char *)arg0 >= (char *)entry->unk00) {
                 worldEnd = (char *)entry->unk00 + entry->unk04;
@@ -500,7 +500,7 @@ RWbaworldUnk00 *RpWorldCreate(RWbaworldUnk01 *arg0)
     sector->unk08 = 0;
     sector->unk04 = 0;
     sector->unk0C = 0;
-    memset(sector->unk10, 0, 0x20);
+    memset(sector->unk10, 0, sizeof(sector->unk10));
     sector->unk30 = 0;
     sector->unk54 = arg0->unk0C;
     sector->unk48 = arg0->unk00;
@@ -601,13 +601,13 @@ int RpWorldPluginAttach(void)
 {
     int failed = 0;
 
-    failed |= RwEngineRegisterPlugin(4, 0x501, _rpMaterialOpen, _rpMaterialClose);
-    failed |= RwEngineRegisterPlugin(0x30, 0x502, _rpMeshOpen, _rpMeshClose);
+    failed |= RwEngineRegisterPlugin(sizeof(RWbamemoryUnk03), 0x501, _rpMaterialOpen, _rpMaterialClose);
+    failed |= RwEngineRegisterPlugin(sizeof(RWbameshUnk02), 0x502, _rpMeshOpen, _rpMeshClose);
     failed |= RwEngineRegisterPlugin(4, 0x503, _rpGeometryOpen, _rpGeometryClose);
-    failed |= RwEngineRegisterPlugin(8, 0x504, _rpClumpOpen, _rpClumpClose);
-    failed |= RwEngineRegisterPlugin(4, 0x505, _rpLightOpen, _rpLightClose);
+    failed |= RwEngineRegisterPlugin(sizeof(RWbaclumpUnk05), 0x504, _rpClumpOpen, _rpClumpClose);
+    failed |= RwEngineRegisterPlugin(sizeof(RWbamemoryUnk03), 0x505, _rpLightOpen, _rpLightClose);
     failed |= RwEngineRegisterPlugin(0, 0x50a, _rpSectorOpen, _rpSectorClose);
-    failed |= RwEngineRegisterPlugin(0xc, 0x507, WorldOpen, WorldClose);
+    failed |= RwEngineRegisterPlugin(sizeof(RWbaworldUnk04), 0x507, WorldOpen, WorldClose);
     failed |= RwEngineRegisterPlugin(0, 0x50b, _rpBinaryWorldOpen, _rpBinaryWorldClose);
 
     if (failed < 0) {

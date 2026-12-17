@@ -37,7 +37,7 @@ static void FrameSyncHierarchyRecurse(RWbaframeUnk00 *arg0, int arg1)
             void *holder;
 
             for (; node != head; node = node->unk00) {
-                holder = (unsigned char *)node - 8;
+                holder = (unsigned char *)node - GW_OFFSETOF(RWbatypehfUnk00, unk08);
                 ((RWbatypehfUnk00 *)holder)->unk10(holder);
             }
 #endif
@@ -60,7 +60,7 @@ static void FrameSyncHierarchyRecurseNoLTM(RWbaframeUnk00 *arg0)
             void *holder;
 
             for (; node != head; node = node->unk00) {
-                holder = (unsigned char *)node - 8;
+                holder = (unsigned char *)node - GW_OFFSETOF(RWbatypehfUnk00, unk08);
                 ((RWbatypehfUnk00 *)holder)->unk10(holder);
             }
 #endif
@@ -89,7 +89,7 @@ static void FrameSyncHierarchy(RWbaframeUnk00 *arg0)
             void *holder;
 
             for (; node != head; node = node->unk00) {
-                holder = (unsigned char *)node - 8;
+                holder = (unsigned char *)node - GW_OFFSETOF(RWbatypehfUnk00, unk08);
                 ((RWbatypehfUnk00 *)holder)->unk10(holder);
             }
 #endif
@@ -106,7 +106,7 @@ static void FrameSyncHierarchy(RWbaframeUnk00 *arg0)
             void *holder;
 
             for (; node != head; node = node->unk00) {
-                holder = (unsigned char *)node - 8;
+                holder = (unsigned char *)node - GW_OFFSETOF(RWbatypehfUnk00, unk08);
                 ((RWbatypehfUnk00 *)holder)->unk10(holder);
             }
 #endif
@@ -126,7 +126,7 @@ int _rwFrameSyncDirty(void)
     node = ((RWbadeviceUnk05 *)RwEngineInstance)->unkBC.unk00;
     head = &((RWbadeviceUnk05 *)RwEngineInstance)->unkBC;
     for (; node != head; node = node->unk00) {
-        root = (RWbaframeUnk00 *)((unsigned char *)node - 8);
+        root = (RWbaframeUnk00 *)((unsigned char *)node - GW_OFFSETOF(RWbaframeUnk00, unk08));
         FrameSyncHierarchy(root);
     }
     ((RWbadeviceUnk05 *)RwEngineInstance)->unkBC.unk00 = &((RWbadeviceUnk05 *)RwEngineInstance)->unkBC;

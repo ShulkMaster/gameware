@@ -2,6 +2,7 @@
 #include "gameware/badevice.h"
 #include "gameware/bamatrix.h"
 #include "gameware/basync.h"
+#include "gameware/batypehf.h"
 #include "gameware/version.h"
 
 static RWbatkregUnk02 frameModule;
@@ -333,7 +334,7 @@ RWbaframeUnk00 *RwFrameForAllObjects(RWbaframeUnk00 *arg0, RWCBFrameObject arg1,
     head = &arg0->unk90;
     for (; node != head; node = after) {
         after = node->unk00;
-        holder = (unsigned char *)node - 8;
+        holder = (unsigned char *)node - GW_OFFSETOF(RWbatypehfUnk00, unk08);
         if (arg1(holder, arg2) == 0) {
             return arg0;
         }

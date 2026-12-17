@@ -18,7 +18,7 @@
 #include "gameware/imports.h"
 
 enum {
-    stkTieSize = 0x18
+    stkTieSize = sizeof(RWbaworobjUnk04)
 };
 
 #if GW_RW_VERSION >= GW_RW_VERSION_3_6_0_3
@@ -745,14 +745,18 @@ int _rpWorldObjRegisterExtensions(void)
 {
     int offsets;
 
-    offsets = RwEngineRegisterPlugin(12, 0x509, WorldObjectOpen, WorldObjectClose);
-    cameraExtOffset = RwCameraRegisterPlugin(0x1C, 0x509, WorldInitCameraExt, WorldDeInitCameraExt, WorldCopyCameraExt);
+    offsets = RwEngineRegisterPlugin(sizeof(RWbaworobjUnk01), 0x509, WorldObjectOpen, WorldObjectClose);
+    cameraExtOffset = RwCameraRegisterPlugin(sizeof(RWbaworobjUnk03), 0x509, WorldInitCameraExt, WorldDeInitCameraExt,
+                                             WorldCopyCameraExt);
     offsets |= cameraExtOffset;
-    atomicExtOffset = RpAtomicRegisterPlugin(8, 0x509, WorldInitAtomicExt, WorldDeInitAtomicExt, WorldCopyAtomicExt);
+    atomicExtOffset = RpAtomicRegisterPlugin(sizeof(RWbaworobjUnk05), 0x509, WorldInitAtomicExt, WorldDeInitAtomicExt,
+                                             WorldCopyAtomicExt);
     offsets |= atomicExtOffset;
-    clumpExtOffset = RpClumpRegisterPlugin(8, 0x509, WorldInitClumpExt, WorldDeInitClumpExt, WorldCopyClumpExt);
+    clumpExtOffset = RpClumpRegisterPlugin(sizeof(RWbaworobjUnk06), 0x509, WorldInitClumpExt, WorldDeInitClumpExt,
+                                           WorldCopyClumpExt);
     offsets |= clumpExtOffset;
-    lightExtOffset = RpLightRegisterPlugin(8, 0x509, WorldInitLightExt, WorldDeInitLightExt, WorldCopyLightExt);
+    lightExtOffset = RpLightRegisterPlugin(sizeof(RWbaworobjUnk05), 0x509, WorldInitLightExt, WorldDeInitLightExt,
+                                           WorldCopyLightExt);
     offsets |= lightExtOffset;
     offsets |= RpGeometryRegisterPlugin(0, 0x50E, 0, 0, 0);
     offsets |= RpWorldSectorRegisterPlugin(0, 0x50E, 0, 0, 0);

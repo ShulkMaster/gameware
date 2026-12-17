@@ -738,7 +738,7 @@ RWbatexturUnk01 *RwTexDictionaryForAllTextures(RWbatexturUnk01 *arg0, RWCBRwText
     walk = arg0->unk08.unk00;
     while (walk != stop) {
         after = walk->unk00;
-        item = (RWbatexturUnk00 *)((unsigned char *)walk - 8);
+        item = (RWbatexturUnk00 *)((unsigned char *)walk - GW_OFFSETOF(RWbatexturUnk00, unk08));
         if (arg1(item, arg2) == 0) {
             break;
         }
@@ -848,7 +848,7 @@ RWbatexturUnk00 *RwTexDictionaryFindNamedTexture(RWbatexturUnk01 *arg0, const ch
     walk = arg0->unk08.unk00;
     stop = &arg0->unk08;
     while (walk != stop) {
-        item = (RWbatexturUnk00 *)((unsigned char *)walk - 8);
+        item = (RWbatexturUnk00 *)((unsigned char *)walk - GW_OFFSETOF(RWbatexturUnk00, unk08));
         if (item->unk10 != 0 && StringCompare(item->unk10, arg1) != 0) {
             return item;
         }

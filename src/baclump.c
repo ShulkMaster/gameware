@@ -280,11 +280,13 @@ void *_rpClumpOpen(void *arg0, int arg1, int arg2)
 
 int _rpClumpRegisterExtensions(void)
 {
-    _rpClumpCameraExtOffset = RwCameraRegisterPlugin(12, 16, ClumpInitCameraExt, ClumpDeInitCameraExt, 0);
+    _rpClumpCameraExtOffset =
+        RwCameraRegisterPlugin(sizeof(RWbaclumpUnk03), 16, ClumpInitCameraExt, ClumpDeInitCameraExt, 0);
     if (_rpClumpCameraExtOffset < 0) {
         return 0;
     }
-    _rpClumpLightExtOffset = RpLightRegisterPlugin(12, 16, ClumpInitLightExt, ClumpDeInitLightExt, 0);
+    _rpClumpLightExtOffset =
+        RpLightRegisterPlugin(sizeof(RWbaclumpUnk03), 16, ClumpInitLightExt, ClumpDeInitLightExt, 0);
     if (_rpClumpLightExtOffset < 0) {
         return 0;
     }
@@ -337,7 +339,8 @@ RWbaclumpUnk01 *RpClumpForAllCameras(RWbaclumpUnk01 *arg0, RWCBDestroyClumpCamer
     link = arg0->unk18.unk00;
     end = &arg0->unk18;
     for (; link != end; link = next) {
-        RWbacameraUnk04 *camera = (RWbacameraUnk04 *)((unsigned char *)link - 4 - _rpClumpCameraExtOffset);
+        RWbacameraUnk04 *camera =
+            (RWbacameraUnk04 *)((unsigned char *)link - GW_OFFSETOF(RWbaclumpUnk03, unk04) - _rpClumpCameraExtOffset);
         next = link->unk00;
         if (arg1(camera, arg2) == 0) {
             return arg0;
@@ -353,7 +356,8 @@ RWbaclumpUnk01 *RpClumpForAllLights(RWbaclumpUnk01 *clump, RWCBDestroyClumpLight
     RWbamemoryUnk01 *next;
 
     for (; node != end; node = next) {
-        RWbalightUnk03 *light = (RWbalightUnk03 *)((unsigned char *)node - 4 - _rpClumpLightExtOffset);
+        RWbalightUnk03 *light =
+            (RWbalightUnk03 *)((unsigned char *)node - GW_OFFSETOF(RWbaclumpUnk03, unk04) - _rpClumpLightExtOffset);
 
         next = node->unk00;
 

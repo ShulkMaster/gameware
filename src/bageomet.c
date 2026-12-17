@@ -412,7 +412,7 @@ RWbageometUnk00 *RpGeometryCreate(int arg0, int arg1, unsigned int arg2)
     made->unk60 = 0;
 #endif
     made->unk1C = sets;
-    memset(made->unk34, 0, 0x20);
+    memset(made->unk34, 0, sizeof(made->unk34));
     made->unk30 = 0;
     made->unk2C = 0;
     made->unk10 = arg1;
